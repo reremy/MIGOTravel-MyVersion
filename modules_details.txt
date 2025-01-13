@@ -1,0 +1,57 @@
+🗂 MIGOTravel Web System Modules 🗂
+
+1️⃣ User Authentication Module
+📌 Registration
+📌 Login/Logout
+📌 Forgot Password
+📌 Account Management
+
+2️⃣ Package Management Module
+📌 Add, update, view, and delete available packages
+📌 Manage package details (e.g., budget waterhouse, car rental, etc.)
+
+3️⃣ Reservation Management Module
+📌 Make bookings (choose package, enter trip details)
+📌 Update or cancel reservations
+📌 Check package availability
+📌 Filtering function for packages
+
+4️⃣ Accommodation Management Module
+📌 Add and manage resort options (e.g., Bihing Angin, Panghalian)
+📌 Check resort availability
+📌 Assign clients to accommodations
+
+5️⃣ Activity Management Module
+📌 Add and manage activities (e.g., island hopping tours)
+📌 Check activity availability
+📌 Assign clients to activities
+
+6️⃣ Pricing & Duration Module
+📌 Manage package pricing based on duration (e.g., 2D1N, 3D2N)
+📌 Update package inclusions and rates
+
+7️⃣ Payment Management Module
+📌 View package costs
+📌 Choose payment method (online payment gateway or manual transfer)
+📌 Payment confirmation and receipt
+
+8️⃣ Contact Us & Help Center Module
+📌 Get in touch with MIGOTravel for further assistance
+
+9️⃣ Admin Dashboard Module
+📌 Manage bookings
+📌 View reports (e.g., total reservations, revenue)
+📌 Update packages and accommodations
+
+🔟 User Dashboard Module
+📌 View booking history
+📌 Update profile details
+📌 Check package details
+
+1️⃣1️⃣ Review & Feedback Module
+📌 Submit reviews after trips
+📌 View reviews by activity or resort
+
+1️⃣2️⃣ Newsletter/Blog Module
+📌 Admin can post news, travel blogs, or announcements
+📌 Users can read articles related to travel tips, promotions, and news
