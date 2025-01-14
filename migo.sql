@@ -45,7 +45,6 @@ CREATE TABLE `activities` (
   `activityID` int(11) NOT NULL,
   `activityName` varchar(100) DEFAULT NULL,
   `description` text DEFAULT NULL,
-  `price` decimal(10,2) DEFAULT NULL,
   `availability` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
