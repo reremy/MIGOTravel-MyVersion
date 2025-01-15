@@ -1,57 +1,57 @@
 🗂 MIGOTravel Web System Modules 🗂
 
-1️⃣ User Authentication Module
+1️⃣ User Authentication Module -fiqret
 📌 Registration
 📌 Login/Logout
 📌 Forgot Password
 📌 Account Management
 
-2️⃣ Package Management Module
+2️⃣ Package Management Module -hanif
 📌 Add, update, view, and delete available packages
 📌 Manage package details (e.g., budget waterhouse, car rental, etc.)
 
-3️⃣ Reservation Management Module
+3️⃣ Reservation Management Module -amirul
 📌 Make bookings (choose package, enter trip details)
 📌 Update or cancel reservations
 📌 Check package availability
 📌 Filtering function for packages
 
-4️⃣ Accommodation Management Module
+4️⃣ Accommodation Management Module -rici
 📌 Add and manage resort options (e.g., Bihing Angin, Panghalian)
 📌 Check resort availability
 📌 Assign clients to accommodations
 
-5️⃣ Activity Management Module
+5️⃣ Activity Management Module -aqil
 📌 Add and manage activities (e.g., island hopping tours)
 📌 Check activity availability
 📌 Assign clients to activities
 
-6️⃣ Pricing & Duration Module
+6️⃣ Pricing & Duration Module -mizan
 📌 Manage package pricing based on duration (e.g., 2D1N, 3D2N)
 📌 Update package inclusions and rates
 
-7️⃣ Payment Management Module
+7️⃣ Payment Management Module -mizan
 📌 View package costs
 📌 Choose payment method (online payment gateway or manual transfer)
 📌 Payment confirmation and receipt
 
-8️⃣ Contact Us & Help Center Module
+8️⃣ Contact Us & Help Center Module -fiqret
 📌 Get in touch with MIGOTravel for further assistance
 
-9️⃣ Admin Dashboard Module
+9️⃣ Admin Dashboard Module -hanif
 📌 Manage bookings
 📌 View reports (e.g., total reservations, revenue)
 📌 Update packages and accommodations
 
-🔟 User Dashboard Module
+🔟 User Dashboard Module -amirul
 📌 View booking history
 📌 Update profile details
 📌 Check package details
 
-1️⃣1️⃣ Review & Feedback Module
+1️⃣1️⃣ Review & Feedback Module -rici
 📌 Submit reviews after trips
 📌 View reviews by activity or resort
 
-1️⃣2️⃣ Newsletter/Blog Module
+1️⃣2️⃣ Newsletter/Blog Module -aqil
 📌 Admin can post news, travel blogs, or announcements
 📌 Users can read articles related to travel tips, promotions, and news
