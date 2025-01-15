@@ -9,12 +9,12 @@
 2️⃣ Package Management Module -hanif
 📌 Add, update, view, and delete available packages
 📌 Manage package details (e.g., budget waterhouse, car rental, etc.)
+📌 Filtering function for packages
 
 3️⃣ Reservation Management Module -amirul
 📌 Make bookings (choose package, enter trip details)
 📌 Update or cancel reservations
 📌 Check package availability
-📌 Filtering function for packages
 
 4️⃣ Accommodation Management Module -rici
 📌 Add and manage resort options (e.g., Bihing Angin, Panghalian)
