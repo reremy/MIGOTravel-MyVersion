@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MIGOTravel - Your Journey Begins Here</title>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css'>
-    <link rel='stylesheet' href='style.css'>
+    <link rel='stylesheet' href='../style.css'>
 
 </head>
 <body class="bg-gray-50">
@@ -21,27 +21,33 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="index.php" class="text-gray-700 hover:text-blue-600">Home</a>
                     <a href="#" class="text-gray-700 hover:text-blue-600">Destinations</a>
                     <a href="#" class="text-gray-700 hover:text-blue-600">Packages</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
-                    <a href="book.php" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Book Now</a>
-                    <a href="login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>                </div>
+                    <a href="#" class="text-gray-700 hover:text-blue-600">Bookings</a>
+                    <a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-700 hover:text-blue-600">Contact Us</a>
+                    <a href="ContactUs&HelpCenterModule/helpCenter.php" class="text-gray-700 hover:text-blue-600">Help Center</a>
+                    <a href="userAuthModule/login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>                
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <div class="relative bg-gray-900 h-96">
-        <img src="/api/placeholder/1920/600" alt="Travel Hero Image" class="w-full h-full object-cover opacity-50"/>
+        <!-- <img src="/api/placeholder/1920/600" alt="Travel Hero Image" class="w-full h-full object-cover opacity-50"/> -->
         <div class="absolute inset-0 flex items-center justify-center">
             <div class="text-center">
                 <h1 class="text-4xl font-bold text-white mb-4">Discover Your Next Adventure</h1>
                 <p class="text-xl text-white mb-8">Explore the world with MIGOTravel - Your trusted travel companion</p>
                 <div class="bg-white p-6 rounded-lg shadow-lg max-w-3xl mx-auto">
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                        <input type="text" placeholder="Where to?" class="p-2 border rounded"/>
+                        <select class="p-2 border rounded">
+                            <option value=""disabled selected>Where to?</option>
+                            <option value="KK">Kota Kinabalu</option>
+                            <option value="semporna">Semporna</option>
+                            <option value="kundasang">Kundasang</option>
+                        </select>
                         <input type="date" class="p-2 border rounded"/>
                         <input type="number" placeholder="Travelers" class="p-2 border rounded"/>
                         <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Search</button>
@@ -141,15 +147,15 @@
                         <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white">Packages</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="ContactUs&HelpCenterModule/helpCenter.php" class="text-gray-400 hover:text-white">Help Center</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Contact</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li>Email: info@migotravel.com</li>
-                        <li>Phone: +1 234 567 890</li>
-                        <li>Address: 123 Travel Street</li>
+                        <li>Phone: 012-3456789</li>
                     </ul>
                 </div>
                 <div>
