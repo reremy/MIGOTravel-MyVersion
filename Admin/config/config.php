@@ -2,10 +2,10 @@
 $databaseHost = 'localhost';
 $databaseUsername = 'root';
 $databasePassword = '';
-$databaseName = 'ppms';
-define('BASE_URL', 'http://localhost/ppms');
-define('ADMIN_BASE_URL', 'http://localhost/ppms/admin');
-define('ADMIN_BASE_PATH', '/admin');
+$databaseName = 'migo';
+define('BASE_URL', 'http://localhost/MIGOTravel');
+define('ADMIN_BASE_URL', 'http://localhost/MIGOTravel/Admin');
+define('ADMIN_BASE_PATH', '/Admin');
 
 $conn = mysqli_connect($databaseHost, $databaseUsername,
 $databasePassword, $databaseName);
