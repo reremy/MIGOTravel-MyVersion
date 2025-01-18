@@ -1,25 +1,27 @@
 <?php
-//include db config
+// Include database configuration
 include("../../config/config.php");
 
 // Check if ID is provided
 if (isset($_GET['id'])) {
-    $productID = intval($_GET['id']);
+    $packageID = intval($_GET['id']);
 
-    // Another example to retrieve the existing product data using prepared statement
-    $sql = "SELECT * FROM product WHERE productID = ?";
+    // Retrieve existing package data using a prepared statement
+    $sql = "SELECT * FROM packages WHERE packageID = ?";
     $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $productID);
+    mysqli_stmt_bind_param($stmt, "i", $packageID);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
     if ($row = mysqli_fetch_assoc($result)) {
-        $productName = $row['productName'];
-        $productPrice = $row['productPrice'];
-        $productQty = $row['productQty'];
-        $productImg = $row['productImg'];
+        $packageName = $row['packageName'];
+        $description = $row['description'];
+        $price = $row['price'];
+        $duration = $row['duration'];
+        $inclusions = $row['inclusions'];
+        $availability = $row['availability'];
     } else {
-        echo "Product not found.";
+        echo "Package not found.";
         exit;
     }
     mysqli_stmt_close($stmt);
@@ -28,57 +30,22 @@ if (isset($_GET['id'])) {
     exit;
 }
 
-// Handle Product Update form submission
+// Handle Package Update form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $productName = $_POST['productName'];
-    $productQty = $_POST['productQty'];
-    $productPrice = $_POST['productPrice'];
+    $packageName = $_POST['packageName'];
+    $description = $_POST['description'];
+    $price = $_POST['price'];
+    $duration = $_POST['duration'];
+    $inclusions = $_POST['inclusions'];
+    $availability = isset($_POST['availability']) ? 1 : 0;
 
-    $uploadDir = '../../../uploads/';
-    $productImg = null;
+    $sql = "UPDATE packages SET packageName = ?, description = ?, price = ?, duration = ?, inclusions = ?, availability = ? WHERE packageID = ?";
+    $stmt = mysqli_prepare($conn, $sql);
+    mysqli_stmt_bind_param($stmt, "ssdssii", $packageName, $description, $price, $duration, $inclusions, $availability, $packageID);
 
-    // Check if a new image is uploaded
-    if (isset($_FILES['productImg']) && $_FILES['productImg']['error'] === UPLOAD_ERR_OK) {
-        $tmpName = $_FILES['productImg']['tmp_name'];
-        $fileName = basename($_FILES['productImg']['name']);
-        $targetPath = $uploadDir . $fileName;
-
-        // Move the uploaded file
-        if (move_uploaded_file($tmpName, $targetPath)) {
-            $image = $fileName;
-
-            // Optional: Delete the old image if necessary
-            $sql = "SELECT productImg FROM product WHERE productID = ?";
-            $stmt = mysqli_prepare($conn, $sql);
-            mysqli_stmt_bind_param($stmt, "i", $productID);
-            mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-            $product = mysqli_fetch_assoc($result);
-
-            if ($product && $product['productImg'] && file_exists($uploadDir . $product['productImg'])) {
-                unlink($uploadDir . $product['productImg']); // Deletes the old image file
-            }
-            mysqli_stmt_close($stmt);
-            echo $productImg;
-        }
-    }
-
-    if ($image) {
-        //directory saved to DB
-        $productImg = "uploads/" . $image;
-        echo $productImg;
-        $sql = "UPDATE product SET productName = ?, productPrice = ?, productQty = ?, productImg = ? WHERE productID = ?";
-        $stmt = mysqli_prepare($conn, $sql);
-        mysqli_stmt_bind_param($stmt, "sdisi", $productName, $productPrice, $productQty, $productImg, $productID);
-    } else {
-        $sql = "UPDATE product SET productName = ?, productPrice = ?, productQty = ? WHERE productID = ?";
-        $stmt = mysqli_prepare($conn, $sql);
-        mysqli_stmt_bind_param($stmt, "sdii", $productName, $productPrice, $productQty, $productID);
-    }
-
-    // Execute query
+    // Execute the query
     if (mysqli_stmt_execute($stmt)) {
-        echo "Product updated successfully!";
+        echo "Package updated successfully!";
     } else {
         echo "Error: " . mysqli_error($conn);
     }
@@ -87,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     mysqli_close($conn);
 
     // Redirect or display a success message
-    header("Location: productList.php");
+    header("Location: packageList.php");
     exit;
 }
 ?>
@@ -100,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" type="text/css" href="../../css/admin.css">
-    <title>Product Form</title>
+    <title>Package Form</title>
 </head>
 
 <body>
@@ -116,21 +83,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ?>
 
     <div class="main">
-        <h2 style="text-align: center;">Edit Product ID : <?= $productID ?></h2>
+        <h2 style="text-align: center;">Edit Package ID: <?= $packageID ?></h2>
         <div class="rowform">
-            <form action="" method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="productID" value="<?= isset($productID) ? htmlspecialchars($productID) : 'NONE'; ?>">
-                <label for="productName">Product Name:</label>
-                <input type="text" id="productName" name="productName" value="<?= htmlspecialchars($productName) ?>" required><br><br>
-                <label for="productPrice">Product Price:</label>
-                <input type="text" id="productPrice" name="productPrice" value="<?= htmlspecialchars($productPrice) ?>" required><br><br>
-                <label for="productPrice">Product Quantity:</label>
-                <input type="text" id="productQty" name="productQty" value="<?= htmlspecialchars($productQty) ?>" required><br><br>
-                <label for="prod_image">Product Image:</label><br>
-                <img src="<?= BASE_URL . '/' . htmlspecialchars($productImg) ?>" style="width:150px;height:150px;text-align: center;"><br><br>
-                <input type="file" id="productImg" name="productImg" accept="image/*"><br><br>
-                <button type="submit">Update</button>
+            <form action="" method="POST">
+                <input type="hidden" name="packageID" value="<?= htmlspecialchars($packageID) ?>">
+                <label for="packageName">Package Name:</label>
+                <input type="text" id="packageName" name="packageName" value="<?= htmlspecialchars($packageName) ?>" required><br><br>
 
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="4" required><?= htmlspecialchars($description) ?></textarea><br><br>
+
+                <label for="price">Price:</label>
+                <input type="text" id="price" name="price" value="<?= htmlspecialchars($price) ?>" required><br><br>
+
+                <label for="duration">Duration:</label>
+                <select id="duration" name="duration" required>
+                    <option value="2D1N" <?= $duration == '2D1N' ? 'selected' : '' ?>>2D1N</option>
+                    <option value="3D2N" <?= $duration == '3D2N' ? 'selected' : '' ?>>3D2N</option>
+                    <option value="4D3N" <?= $duration == '4D3N' ? 'selected' : '' ?>>4D3N</option>
+                    <option value="Custom" <?= $duration == 'Custom' ? 'selected' : '' ?>>Custom</option>
+                </select><br><br>
+
+                <label for="inclusions">Inclusions:</label>
+                <textarea id="inclusions" name="inclusions" rows="4" required><?= htmlspecialchars($inclusions) ?></textarea><br><br>
+
+                <label for="availability">Availability:</label>
+                <input type="checkbox" id="availability" name="availability" <?= $availability ? 'checked' : '' ?>><br><br>
+
+                <button type="submit">Update</button>
             </form>
         </div>
     </div>

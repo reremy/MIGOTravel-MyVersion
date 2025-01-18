@@ -9,7 +9,7 @@ include("../../config/config.php");
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" type="text/css" href="../../css/admin.css">
-    <title>Product Form</title>
+    <title>Package List</title>
 </head>
 
 <body>
@@ -25,49 +25,50 @@ include("../../config/config.php");
     ?>
 
     <div class="main">
-        <h2 style="text-align: center;">Manage Product</h2>
+        <h2 style="text-align: center;">Manage Packages</h2>
         <div class="rowform">
             <?php
-            $sql_product = "SELECT p.productID, p.productName, p.productImg, p.categoryID, c.categoryID, c.categoryName, p.productQty, p.productPrice
-                            FROM product p
-                            JOIN category c ON p.categoryID = c.categoryID
-                            ORDER BY p.productID ASC";
-            $result = mysqli_query($conn, $sql_product);
+            $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability
+                            FROM packages
+                            ORDER BY packageID ASC";
+            $result = mysqli_query($conn, $sql_package);
             $rowcount = mysqli_num_rows($result);
           
             if ($rowcount > 0) {
                 // Start the table
                 echo "<table border='1' cellpadding='5' cellspacing='0' width='100%'>";
                 echo "<tr>";               
-                echo "<th>Product ID</th>";
-                echo "<th>Category Name</th>";
-                echo "<th>Product Name</th>";
-                echo "<th>Product Qty</th>";
-                echo "<th>Product Price</th>";
+                echo "<th>Package ID</th>";
+                echo "<th>Package Name</th>";
+                echo "<th>Description</th>";
+                echo "<th>Price (RM)</th>";
+                echo "<th>Duration</th>";
+                echo "<th>Availability</th>";
                 echo "<th>Actions</th>";
                 echo "</tr>";
 
-                // Dynamically create HTML table rows based on output data from the product table
+                // Dynamically create HTML table rows based on output data from the packages table
                 while ($row = mysqli_fetch_assoc($result)) {
                     echo "<tr>";                    
-                    echo "<td>" . htmlspecialchars($row["productID"]) . "</td>";
-                    echo "<td>" . htmlspecialchars($row["categoryName"]) . "</td>";
-                    echo "<td>" . htmlspecialchars($row["productName"]) . "</td>";
-                    echo "<td>" . htmlspecialchars($row["productQty"]) . "</td>";
-                    echo "<td>" . htmlspecialchars($row["productPrice"]) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["packageID"]) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["packageName"]) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["description"]) . "</td>";
+                    echo "<td>" . number_format($row["price"], 2) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["duration"]) . "</td>";
+                    echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
                     echo "<td>";
-                    echo "<a href='editProduct.php?id=" . urlencode($row["productID"]) . "'>Edit</a> | ";
-                    echo "<a href='deleteProduct.php?id=" . urlencode($row["productID"]) . "' onclick='return confirm(\"Are you sure you want to delete this product?\");'>Delete</a>";
+                    echo "<a href='editPackage.php?id=" . urlencode($row["packageID"]) . "'>Edit</a> | ";
+                    echo "<a href='deletePackage.php?id=" . urlencode($row["packageID"]) . "' onclick='return confirm(\"Are you sure you want to delete this package?\");'>Delete</a>";
                     echo "</td>";
                     echo "</tr>";
                 }
 
                 echo "</table>";
 
-                // Display row and field counts
+                // Display row count
                 echo "<p>Row Count: $rowcount</p>";
             } else {
-                echo "<p>No results found.</p>";
+                echo "<p>No packages found.</p>";
             }
 
             // Free result set
@@ -95,7 +96,7 @@ include("../../config/config.php");
         }
       });
     }
-  </script>
+    </script>
 
 </body>
 </html>
