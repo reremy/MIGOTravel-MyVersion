@@ -1,0 +1,191 @@
+body {
+  font-family: "Raleway", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+}
+
+/* Top navigation bar */
+.topNav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background-color:#63B8FF;
+color: black;
+padding: 10px 20px;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%; /* Full width */
+z-index: 2;
+box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.topNav img {
+height: 50px;
+}
+
+.topNav a {
+color: black;
+text-decoration: none;
+font-size: 16px;
+display: flex;
+align-items: center;
+}
+
+.topNav a:hover {
+color: #f1f1f1;
+}
+
+.topNav .fa {
+margin-right: 8px;
+}
+
+/* Sidenav */
+.sidenav {
+position: fixed;
+height: 100%;
+width: 200px;
+top: 60px; /* Match the height of the topNav */
+left: 0;
+background-color: white;
+overflow-x: hidden;
+padding-top: 20px;
+}
+
+/* Main content */
+.main {
+margin-top: 70px; /* Match the height of the topNav */
+margin-left: 200px; /* Same as the width of the sidenav */
+padding: 10px 10px;
+}
+
+/* Dropdown button styles */
+.sidenav a, .dropdown-btn {
+padding: 6px 8px 6px 16px;
+text-decoration: none;
+color: black;
+display: block;
+border: none;
+background: none;
+width: 100%;
+text-align: left;
+cursor: pointer;
+outline: none;
+font-size: 16px;
+}
+
+.sidenav a:hover, .dropdown-btn:hover {
+color: black;
+background-color: #ddd;
+}
+
+/* Active state for dropdown */
+.active {
+background-color: grey;
+color: white;
+}
+
+/* Dropdown container (hidden by default) */
+.dropdown-container {
+display: block;
+background-color: white;
+padding-left: 8px;
+}
+
+/* Optional: Style the caret down icon */
+.fa-caret-down {
+float: right;
+padding-right: 8px;
+}
+
+/* Media query for responsiveness */
+@media screen and (max-height: 450px) {
+.sidenav {
+  padding-top: 15px;
+}
+.sidenav a {
+  font-size: 16px;
+}
+}
+
+input, textarea, select, select option, button {
+font-family: "Raleway", sans-serif; 
+}
+
+.rowform {
+  max-width: 600px;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  margin: auto;
+  font-family: "Raleway", sans-serif;
+}
+
+.rowform table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.rowform table, .rowform th, .rowform td {
+  border: 1px solid #ddd;
+}
+
+.rowform th, .rowform td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.rowform th {
+  background-color: #63B8FF;
+  color: white;
+  font-weight: bold;
+}
+
+.rowform td {
+  background-color: #f9f9f9;
+}
+
+.rowform tr:nth-child(even) td {
+  background-color: #f1f1f1;
+}
+
+.rowform tr:hover td {
+  background-color: #e0e0e0;
+}
+
+.rowform input, .rowform select, .rowform textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.rowform input[type="submit"], .rowform button {
+  background-color: #63B8FF;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.rowform input[type="submit"]:hover, .rowform button:hover {
+  background-color: #4fa3d1;
+}
+
+.rowform textarea {
+  resize: vertical;
+}
+
+
+.section {    
+  padding: 10px;
+  margin: auto;    
+}

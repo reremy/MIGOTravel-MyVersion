@@ -1,0 +1,113 @@
+<?php
+// Include db config
+include("../../config/config.php");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+    <link rel="stylesheet" type="text/css" href="../../css/admin.css">
+    <title>Package List</title>
+</head>
+
+<body>
+    <div class="topNav">
+        <img src="../../img/logo.png" alt="Logo">
+        <a href="login.php">
+            <i class="fa fa-sign-in" style="font-size: 12px;"></i> Login
+        </a>
+    </div>
+
+    <?php
+    include '../../includes/sideNav.php';
+    ?>
+
+    <div class="main">
+        <h2 style="text-align: center;">Manage Packages</h2>
+        <div class="rowform">
+            <?php
+            $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability, pdf_file
+                            FROM packages
+                            ORDER BY packageID ASC";
+            $result = mysqli_query($conn, $sql_package);
+            $rowcount = mysqli_num_rows($result);
+
+            if ($rowcount > 0) {
+                // Start the table
+                echo "<table border='1' cellpadding='5' cellspacing='0' width='100%'>";
+                echo "<tr>";
+                echo "<th>Package ID</th>";
+                echo "<th>Package Name</th>";
+                echo "<th>Description</th>";
+                echo "<th>Price (RM)</th>";
+                echo "<th>Duration</th>";
+                echo "<th>Availability</th>";
+                echo "<th>PDF</th>";
+                echo "<th>Actions</th>";
+                echo "</tr>";
+
+                // Dynamically create HTML table rows based on output data from the packages table
+                while ($row = mysqli_fetch_assoc($result)) {
+                    echo "<tr>";
+                    echo "<td>" . htmlspecialchars($row["packageID"]) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["packageName"]) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["description"]) . "</td>";
+                    echo "<td>" . number_format($row["price"], 2) . "</td>";
+                    echo "<td>" . htmlspecialchars($row["duration"]) . "</td>";
+                    echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
+
+                    // PDF Link
+                    echo "<td>";
+                    if (!empty($row["pdf_file"])) {
+                        echo "<a href='../../uploads/" . htmlspecialchars($row["pdf_file"]) . "' target='_blank'>View PDF</a>";
+                    } else {
+                        echo "No PDF";
+                    }
+                    echo "</td>";
+
+                    echo "<td>";
+                    echo "<a href='editPackage.php?id=" . urlencode($row["packageID"]) . "'>Edit</a> | ";
+                    echo "<a href='deletePackage.php?id=" . urlencode($row["packageID"]) . "' onclick='return confirm(\"Are you sure you want to delete this package?\");'>Delete</a>";
+                    echo "</td>";
+                    echo "</tr>";
+                }
+
+                echo "</table>";
+
+                // Display row count
+                echo "<p>Row Count: $rowcount</p>";
+            } else {
+                echo "<p>No packages found.</p>";
+            }
+
+            // Free result set
+            mysqli_free_result($result);
+            // Close connection
+            mysqli_close($conn);
+            ?>
+        </div>
+    </div>
+    <p><a href="<?php echo ADMIN_BASE_URL; ?>">Admin Page</a></p>
+
+    <script>
+    /* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content */
+    var dropdown = document.getElementsByClassName("dropdown-btn");
+    var i;
+
+    for (i = 0; i < dropdown.length; i++) {
+      dropdown[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var dropdownContent = this.nextElementSibling;
+        if (dropdownContent.style.display === "block") {
+          dropdownContent.style.display = "none";
+        } else {
+          dropdownContent.style.display = "block";
+        }
+      });
+    }
+    </script>
+
+</body>
+</html>
