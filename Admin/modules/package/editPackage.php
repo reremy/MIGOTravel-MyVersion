@@ -18,8 +18,8 @@ if (isset($_GET['id'])) {
         $description = $row['description'];
         $price = $row['price'];
         $duration = $row['duration'];
-        $inclusions = $row['inclusions'];
         $availability = $row['availability'];
+        $pdfFile = $row['pdf_file']; // Assuming 'pdf_file' stores the file path or name
     } else {
         echo "Package not found.";
         exit;
@@ -36,12 +36,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = $_POST['description'];
     $price = $_POST['price'];
     $duration = $_POST['duration'];
-    $inclusions = $_POST['inclusions'];
     $availability = isset($_POST['availability']) ? 1 : 0;
 
-    $sql = "UPDATE packages SET packageName = ?, description = ?, price = ?, duration = ?, inclusions = ?, availability = ? WHERE packageID = ?";
+    // Handle file upload
+    if (isset($_FILES['pdfFile']) && $_FILES['pdfFile']['error'] == UPLOAD_ERR_OK) {
+        $uploadDir = '../../uploads/'; // Directory to store uploaded files
+        $uploadFile = $uploadDir . basename($_FILES['pdfFile']['name']);
+
+        // Move the uploaded file to the designated directory
+        if (move_uploaded_file($_FILES['pdfFile']['tmp_name'], $uploadFile)) {
+            $pdfFile = $_FILES['pdfFile']['name'];
+        } else {
+            echo "Failed to upload the PDF file.";
+            exit;
+        }
+    }
+
+    $sql = "UPDATE packages SET packageName = ?, description = ?, price = ?, duration = ?, pdf_file = ?, availability = ? WHERE packageID = ?";
     $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ssdssii", $packageName, $description, $price, $duration, $inclusions, $availability, $packageID);
+    mysqli_stmt_bind_param($stmt, "ssdssii", $packageName, $description, $price, $duration, $pdfFile, $availability, $packageID);
 
     // Execute the query
     if (mysqli_stmt_execute($stmt)) {
@@ -85,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="main">
         <h2 style="text-align: center;">Edit Package ID: <?= $packageID ?></h2>
         <div class="rowform">
-            <form action="" method="POST">
+            <form action="" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="packageID" value="<?= htmlspecialchars($packageID) ?>">
                 <label for="packageName">Package Name:</label>
                 <input type="text" id="packageName" name="packageName" value="<?= htmlspecialchars($packageName) ?>" required><br><br>
@@ -104,8 +117,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <option value="Custom" <?= $duration == 'Custom' ? 'selected' : '' ?>>Custom</option>
                 </select><br><br>
 
-                <label for="inclusions">Inclusions:</label>
-                <textarea id="inclusions" name="inclusions" rows="4" required><?= htmlspecialchars($inclusions) ?></textarea><br><br>
+                <label for="pdfFile">Upload PDF File:</label>
+                <input type="file" id="pdfFile" name="pdfFile" accept="application/pdf">
+                <?php if (!empty($pdfFile)): ?>
+                    <p>Current File: <a href="../../uploads/<?= htmlspecialchars($pdfFile) ?>" target="_blank">View PDF</a></p>
+                <?php endif; ?>
+                <br><br>
 
                 <label for="availability">Availability:</label>
                 <input type="checkbox" id="availability" name="availability" <?= $availability ? 'checked' : '' ?>><br><br>

@@ -1,34 +1,43 @@
 <?php
-// Include database configuration
 include("../../config/config.php");
 
-// Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $packageName = $_POST['packageName'];
-    $description = $_POST['description'];
-    $price = $_POST['price'];
-    $duration = $_POST['duration'];
-    $inclusions = $_POST['inclusions'];
-    $availability = isset($_POST['availability']) ? 1 : 0;
+    $packageName = $_POST["packageName"];
+    $description = $_POST["description"];
+    $price = $_POST["price"];
+    $duration = $_POST["duration"];
+    $availability = isset($_POST["availability"]) ? 1 : 0;
 
-    // Insert package details into the database
-    $sql = "INSERT INTO packages (packageName, description, price, duration, inclusions, availability) 
-            VALUES (?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ssdssi", $packageName, $description, $price, $duration, $inclusions, $availability);
+    // Check if a file was uploaded
+    if (isset($_FILES['inclusions']) && $_FILES['inclusions']['error'] == 0) {
+        $fileTmpPath = $_FILES['inclusions']['tmp_name'];
+        $fileType = $_FILES['inclusions']['type'];
 
-    // Execute the query
-    if (mysqli_stmt_execute($stmt)) {
-        echo "<br>Package added successfully!";
-        echo "<br><a href='packageList.php'>Back to Package List</a>";
+        // Ensure it's a PDF
+        if ($fileType === 'application/pdf') {
+            $fileContent = file_get_contents($fileTmpPath);
+
+            // Insert into the database
+            $sql = "INSERT INTO packages (packageName, description, price, duration, inclusions, availability)
+                    VALUES (?, ?, ?, ?, ?, ?)";
+            $stmt = mysqli_prepare($conn, $sql);
+            mysqli_stmt_bind_param($stmt, "ssdssi", $packageName, $description, $price, $duration, $fileContent, $availability);
+
+            if (mysqli_stmt_execute($stmt)) {
+                echo "Package added successfully!";
+            } else {
+                echo "Error: " . mysqli_error($conn);
+            }
+            mysqli_stmt_close($stmt);
+        } else {
+            echo "Please upload a valid PDF file.";
+        }
     } else {
-        echo "<br>Error: " . mysqli_stmt_error($stmt);
+        echo "Error uploading file.";
     }
 
-    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
 }
-
-mysqli_close($conn);
 ?>
 
 <!DOCTYPE html>

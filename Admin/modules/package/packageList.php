@@ -28,34 +28,45 @@ include("../../config/config.php");
         <h2 style="text-align: center;">Manage Packages</h2>
         <div class="rowform">
             <?php
-            $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability
+            $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability, pdf_file
                             FROM packages
                             ORDER BY packageID ASC";
             $result = mysqli_query($conn, $sql_package);
             $rowcount = mysqli_num_rows($result);
-          
+
             if ($rowcount > 0) {
                 // Start the table
                 echo "<table border='1' cellpadding='5' cellspacing='0' width='100%'>";
-                echo "<tr>";               
+                echo "<tr>";
                 echo "<th>Package ID</th>";
                 echo "<th>Package Name</th>";
                 echo "<th>Description</th>";
                 echo "<th>Price (RM)</th>";
                 echo "<th>Duration</th>";
                 echo "<th>Availability</th>";
+                echo "<th>PDF</th>";
                 echo "<th>Actions</th>";
                 echo "</tr>";
 
                 // Dynamically create HTML table rows based on output data from the packages table
                 while ($row = mysqli_fetch_assoc($result)) {
-                    echo "<tr>";                    
+                    echo "<tr>";
                     echo "<td>" . htmlspecialchars($row["packageID"]) . "</td>";
                     echo "<td>" . htmlspecialchars($row["packageName"]) . "</td>";
                     echo "<td>" . htmlspecialchars($row["description"]) . "</td>";
                     echo "<td>" . number_format($row["price"], 2) . "</td>";
                     echo "<td>" . htmlspecialchars($row["duration"]) . "</td>";
                     echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
+
+                    // PDF Link
+                    echo "<td>";
+                    if (!empty($row["pdf_file"])) {
+                        echo "<a href='../../uploads/" . htmlspecialchars($row["pdf_file"]) . "' target='_blank'>View PDF</a>";
+                    } else {
+                        echo "No PDF";
+                    }
+                    echo "</td>";
+
                     echo "<td>";
                     echo "<a href='editPackage.php?id=" . urlencode($row["packageID"]) . "'>Edit</a> | ";
                     echo "<a href='deletePackage.php?id=" . urlencode($row["packageID"]) . "' onclick='return confirm(\"Are you sure you want to delete this package?\");'>Delete</a>";
