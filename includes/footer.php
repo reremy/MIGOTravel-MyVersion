@@ -10,8 +10,8 @@
                     <ul class="space-y-2">
                         <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">Packages</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="ContactUs&HelpCenterModule/helpCenter.php" class="text-gray-400 hover:text-white">Help Center</a></li>
                     </ul>
                 </div>
                 <div>
@@ -19,7 +19,7 @@
                     <ul class="space-y-2 text-gray-400">
                         <li>Email: info@migotravel.com</li>
                         <li>Phone: +1 234 567 890</li>
-                        <li>Address: 123 Travel Street</li>
+                        <li>Address: ODEC UMS</li>
                     </ul>
                 </div>
                 <div>
