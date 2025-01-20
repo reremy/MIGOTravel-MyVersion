@@ -1,6 +1,6 @@
 <?php
 //include db config
-include("../../config/config.php");
+include("config/config.php");
 
 if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET['id'])) {
     $productID = intval($_GET['id']);

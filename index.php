@@ -9,31 +9,10 @@
 
 </head>
 <body class="bg-gray-50">
-    
-    <!-- Navigation -->
-    <nav class="bg-white shadow">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex">
-                    <div class="flex-shrink-0 flex items-center">
-                        <span class="text-2xl font-bold text-blue-600">MIGO</span>
-                        <span class="text-2xl font-bold text-gray-700">Travel</span>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Destinations</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Packages</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
-                    <a href="book.php" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Book Now</a>
-                    <a href="login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>                </div>
-            </div>
-        </div>
-    </nav>
+    <?php include 'includes/topnav.php'; ?>
 
-    <!-- Hero Section -->
-    <div class="relative bg-gray-900 h-96">
+        <!-- Hero Section -->
+        <div class="relative bg-gray-900 h-96">
         <img src="/api/placeholder/1920/600" alt="Travel Hero Image" class="w-full h-full object-cover opacity-50"/>
         <div class="absolute inset-0 flex items-center justify-center">
             <div class="text-center">
@@ -128,43 +107,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">About MIGOTravel</h4>
-                    <p class="text-gray-400">Your trusted partner for unforgettable travel experiences around the world.</p>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">Packages</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li>Email: info@migotravel.com</li>
-                        <li>Phone: +1 234 567 890</li>
-                        <li>Address: 123 Travel Street</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
-                    <div class="flex">
-                        <input type="email" placeholder="Your email" class="p-2 rounded-l text-gray-900 flex-grow"/>
-                        <button class="bg-blue-600 px-4 rounded-r hover:bg-blue-700">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy; 2025 MIGOTravel. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <?php include 'includes/footer.php'; ?>
     <script>
         function openModal() {
             document.getElementById('loginModal').style.display = 'block';

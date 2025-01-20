@@ -1,6 +1,6 @@
 <?php
 // Include database configuration
-include("../../config/config.php");
+include("config/config.php");
 
 // Check if ID is provided
 if (isset($_GET['id'])) {

@@ -3,6 +3,10 @@
 session_start();
 include("config/config.php");
 
+// Initialize package details
+$package = null;
+$error_message = null;
+
 // Get the package ID from the URL
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $packageID = $_GET['id'];
@@ -18,12 +22,10 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     if (mysqli_num_rows($result) > 0) {
         $package = mysqli_fetch_assoc($result);
     } else {
-        echo "Package not found.";
-        exit;
+        $error_message = "Package not found.";
     }
 } else {
-    echo "Invalid package ID.";
-    exit;
+    $error_message = "Invalid package ID.";
 }
 ?>
 
@@ -46,10 +48,10 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             border-radius: 8px;
             background-color: #fff;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
         }
 
         .package-details h2 {
-            text-align: center;
             margin-bottom: 20px;
         }
 
@@ -60,7 +62,6 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         }
 
         .download-link {
-            text-align: center;
             margin-top: 20px;
         }
 
@@ -79,17 +80,46 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 </head>
 
 <body>
-    <div class="package-details">
-        <h2><?php echo htmlspecialchars($package['packageName']); ?></h2>
-        <p><strong>Description:</strong> <?php echo htmlspecialchars($package['description']); ?></p>
-        <p><strong>Price:</strong> RM <?php echo number_format($package['price'], 2); ?></p>
-        <p><strong>Duration:</strong> <?php echo htmlspecialchars($package['duration']); ?></p>
-        <p><strong>Availability:</strong> <?php echo $package['availability'] ? "Available" : "Not Available"; ?></p>
-        <div class="download-link">
-            <a href="downloadInclusion.php?id=<?php echo $packageID; ?>">Download Inclusions (PDF)</a>
+    <?php include 'includes/topnav.php'; ?>
+
+        <!-- Hero Section -->
+        <div class="relative bg-gray-900 h-96">
+        <img src="/api/placeholder/1920/600" alt="Travel Hero Image" class="w-full h-full object-cover opacity-50"/>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-white mb-4">Packages</h1>
+                <p class="text-xl text-white mb-8">Explore the world with MIGOTravel - Your trusted travel companion</p>
+                <div class="bg-white p-6 rounded-lg shadow-lg max-w-3xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="text" placeholder="Where to?" class="p-2 border rounded"/>
+                        <input type="date" class="p-2 border rounded"/>
+                        <input type="number" placeholder="Travelers" class="p-2 border rounded"/>
+                        <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Search</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <div class="package-details">
+        <?php if ($package): ?>
+            <h2><?php echo htmlspecialchars($package['packageName']); ?></h2>
+            <p><strong>Description:</strong> <?php echo htmlspecialchars($package['description']); ?></p>
+            <p><strong>Price:</strong> RM <?php echo number_format($package['price'], 2); ?></p>
+            <p><strong>Duration:</strong> <?php echo htmlspecialchars($package['duration']); ?></p>
+            <p><strong>Availability:</strong> <?php echo $package['availability'] ? "Available" : "Not Available"; ?></p>
+            <div class="download-link">
+                <a href="downloadInclusion.php?id=<?php echo $packageID; ?>">Download Inclusions (PDF)</a>
+            </div>
+        <?php else: ?>
+            <h2>Package Details</h2>
+            <p><?php echo htmlspecialchars($error_message); ?></p>
+            <p>Browse other packages or contact support for more information.</p>
+        <?php endif; ?>
+    </div>
 </body>
+
+<?php include 'includes/footer.php'; ?>
 
 </html>
 <?php
