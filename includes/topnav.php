@@ -17,6 +17,7 @@
                     <a href="index.php" class="text-gray-700 hover:text-blue-600">Home</a>
                     <a href="#" class="text-gray-700 hover:text-blue-600">Destinations</a>
                     <a href="package.php" class="text-gray-700 hover:text-blue-600">Packages</a>
+                    <a href="blog.php" class="text-gray-700 hover:text-blue-600">Our Blogs</a>
                     <a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-700 hover:text-blue-600">Contact Us</a>
                     <a href="ContactUs&HelpCenterModule/helpCenter.php" class="text-gray-700 hover:text-blue-600">Help Center</a>
                     <a href="userAuthModule/login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>                </div>

@@ -11,6 +11,7 @@
                         <li><a href="index.php" class="text-gray-400 hover:text-white">Home</a></li>
                         <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
                         <li><a href="package.php" class="text-gray-400 hover:text-white">Packages</a></li>
+                        <li><a href="blog.php" class="text-gray-400 hover:text-white">Our Blogs</a></li>    
                         <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
                     </ul>
                 </div>

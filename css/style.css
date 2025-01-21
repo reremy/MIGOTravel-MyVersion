@@ -47,6 +47,41 @@ nav .bg-blue-600:hover {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
+.hero .overlay {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: #ffdd57; /* Vibrant yellow for title */
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0;
+    color: #d1d5db; /* Light gray for subtitle */
+    line-height: 1.8;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 4rem;
+    }
+    .hero-subtitle {
+        font-size: 1.75rem;
+    }
+}
+
 /* Destination Cards */
 .card {
     border-radius: 0.75rem;
