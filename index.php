@@ -5,43 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MIGOTravel - Your Journey Begins Here</title>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css'>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
     <link rel='stylesheet' href='style.css'>
-
 </head>
 <body class="bg-gray-50">
-    
-    <!-- Navigation -->
-    <nav class="bg-white shadow">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex">
-                    <div class="flex-shrink-0 flex items-center">
-                        <span class="text-2xl font-bold text-blue-600">MIGO</span>
-                        <span class="text-2xl font-bold text-gray-700">Travel</span>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Destinations</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Packages</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">About</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Contact</a>
-                    <a href="book.php" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Book Now</a>
-                    <a href="login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>                </div>
-            </div>
-        </div>
-    </nav>
+    <?php include 'includes/topnav.php'; ?>
 
     <!-- Hero Section -->
     <div class="relative bg-gray-900 h-96">
-        <img src="/api/placeholder/1920/600" alt="Travel Hero Image" class="w-full h-full object-cover opacity-50"/>
-        <div class="absolute inset-0 flex items-center justify-center">
-            <div class="text-center">
+        <!-- Swiper Container -->
+        <div class="swiper-container h-full relative">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/kundasang2.jpg" alt="Travel Hero Image 1" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/semporna.jpg" alt="Travel Hero Image 2" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/kk2.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- Navigation -->
+            <div class="swiper-button-prev z-20"></div>
+            <div class="swiper-button-next z-20"></div>
+        </div>
+
+    <!-- Content Section -->
+    <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+            <div class="text-center pointer-events-auto">
                 <h1 class="text-4xl font-bold text-white mb-4">Discover Your Next Adventure</h1>
                 <p class="text-xl text-white mb-8">Explore the world with MIGOTravel - Your trusted travel companion</p>
                 <div class="bg-white p-6 rounded-lg shadow-lg max-w-3xl mx-auto">
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                        <input type="text" placeholder="Where to?" class="p-2 border rounded"/>
+                        <select class="p-2 border rounded">
+                            <option value="" disabled selected>Where to?</option>
+                            <option value="KK">Kota Kinabalu</option>
+                            <option value="semporna">Semporna</option>
+                            <option value="kundasang">Kundasang</option>
+                        </select>
                         <input type="date" class="p-2 border rounded"/>
                         <input type="number" placeholder="Travelers" class="p-2 border rounded"/>
                         <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Search</button>
@@ -56,27 +69,27 @@
         <h2 class="text-3xl font-bold text-gray-900 mb-8">Destinations</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="/api/placeholder/400/300" alt="Destination 1" class="w-full h-48 object-cover"/>
+                <img src="uploads/kk2.jpg" alt="Destination 1" class="w-full h-48 object-cover"/>
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kota Kinabalu</h3>
-                    <p class="text-gray-600 mb-4">Kota Kinabalu is a city situated strategically in the West Coast of the Malaysian state of Sabah. Locals here often refers Kota Kinabalu as ‘KK’ in short. KK is a charming modern city offering international-standard hotels and resorts.</p>
-                    <button class="text-blue-600 hover:text-blue-800">Learn More →</button>
+                    <p class="text-gray-600 mb-4">A charming modern city offering international-standard hotels and resorts.</p>
+                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="/api/placeholder/400/300" alt="Destination 2" class="w-full h-48 object-cover"/>
+                <img src="uploads/kundasang.jpg" alt="Destination 2" class="w-full h-48 object-cover"/>
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kundasang</h3>
                     <p class="text-gray-600 mb-4">Discover the city of love with its iconic landmarks and cuisine.</p>
-                    <button class="text-blue-600 hover:text-blue-800">Learn More →</button>
+                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="/api/placeholder/400/300" alt="Destination 3" class="w-full h-48 object-cover"/>
+                <img src="uploads/semporna.jpg" alt="Destination 3" class="w-full h-48 object-cover"/>
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Semporna</h3>
                     <p class="text-gray-600 mb-4">Immerse yourself in a unique blend of tradition and innovation.</p>
-                    <button class="text-blue-600 hover:text-blue-800">Learn More →</button>
+                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
         </div>
@@ -128,43 +141,8 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">About MIGOTravel</h4>
-                    <p class="text-gray-400">Your trusted partner for unforgettable travel experiences around the world.</p>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">Packages</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li>Email: info@migotravel.com</li>
-                        <li>Phone: +1 234 567 890</li>
-                        <li>Address: 123 Travel Street</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
-                    <div class="flex">
-                        <input type="email" placeholder="Your email" class="p-2 rounded-l text-gray-900 flex-grow"/>
-                        <button class="bg-blue-600 px-4 rounded-r hover:bg-blue-700">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy; 2025 MIGOTravel. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <?php include 'includes/footer.php'; ?>
+
     <script>
         function openModal() {
             document.getElementById('loginModal').style.display = 'block';
@@ -183,6 +161,27 @@
                 closeModal();
             }
         }
+    </script>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper-container', {
+            loop: true, // Infinite loop
+            autoplay: {
+                delay: 5000, // Auto slide every 5 seconds
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            slidesPerView: 1, // Ensure only one slide is visible at a time
+            centeredSlides: true, // Center the active slide
+        });
     </script>
 </body>
 </html>

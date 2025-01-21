@@ -1,6 +1,6 @@
 <?php
 // Include database configuration
-include("../../config/config.php");
+include("config/config.php");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,14 +37,8 @@ include("../../config/config.php");
     </style>
 </head>
 <body>
-    <div class="topNav">
-        <img src="../../img/logo.png" alt="Logo">
-        <a href="logout.php">
-            <i class="fa fa-sign-out" style="font-size: 12px;"></i> Logout
-        </a>
-    </div>
-
-    <?php include '../../includes/sideNav.php'; ?>
+    <?php include 'includes/topnav.php'; ?>
+    <?php include 'includes/sideNav.php'; ?>
 
     <div class="main">
         <h2 style="text-align: center;">Business Overview</h2>

@@ -3,29 +3,20 @@
 session_start();
 include("config/config.php");
 
-// Get the package ID from the URL
-if (isset($_GET['id']) && is_numeric($_GET['id'])) {
-    $packageID = $_GET['id'];
-
-    // Fetch the package details from the database
-    $sql_package = "SELECT * FROM packages WHERE packageID = ?";
-    $stmt = mysqli_prepare($conn, $sql_package);
-    mysqli_stmt_bind_param($stmt, "i", $packageID);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-    // Check if the package exists
-    if (mysqli_num_rows($result) > 0) {
-        $package = mysqli_fetch_assoc($result);
-    } else {
-        echo "Package not found.";
-        exit;
-    }
+if(isset($_GET['duration']) && ($_GET['duration'] != '0')) {
+    $duration = $_GET['duration'];
+    // Adjust query to fetch packages based on duration
+    $sql_package = "SELECT * FROM packages WHERE duration = '$duration'";
 } else {
-    echo "Invalid package ID.";
-    exit;
+    // Fetch all packages if no duration filter is applied
+    $sql_package = "SELECT * FROM packages";
 }
+
+// Execute the query
+$result = mysqli_query($conn, $sql_package);
+$rowcount = mysqli_num_rows($result);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -38,60 +29,92 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .package-details {
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 20px;
+        .package-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px;
+        }
+
+        .package-card {
+            width: 400px;
             border: 1px solid #ddd;
             border-radius: 8px;
-            background-color: #fff;
+            overflow: hidden;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .package-details h2 {
             text-align: center;
-            margin-bottom: 20px;
+            background-color: #fff;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .package-details p {
-            font-size: 1em;
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .package-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .package-card h3 {
+            font-size: 1.2em;
+            margin: 10px 0;
             color: #333;
-            margin-bottom: 10px;
         }
 
-        .download-link {
-            text-align: center;
-            margin-top: 20px;
+        .package-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin: 0 10px 10px;
         }
 
-        .download-link a {
+        /* Make the entire card clickable */
+        .package-card a {
             text-decoration: none;
-            color: #fff;
-            background-color: #007BFF;
-            padding: 10px 20px;
-            border-radius: 5px;
-        }
-
-        .download-link a:hover {
-            background-color: #0056b3;
+            color: inherit;
         }
     </style>
 </head>
 
 <body>
-    <div class="package-details">
-        <h2><?php echo htmlspecialchars($package['packageName']); ?></h2>
-        <p><strong>Description:</strong> <?php echo htmlspecialchars($package['description']); ?></p>
-        <p><strong>Price:</strong> RM <?php echo number_format($package['price'], 2); ?></p>
-        <p><strong>Duration:</strong> <?php echo htmlspecialchars($package['duration']); ?></p>
-        <p><strong>Availability:</strong> <?php echo $package['availability'] ? "Available" : "Not Available"; ?></p>
-        <div class="download-link">
-            <a href="downloadInclusion.php?id=<?php echo $packageID; ?>">Download Inclusions (PDF)</a>
-        </div>
+    <?php include 'includes/topnav.php'; ?>
+
+    <div class="package-container">
+        <?php
+        if (isset($result) && mysqli_num_rows($result) > 0) {
+            // Output each product
+            while ($row = mysqli_fetch_assoc($result)) {
+                // Link to the details page or another URL
+                echo '<div class="package-card">';
+                echo '<a href="package_details.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
+                echo '<img src="' . $row["inclusions"] . '" alt="' . $row["packageName"] . '">';
+                echo '<h3>' . $row["packageName"] . '</h3>';
+                echo '<h3>' . $row["description"] . '</h3>';
+                echo '<h3>' . $row["duration"] . '</h3>';
+                echo '<p> Package ID : ' . $row["packageID"] . '</p>';
+                echo '<p> RM ' . $row["price"] . '</p>';
+                echo '<h3>' . $row["availability"] . '</h3>';
+                echo '</a>';
+                echo '<br></div>';
+            }
+        } else {
+            echo "No package found.";
+        }
+        // Free result set
+        if (isset($result)) {
+            mysqli_free_result($result);
+        }
+        // Close connection
+        mysqli_close($conn);
+        ?>
     </div>
+
 </body>
 
+<?php include 'includes/footer.php'; ?>
+
 </html>
-<?php
-mysqli_close($conn);
-?>
