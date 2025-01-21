@@ -1,6 +1,7 @@
 <?php
 $configPath = '../../config/config.php';
 $sideNavPath = '../../includes/sideNav.php';
+$topNavPath = '../../includes/topnav.php';
 
 if (file_exists($configPath)) {
     include $configPath;
@@ -19,12 +20,13 @@ if (file_exists($configPath)) {
 </head>
 
 <body>
-    <div class="topNav">
-        <img src="../../img/logo.png" alt="Logo">
-        <a href="login.php">
-            <i class="fa fa-sign-in" style="font-size: 12px;"></i> Login
-        </a>
-    </div>
+    <?php
+    if (file_exists($topNavPath)) {
+        include $topNavPath;
+    } else {
+        echo "Top navigation file not found.";
+    }
+    ?>
     <?php
     if (file_exists($sideNavPath)) {
         include $sideNavPath;
@@ -38,7 +40,7 @@ if (file_exists($configPath)) {
         <div class="rowform">
             <?php
             if (isset($conn) && $conn instanceof mysqli) {
-                $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability, pdf_file
+                $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability 
                                 FROM packages
                                 ORDER BY packageID ASC";
                 $result = mysqli_query($conn, $sql_package);
@@ -54,7 +56,7 @@ if (file_exists($configPath)) {
                     echo "<th>Price (RM)</th>";
                     echo "<th>Duration</th>";
                     echo "<th>Availability</th>";
-                    echo "<th>PDF</th>";
+                    echo "<th>Image</th>";
                     echo "<th>Actions</th>";
                     echo "</tr>";
 
@@ -68,12 +70,12 @@ if (file_exists($configPath)) {
                         echo "<td>" . htmlspecialchars($row["duration"]) . "</td>";
                         echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
 
-                        // PDF Link
+                        // Display Image
                         echo "<td>";
-                        if (!empty($row["pdf_file"])) {
-                            echo "<a href='../../uploads/" . htmlspecialchars($row["pdf_file"]) . "' target='_blank'>View PDF</a>";
+                        if (!empty($row["inclusions"])) {
+                            echo "<img src='../../uploads/" . htmlspecialchars($row["inclusions"]) . "' alt='Package Image' style='max-width:100px; height:auto;'>";
                         } else {
-                            echo "No PDF";
+                            echo "No Image";
                         }
                         echo "</td>";
 
@@ -103,24 +105,21 @@ if (file_exists($configPath)) {
         </div>
     </div>
     <p><a href="<?php echo ADMIN_BASE_URL; ?>">Admin Page</a></p>
-
-    <script>
-    /* Loop through all dropdown buttons to toggle between hiding and showing its dropdown content */
+</body>
+<script>
+    /* JS for dropdown content */
     var dropdown = document.getElementsByClassName("dropdown-btn");
     var i;
-
     for (i = 0; i < dropdown.length; i++) {
-      dropdown[i].addEventListener("click", function() {
-        this.classList.toggle("active");
-        var dropdownContent = this.nextElementSibling;
-        if (dropdownContent.style.display === "block") {
-          dropdownContent.style.display = "none";
-        } else {
-          dropdownContent.style.display = "block";
-        }
-      });
+        dropdown[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var dropdownContent = this.nextElementSibling;
+            if (dropdownContent.style.display === "block") {
+                dropdownContent.style.display = "none";
+            } else {
+                dropdownContent.style.display = "block";
+            }
+        });
     }
-    </script>
-
-</body>
+</script>
 </html>

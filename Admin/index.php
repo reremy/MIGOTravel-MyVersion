@@ -14,15 +14,7 @@ include 'config/config.php';
 </head>
 
 <body>
-    <div class="topNav">
-        <style>
-            background-color: #63B8FF;
-        </style>
-        <img src="<?php echo ADMIN_BASE_URL; ?>/img/logo.png" alt="Logo">
-        <a href="login.php">
-            <i class="fa fa-sign-in" style="font: size 12px;"></i> Login
-        </a>
-    </div>
+<?php include 'includes/topnav.php'; ?>
 <?php include 'includes/sideNav.php'; ?>
 
 <div class="main">
