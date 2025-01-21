@@ -19,7 +19,7 @@
                     <ul class="space-y-2 text-gray-400">
                         <li>Email: info@migotravel.com</li>
                         <li>Phone: +1 234 567 890</li>
-                        <li>Address: 123 Travel Street</li>
+                        <li>Address: ODEC UMS</li>
                     </ul>
                 </div>
                 <div>
