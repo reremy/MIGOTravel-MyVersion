@@ -24,7 +24,7 @@ $rowcount = mysqli_num_rows($result);
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Package Details</title>
+    <title>Package Info</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/newstyle.css">
