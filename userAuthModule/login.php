@@ -21,14 +21,14 @@
                     </svg>
                 </button>
             </div>
-            <form class="space-y-6">
+            <form class="space-y-6" method="POST" action="login.php">
                 <div>
                     <label class="block text-gray-700 mb-2" for="email">Email Address</label>
-                    <input type="email" id="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email">
+                    <input type="email" id="email" name="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email" required>
                 </div>
                 <div>
                     <label class="block text-gray-700 mb-2" for="password">Password</label>
-                    <input type="password" id="password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password">
+                    <input type="password" id="password" name="password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password" required>
                 </div>
                 <div class="flex items-center justify-between">
                     <label class="flex items-center">
@@ -48,6 +48,39 @@
         </div>
     </div>
 </div>
+
+<?php
+session_start();
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $conn = new mysqli('localhost', 'root', '', 'migo');
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    $stmt = $conn->prepare("SELECT userID, firstName, password FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+    $stmt->bind_result($userID, $firstName, $hashed_password);
+    $stmt->fetch();
+
+    if ($stmt->num_rows > 0 && password_verify($password, $hashed_password)) {
+        $_SESSION['userID'] = $userID;
+        $_SESSION['firstName'] = $firstName;
+        echo "<script>alert('Login successful! Redirecting to homepage...'); window.location.href = '../index.php';</script>";
+    } else {
+        echo "<script>alert('Invalid email or password.');</script>";
+    }
+
+    $stmt->close();
+    $conn->close();
+}
+?>
 
 <script>
 function closeModal() {

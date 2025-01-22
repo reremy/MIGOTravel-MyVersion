@@ -15,7 +15,6 @@
                 </div>
                 <div class="flex items-center space-x-4">
                     <a href="index.php" class="text-gray-700 hover:text-blue-600">Home</a>
-                    <a href="#" class="text-gray-700 hover:text-blue-600">Destinations</a>
                     <a href="package.php" class="text-gray-700 hover:text-blue-600">Packages</a>
                     <a href="blog.php" class="text-gray-700 hover:text-blue-600">Our Blogs</a>
                     <a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-700 hover:text-blue-600">Contact Us</a>

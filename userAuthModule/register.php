@@ -21,38 +21,75 @@
                     </svg>
                 </button>
             </div>
-            <form class="space-y-6">
+            <form class="space-y-6" method="POST" action="register.php">
                 <div>
-                    <label class="block text-gray-700 mb-2" for="name">Full Name</label>
-                    <input type="text" id="name" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your full name">
+                    <label class="block text-gray-700 mb-2" for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your first name" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2" for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your last name" required>
                 </div>
                 <div>
                     <label class="block text-gray-700 mb-2" for="email">Email Address</label>
-                    <input type="email" id="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email">
+                    <input type="email" id="email" name="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email" required>
                 </div>
                 <div>
                     <label class="block text-gray-700 mb-2" for="password">Password</label>
-                    <input type="password" id="password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password">
+                    <input type="password" id="password" name="password" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password" required>
                 </div>
                 <div>
                     <label class="block text-gray-700 mb-2" for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Confirm your password">
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Confirm your password" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2" for="phoneNumber">Phone Number</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your phone number" required>
                 </div>
                 <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
                     Sign Up
                 </button>
                 <p class="text-center text-gray-600">
-                    Already have an account? 
-                    <a href="login.php" class="text-blue-600 hover:text-blue-800">Sign in</a>
+                    Already have an account? <a href="login.php" class="text-blue-600 hover:underline">Log in</a>
                 </p>
             </form>
         </div>
     </div>
 </div>
 
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $firstName = $_POST['firstName'];
+    $lastName = $_POST['lastName'];
+    $email = $_POST['email'];
+    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
+    $phoneNumber = $_POST['phoneNumber'];
+    $role = 'user';
+    $createdAt = date('Y-m-d H:i:s');
+
+    $conn = new mysqli('localhost', 'root', '', 'migo');
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    $stmt = $conn->prepare("INSERT INTO users (firstName, lastName, email, password, phoneNumber, role, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("sssssss", $firstName, $lastName, $email, $password, $phoneNumber, $role, $createdAt);
+
+    if ($stmt->execute()) {
+        echo "<script>alert('Registration successful! Redirecting to login page...'); window.location.href = 'login.php';</script>";
+    } else {
+        echo "<script>alert('Error: " . $stmt->error . "');</script>";
+    }
+
+    $stmt->close();
+    $conn->close();
+}
+?>
+
 <script>
 function closeModal() {
-    window.location.href = '../index.php';
+    document.getElementById('registerModal').style.display = 'none';
 }
 </script>
 </body>
