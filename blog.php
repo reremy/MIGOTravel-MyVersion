@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 // Database connection
 $servername = "localhost";
 $username = "root"; // Replace with your database username
@@ -61,18 +63,6 @@ $result = $conn->query($sql);
 </head>
 <body class="bg-gray-50">
     <?php include 'includes/topnav.php'; ?>
-
-   <!-- User Info Section -->
-   <div class="flex justify-end p-4">
-        <?php if (isset($_SESSION['firstName'])): ?>
-            <div class="flex items-center space-x-4">
-                <span class="text-gray-700">Welcome, <?php echo htmlspecialchars($_SESSION['firstName']); ?>!</span>
-                <a href="userAuthModule/logout.php" class="text-blue-600 hover:text-blue-800">Logout</a>
-            </div>
-        <?php else: ?>
-            <a href="userAuthModule/login.php" class="text-blue-600 hover:text-blue-800">Login</a>
-        <?php endif; ?>
-    </div>
 
     <div class="relative bg-gray-900 h-96">
         <!-- Swiper Container -->

@@ -1,3 +1,8 @@
+<?php 
+session_start();
+include("config/config.php");
+    ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,7 +16,9 @@
 </head>
 
 <body class="bg-gray-50">
-    <?php include 'includes/topnav.php'; ?>
+    <?php 
+    include 'includes/topnav.php'; 
+    ?>
 
 
     <!-- Hero Section -->
