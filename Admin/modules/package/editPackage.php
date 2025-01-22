@@ -1,6 +1,10 @@
 <?php
 // Include DB config
-include("../../config/config.php");
+$configPath = '../../config/config.php';
+include($configPath);
+
+$sideNavPath = '../../includes/sideNav.php';
+$topNavPath = '../../includes/topnav.php';
 
 // Check if ID is provided
 if (isset($_GET['id'])) {
@@ -96,13 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Edit Package</title>
 </head>
 <body>
-    <div class="topNav">
-        <img src="../../img/coffee_logo.png" alt="Logo">
-        <a href="login.php">
-            <i class="fa fa-sign-in" style="font: size 12px;"></i> Login
-        </a>
-    </div>
-
+    <?php include '../../includes/topNav.php'; ?>
     <?php include '../../includes/sideNav.php'; ?>
 
     <div class="main">
@@ -150,5 +148,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
         </div>
     </div>
+
+    <script>
+        /* JS for dropdown content */
+        var dropdown = document.getElementsByClassName("dropdown-btn");
+        var i;
+        for (i = 0; i < dropdown.length; i++) {
+            dropdown[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var dropdownContent = this.nextElementSibling;
+                if (dropdownContent.style.display === "block") {
+                    dropdownContent.style.display = "none";
+                } else {
+                    dropdownContent.style.display = "block";
+                }
+            });
+        }   
+    </script>
 </body>
 </html>
