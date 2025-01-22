@@ -111,6 +111,42 @@ $rowcount = mysqli_num_rows($result);
                 </p>
             </div>
         </div>
+
+        <div class="flex-1 flex items-center justify-center p-6">
+            <p class="text-xl text-white text-justify max-w-lg">
+            <?php
+            // Normalize the input value to lowercase
+            $destination = isset($_GET['location']) ? strtolower($_GET['location']) : 'kotakinabalu'; // Default to 'kotakinabalu'
+
+            if (strtolower($destination) == 'kotakinabalu') {
+                echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
+            } elseif (strtolower($destination) == 'kundasang') {
+                echo "Escape to Kundasang, a picturesque highland retreat nestled at the foothills of Mount Kinabalu, the tallest peak in Southeast Asia.";
+            } elseif (strtolower($destination) == 'semporna') {
+                echo "Explore pristine islands like Bohey Dulang, with its stunning summit view, or relax on the powdery white sands of Mataking and Pom Pom islands.";
+            } else {
+                echo "Destination not found.";
+            }
+            ?>
+
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="package-container">
+    <?php
+    if (isset($result) && mysqli_num_rows($result) > 0) {
+        // Output each package
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo '<div class="package-card">';
+            echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
+            // Check if the image field exists
+            if (isset($row["image"])) {
+                echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
+            } else {
+                echo '<img src="uploads/default.jpg" alt="Default Image">'; // Fallback image
+=======
     </div>
 
     <div class="package-container">
@@ -134,6 +170,7 @@ $rowcount = mysqli_num_rows($result);
                 echo '<h3>' . ($row["availability"] ? 'Available' : 'Not Available') . '</h3>';
                 echo '</a>';
                 echo '<br></div>';
+
             }
         } else {
             echo "No package found.";
