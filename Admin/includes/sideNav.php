@@ -27,7 +27,8 @@
   </button>
   <div class="dropdown-container">   
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/reservation/resList.php">Manage Reservation</a>
-  </div>  
+  </div>
+  
   <button class="dropdown-btn">Blog
     <i class="fa fa-caret-down"></i>
   </button>
@@ -35,6 +36,8 @@
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/blog/blogForm.php">Create Blog</a>
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/blog/blogList.php">Manage Blog</a>
   </div>
+
+
   <button class="dropdown-btn">Review
     <i class="fa fa-caret-down"></i>
   </button>
