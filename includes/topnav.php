@@ -17,6 +17,7 @@
                 <a href="index.php" class="text-gray-700 hover:text-blue-600">Home</a>
                 <a href="package.php" class="text-gray-700 hover:text-blue-600">Packages</a>
                 <a href="blog.php" class="text-gray-700 hover:text-blue-600">Our Blogs</a>
+                <a href="myReservation.php" class="text-gray-700 hover:text-blue-600">My Reservation</a>
                 <a href="ContactUs&HelpCenterModule/contactUs.php" class="text-gray-700 hover:text-blue-600">Contact Us</a>
                 <a href="ContactUs&HelpCenterModule/helpCenter.php" class="text-gray-700 hover:text-blue-600">Help Center</a>
                 <?php if (isset($_SESSION['firstName'])): ?>
