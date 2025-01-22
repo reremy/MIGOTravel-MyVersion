@@ -83,7 +83,8 @@
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <img src="uploads/kk2.jpg" alt="Destination 1" class="w-full h-48 object-cover"/>
                 <div class="p-6">
-                    <h3 class="text-xl font-semibold mb-2">Kota Kinabalu</h3>
+  
+                <h3 class="text-xl font-semibold mb-2">Kota Kinabalu</h3>
                     <p class="text-gray-600 mb-4">A charming modern city offering international-standard hotels and resorts.</p>
                     <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
