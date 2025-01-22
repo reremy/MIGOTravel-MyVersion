@@ -59,10 +59,21 @@ $result = $conn->query($sql);
 
     </style>
 </head>
-<body>
+<body class="bg-gray-50">
     <?php include 'includes/topnav.php'; ?>
 
-    <section class="hero">
+   <!-- User Info Section -->
+   <div class="flex justify-end p-4">
+        <?php if (isset($_SESSION['firstName'])): ?>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700">Welcome, <?php echo htmlspecialchars($_SESSION['firstName']); ?>!</span>
+                <a href="userAuthModule/logout.php" class="text-blue-600 hover:text-blue-800">Logout</a>
+            </div>
+        <?php else: ?>
+            <a href="userAuthModule/login.php" class="text-blue-600 hover:text-blue-800">Login</a>
+        <?php endif; ?>
+    </div>
+
     <div class="relative bg-gray-900 h-96">
         <!-- Swiper Container -->
         <div class="swiper-container h-full relative">
@@ -70,7 +81,7 @@ $result = $conn->query($sql);
                 <!-- Slide 1 -->
                 <div class="swiper-slide relative">
                     <img src="uploads/kundasang2.jpg" alt="Travel Hero Image 1" class="w-full h-full object-cover opacity-40"/>
-                </div>  
+                </div>
                 <!-- Slide 2 -->
                 <div class="swiper-slide relative">
                     <img src="uploads/semporna.jpg" alt="Travel Hero Image 2" class="w-full h-full object-cover opacity-40"/>
@@ -93,12 +104,11 @@ $result = $conn->query($sql);
             <div class="swiper-button-next z-20"></div>
         </div>
 
-        <!-- Content Section -->
-        <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
-            <div class="text-center pointer-events-auto">
-                <h1 class="text-4xl font-bold text-white mb-4">Welcome to Our Blog</h1>
-                <p class="text-3xl font-bold text-white mb-8">Explore our latest articles and updates</p>
-            </div>
+    <!-- Content Section -->
+    <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+        <div class="text-center pointer-events-auto">
+            <h1 class="text-4xl font-bold text-white mb-4">Welcome to Our Blog</h1>
+            <p class="text-3xl font-bold text-white mb-8">Explore our latest articles and updates</p>
         </div>
     </div>
 </section>
@@ -160,10 +170,7 @@ $result = $conn->query($sql);
         </div>
     </div>
 
-   
-<?php include 'includes/footer.php'; ?>
-
-<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script>
         // Initialize Swiper
         const swiper = new Swiper('.swiper-container', {
@@ -184,6 +191,7 @@ $result = $conn->query($sql);
         });
     </script>
 </body>
+<?php include 'includes/footer.php'; ?>
 </html>
 
 <?php
