@@ -1,7 +1,7 @@
-<?php 
+<?php
 session_start();
 include("config/config.php");
-    ?>
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -16,8 +16,8 @@ include("config/config.php");
 </head>
 
 <body class="bg-gray-50">
-    <?php 
-    include 'includes/topnav.php'; 
+    <?php
+    include 'includes/topnav.php';
     ?>
 
 
@@ -230,44 +230,44 @@ include("config/config.php");
     </div>
 
     <script>
-    function openModal() {
-        document.getElementById('loginModal').style.display = 'block';
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-        document.getElementById('loginModal').style.display = 'none';
-        document.body.style.overflow = 'auto';
-    }
-
-    // Close modal when clicking outside
-    window.onclick = function(event) {
-        const modal = document.getElementById('loginModal');
-        if (event.target === modal) {
-            closeModal();
+        function openModal() {
+            document.getElementById('loginModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
         }
-    }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
     </script>
 
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script>
-    // Initialize Swiper
-    const swiper = new Swiper('.swiper-container', {
-        loop: true, // Infinite loop
-        autoplay: {
-            delay: 5000, // Auto slide every 5 seconds
-        },
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-        },
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-        slidesPerView: 1, // Ensure only one slide is visible at a time
-        centeredSlides: true, // Center the active slide
-    });
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper-container', {
+            loop: true, // Infinite loop
+            autoplay: {
+                delay: 5000, // Auto slide every 5 seconds
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            slidesPerView: 1, // Ensure only one slide is visible at a time
+            centeredSlides: true, // Center the active slide
+        });
     </script>
 
     <!-- Footer -->
