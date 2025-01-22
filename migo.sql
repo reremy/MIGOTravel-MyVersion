@@ -361,9 +361,47 @@ INSERT INTO `users` (`userID`, `firstName`, `lastName`, `email`, `password`, `ph
 
 INSERT INTO `packages` (`packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) 
 VALUES
-('Homey Seafron Hostel', 'KotaKinabalu', 'Budget', 'text', 179.00, '2D1N', 'uploads/Homy.jpg', 1, CURRENT_TIMESTAMP),
-('Blue Mountain Lodge', 'Kundasang', 'Honeymoon', 'text', 399.99, '3D2N', 'uploads/Blue.jpg', 0, CURRENT_TIMESTAMP),
-('Dayang', 'Semporna', 'Premium', 'text', 900.00, '4D3N', 'uploads/Dayang.jpg', 1, CURRENT_TIMESTAMP);
+('Homey Seafron Hostel', 'KotaKinabalu', 'Budget', 'text', 400.00, '2D1N', 'uploads/Homy.jpg', 1, CURRENT_TIMESTAMP),
+('Toojou', 'KotaKinabalu', 'Budget', 'text', 700.00, '3D2N', 'uploads/Toojou.jpg', 1, CURRENT_TIMESTAMP),
+('AC Residence', 'KotaKinabalu', 'Budget', 'text', 700.00, '4D3N', 'uploads/AC_Residence.jpg', 1, CURRENT_TIMESTAMP),
+
+('Harper Boutique Hotel', 'KotaKinabalu', 'Honeymoon', 'text', 600.00, '2D1N', 'uploads/Harper_Boutique.jpg', 1, CURRENT_TIMESTAMP),
+('Shangri La', 'KotaKinabalu', 'Honeymoon', 'text', 900.00, '3D2N', 'uploads/Sharingla.jpg', 1, CURRENT_TIMESTAMP),
+
+('Hilton', 'KotaKinabalu', 'Premium', 'text', 800.00, '2D1N', 'uploads/Hilton.jpg', 1, CURRENT_TIMESTAMP),
+('Le Meridien', 'KotaKinabalu', 'Premium', 'text', 1100.00, '3D2N', 'uploads/LeMeridien.jpg', 1, CURRENT_TIMESTAMP),
+('Hyatt Centric', 'KotaKinabalu', 'Premium', 'text', 1400.00, '4D3N', 'uploads/Hyatt.jpg', 1, CURRENT_TIMESTAMP),
+
+('SF Homestay', 'Kundasang', 'Budget', 'text', 500.00, '2D1N', 'uploads/SFHomestay.jpg', 0, CURRENT_TIMESTAMP),
+('The Explorer', 'Kundasang', 'Budget', 'text', 800.00, '3D2N', 'uploads/Explorer.jpg', 0, CURRENT_TIMESTAMP),
+('Kundasang Trail', 'Kundasang', 'Budget', 'text', 1200.00, '4D3N', 'uploads/KundasangTrail.jpg', 0, CURRENT_TIMESTAMP),
+
+('Blue Mountain Lodge', 'Kundasang', 'Honeymoon', 'text', 800.00, '2D1N', 'uploads/Blue.jpg', 0, CURRENT_TIMESTAMP),
+('Highland Homestay', 'Kundasang', 'Honeymoon', 'text', 1100.00, '3D2N', 'uploads/HighlandHomestay.jpg', 0, CURRENT_TIMESTAMP),
+
+('Spring Garden', 'Kundasang', 'Premium', 'text', 1300.00, '2D1N', 'uploads/SpringGarden.jpg', 0, CURRENT_TIMESTAMP),
+('Kinabalu Pine', 'Kundasang', 'Premium', 'text', 1600.00, '3D2N', 'uploads/KinabaluPine.jpg', 0, CURRENT_TIMESTAMP),
+('Ayana Holiday', 'Kundasang', 'Premium', 'text', 2000.00, '4D3N', 'uploads/Ayana.jpg', 0, CURRENT_TIMESTAMP),
+
+('Bihing Angan Resort', 'Semporna', 'Budget', 'text', 750.00, '2D1N', 'uploads/BihingAngan.jpg', 1, CURRENT_TIMESTAMP),
+('Seaweed', 'Semporna', 'Budget', 'text', 1450.00, '4D3N', 'uploads/Seaweed.jpg', 1, CURRENT_TIMESTAMP),
+('Lato-Lato', 'Semporna', 'Budget', 'text', 750.00, '2D1N', 'uploads/LatoLato.jpg', 1, CURRENT_TIMESTAMP),
+('Nusakuya', 'Semporna', 'Budget', 'text', 1100.00, '3D2N', 'uploads/Nusakuya1.jpg', 1, CURRENT_TIMESTAMP),
+
+('Dayang Residence', 'Semporna', 'Honeymoon', 'text', 875.00, '2D1N', 'uploads/Dayang.jpg', 1, CURRENT_TIMESTAMP),
+('Danglai', 'Semporna', 'Honeymoon', 'text', 1475.00, '3D2N', 'uploads/Danglai1.jpg', 1, CURRENT_TIMESTAMP),
+('Nusakuya', 'Semporna', 'Honeymoon', 'text', 2000.00, '4D3N', 'uploads/Nusakuya2.jpg', 1, CURRENT_TIMESTAMP),
+
+('Dayang', 'Semporna', 'Premium', 'text', 1000.00, '2D1N', 'uploads/Dayang2.jpeg', 1, CURRENT_TIMESTAMP),
+('Danglai', 'Semporna', 'Premium', 'text', 1600.00, '3D2N', 'uploads/Danglai2.jpg', 1, CURRENT_TIMESTAMP),
+('Royal', 'Semporna', 'Premium', 'text', 2500.00, '4D3N', 'uploads/Royal.jpg', 1, CURRENT_TIMESTAMP),
+('Sea Star', 'Semporna', 'Premium', 'text', 1000.00, '2D1N', 'uploads/SeaStar.jpg', 1, CURRENT_TIMESTAMP),
+('Crystal', 'Semporna', 'Premium', 'text', 1600.00, '3D2N', 'uploads/Crystal.jpg', 1, CURRENT_TIMESTAMP),
+('Manglami-Lami', 'Semporna', 'Premium', 'text', 2500.00, '4D3N', 'uploads/ManglamiLami.jpg', 1, CURRENT_TIMESTAMP),
+('Jelly Sea', 'Semporna', 'Premium', 'text', 1000.00, '2D1N', 'uploads/JellySea.jpg', 1, CURRENT_TIMESTAMP),
+('Sisipan Island', 'Semporna', 'Premium', 'text', 1600.00, '3D2N', 'uploads/Sisipan.jpg', 1, CURRENT_TIMESTAMP);
+
+
 
 INSERT INTO `blog` (`blogID`, `title`, `content`, `imageURL`, `createdBy`, `createdAt`) 
 VALUES
