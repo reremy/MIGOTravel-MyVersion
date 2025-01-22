@@ -56,7 +56,7 @@ if (isset($_GET['id'])) {
         }
 
         .package-image {
-        width: 300px;
+        width: 320px;
         height: auto;
         display: block;
         margin-left: auto;
