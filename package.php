@@ -92,12 +92,11 @@ $rowcount = mysqli_num_rows($result);
                 echo '<div class="package-card">';
                 echo '<a href="package_details.php?id=' . $row["packageID"] . '">';
                 echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
-                echo '<h3>' . $row["packageName"] . '</h3>';
-                echo '<h3>' . $row["location"] . '</h3>';
-                echo '<h3>' . $row["type"] . '</h3>';
+                echo '<h3><strong>' . $row["packageName"] . '</strong></h3>';
+                echo '<h6>' . $row["location"] . '</h3>';
+                echo '<h6>' . $row["type"] . '</h3>';
                 echo '<h3>' . $row["description"] . '</h3>';
                 echo '<h3>' . $row["duration"] . '</h3>';
-                echo '<p> Package ID : ' . $row["packageID"] . '</p>';
                 echo '<p> RM ' . $row["price"] . '</p>';
                 
                 // Check the availability value
