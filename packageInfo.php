@@ -1,6 +1,5 @@
 <?php
 // Include database configuration
-session_start();
 include("config/config.php");
 
 // Determine the destination from the query parameter
