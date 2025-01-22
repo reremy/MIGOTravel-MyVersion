@@ -94,18 +94,21 @@ $rowcount = mysqli_num_rows($result);
         </div>
         <div class="flex-1 flex items-center justify-center p-6">
             <p class="text-xl text-white text-justify max-w-lg">
-                <?php
-                // Display a brief description based on the destination
-                if (strtolower($destination) == 'KotaKinabalu') {
-                    echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
-                } elseif (strtolower($destination) == 'Kundasang') {
-                    echo "Escape to Kundasang, a picturesque highland retreat nestled at the foothills of Mount Kinabalu, the tallest peak in Southeast Asia.";
-                } elseif (strtolower($destination) == 'Semporna') {
-                    echo "Explore pristine islands like Bohey Dulang, with its stunning summit view, or relax on the powdery white sands of Mataking and Pom Pom islands.";
-                } else {
-                    echo "Destination not found.";
-                }
-                ?>
+            <?php
+            // Normalize the input value to lowercase
+            $destination = isset($_GET['location']) ? strtolower($_GET['location']) : 'kotakinabalu'; // Default to 'kotakinabalu'
+
+            if (strtolower($destination) == 'kotakinabalu') {
+                echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
+            } elseif (strtolower($destination) == 'kundasang') {
+                echo "Escape to Kundasang, a picturesque highland retreat nestled at the foothills of Mount Kinabalu, the tallest peak in Southeast Asia.";
+            } elseif (strtolower($destination) == 'semporna') {
+                echo "Explore pristine islands like Bohey Dulang, with its stunning summit view, or relax on the powdery white sands of Mataking and Pom Pom islands.";
+            } else {
+                echo "Destination not found.";
+            }
+            ?>
+
             </p>
         </div>
     </div>
