@@ -3,16 +3,16 @@
 include("config/config.php");
 
 // Determine the destination from the query parameter
-$destination = isset($_GET['location']) ? $_GET['location'] : 'KotaKinabalu'; // Default to Kota Kinabalu
+$location = isset($_GET['location']) ? $_GET['location'] : 'KotaKinabalu'; // Default to Kota Kinabalu
 
 // Adjust query to fetch packages based on duration if provided
 if (isset($_GET['duration']) && ($_GET['duration'] != '0')) {
     $duration = $_GET['duration'];
     // Adjust query to fetch packages based on duration and destination
-    $sql_package = "SELECT * FROM packages WHERE duration = '$duration' AND location = '$destination'";
+    $sql_package = "SELECT * FROM packages WHERE duration = '$duration' AND location = '$location'";
 } else {
     // Fetch all packages if no duration filter is applied
-    $sql_package = "SELECT * FROM packages WHERE location = '$destination'";
+    $sql_package = "SELECT * FROM packages WHERE location = '$location'";
 }
 
 // Execute the query
@@ -86,21 +86,21 @@ $rowcount = mysqli_num_rows($result);
 
 <!-- Hero Section -->
 <div class="relative bg-gray-900 h-96 flex">
-    <img src="uploads/<?php echo strtolower($destination); ?>.jpg" alt="Travel Hero Image" class="w-full h-full object-cover absolute inset-0 opacity-40"/>
+    <img src="uploads/<?php echo strtolower($location); ?>.jpg" alt="Travel Hero Image" class="w-full h-full object-cover absolute inset-0 opacity-40"/>
     
     <div class="flex w-full relative z-10">
         <div class="flex-1 flex items-center justify-center">
-            <h1 class="text-4xl font-bold text-white"><?php echo ucfirst($destination); ?></h1>
+            <h1 class="text-4xl font-bold text-white"><?php echo ucfirst($location); ?></h1>
         </div>
         <div class="flex-1 flex items-center justify-center p-6">
             <p class="text-xl text-white text-justify max-w-lg">
                 <?php
                 // Display a brief description based on the destination
-                if (strtolower($destination) == 'KotaKinabalu') {
+                if (strtolower($location) == 'kotakinabalu') {
                     echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
-                } elseif (strtolower($destination) == 'Kundasang') {
+                } elseif (strtolower($location) == 'kundasang') {
                     echo "Escape to Kundasang, a picturesque highland retreat nestled at the foothills of Mount Kinabalu, the tallest peak in Southeast Asia.";
-                } elseif (strtolower($destination) == 'Semporna') {
+                } elseif (strtolower($location) == 'semporna') {
                     echo "Explore pristine islands like Bohey Dulang, with its stunning summit view, or relax on the powdery white sands of Mataking and Pom Pom islands.";
                 } else {
                     echo "Destination not found.";
@@ -126,12 +126,27 @@ $rowcount = mysqli_num_rows($result);
             }
             echo '<h3>' . $row["packageName"] . '</h3>';
             echo '<h3>' . $row["description"] . '</h3>';
-            echo '<h3>' . $row["duration"] . '</h3>';
-            echo '<p> Package ID : ' . $row["packageID"] . '</p>';
-            echo '<p> RM ' . $row["price"] . '</p>';
-            echo '<h3>' . ($row["availability"] ? 'Available' : 'Not Available') . '</h3>';
+            
+            // Check the duration value
+            if ($row["duration"] == '2D1N') {
+                echo '<h3>Duration: 2D1N</h3>';
+            } elseif ($row["duration"] == '3D2N') {
+                echo '<h3>Duration: 3D2N</h3>';
+            } elseif ($row["duration"] == '4D3N') {
+                echo '<h3>Duration: 4D3N</h3>';
+            }
+            
+            echo '<p>RM ' . number_format($row["price"], 2) . '</p>';
+            
+            // Check the availability value
+            if ($row["availability"] == 1) {
+                echo '<h3>Availability: ✔</h3>';
+            } else {
+                echo '<h3>Availability: ✘</h3>';
+            }
+            
             echo '</a>';
-            echo '<br></div>';
+            echo '</div>';
         }
     } else {
         echo "No package found.";
