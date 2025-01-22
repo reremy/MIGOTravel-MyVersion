@@ -153,9 +153,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <?php include 'includes/footer.php'; ?>
-
     <script>
         function openModal() {
             document.getElementById('loginModal').style.display = 'block';
@@ -196,5 +193,8 @@
             centeredSlides: true, // Center the active slide
         });
     </script>
+
+    <!-- Footer -->
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>
