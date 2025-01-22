@@ -3,8 +3,8 @@ $databaseHost = 'localhost';
 $databaseUsername = 'root';
 $databasePassword = '';
 $databaseName = 'migo';
-define('BASE_URL', 'http://localhost/migo');
-define('ADMIN_BASE_URL', 'http://localhost/migo/Admin');
+define('BASE_URL', 'http://localhost/MIGOTravel');
+define('ADMIN_BASE_URL', 'http://localhost/MIGOTravel/Admin');
 define('ADMIN_BASE_PATH', '/Admin');
 
 $conn = mysqli_connect($databaseHost, $databaseUsername,

@@ -1,3 +1,15 @@
+<?php
+$configPath = '../../config/config.php';
+$sideNavPath = '../../includes/sideNav.php';
+$topNavPath = '../../includes/topnav.php';
+
+if (file_exists($configPath)) {
+    include $configPath;
+} else {
+    echo "Configuration file not found.";
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
