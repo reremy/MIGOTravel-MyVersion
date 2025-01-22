@@ -23,11 +23,11 @@ $result = $conn->query($sql);
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/newstyle.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <title>Blog</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Link to the provided CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+    <link rel='stylesheet' href='style.css'>
     <style>
         /* Additional specific styles if needed */
         .blog-list {
@@ -80,7 +80,7 @@ $result = $conn->query($sql);
                     <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
-                    <img src="uploads/kk2.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                    <img src="uploads/kotakinabalu.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
                     <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
@@ -163,6 +163,26 @@ $result = $conn->query($sql);
    
 <?php include 'includes/footer.php'; ?>
 
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper-container', {
+            loop: true, // Infinite loop
+            autoplay: {
+                delay: 5000, // Auto slide every 5 seconds
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            slidesPerView: 1, // Ensure only one slide is visible at a time
+            centeredSlides: true, // Center the active slide
+        });
+    </script>
 </body>
 </html>
 
