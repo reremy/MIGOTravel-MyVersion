@@ -73,7 +73,7 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kota Kinabalu</h3>
                     <p class="text-gray-600 mb-4">A charming modern city offering international-standard hotels and resorts.</p>
-                    <a href="package_info.php?location=KotaKinabalu" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageInfo.php?location=KotaKinabalu" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -81,7 +81,7 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kundasang</h3>
                     <p class="text-gray-600 mb-4">Discover the city of love with its iconic landmarks and cuisine.</p>
-                    <a href="package_info.php?location=Kundasang" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageInfo.php?location=Kundasang" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -89,7 +89,7 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Semporna</h3>
                     <p class="text-gray-600 mb-4">Immerse yourself in a unique blend of tradition and innovation.</p>
-                    <a href="package_info.php?location=Semporna" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageInfo.php?location=Semporna" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
         </div>
