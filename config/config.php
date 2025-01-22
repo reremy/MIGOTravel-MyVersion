@@ -6,6 +6,7 @@ $databaseHost = '127.0.0.1'; // Change to 127.0.0.1
 $databaseUsername = 'root';
 $databasePassword = '';
 $databaseName = 'migo';
+
 $url = "http://localhost/MIGOTravel"; 
 define('BASE_URL', 'http://localhost/MIGOTRravel/');
 define('BASE_PATH', __DIR__);
