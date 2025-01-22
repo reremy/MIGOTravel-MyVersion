@@ -149,7 +149,7 @@
                     <div id="weather-container-semporna" style="text-align:center;">
                         <div id="weatherapi-weather-widget-semporna"></div>
                         <script type='text/javascript'
-                            src='https://www.weatherapi.com/weather/widget.ashx?loc=1680479&wid=3&tu=2&div=weatherapi-weather-widget-semporna'
+                            src='https://www.weatherapi.com/weather/widget.ashx?loc=1680479&wid=3&tu=1&div=weatherapi-weather-widget-semporna'
                             async></script><noscript><a href="https://www.weatherapi.com/weather/q/semporna-1680479"
                                 alt="Hour by hour Semporna weather">10 day hour by hour Semporna weather</a></noscript>
                     </div>
