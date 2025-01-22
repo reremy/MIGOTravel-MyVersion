@@ -3,13 +3,28 @@
 session_start();
 include("config/config.php");
 
-if(isset($_GET['duration']) && ($_GET['duration'] != '0')) {
+// Initialize query with a base query to fetch all packages
+$sql_package = "SELECT * FROM packages WHERE 1";
+
+// Check if the location filter is set and not equal to '0'
+if (isset($_GET['location']) && $_GET['location'] != '0') {
+    $location = $_GET['location'];
+    // Append condition for location
+    $sql_package .= " AND location = '$location'";
+}
+
+// Check if the package type filter (cat) is set
+if (isset($_GET['cat']) && $_GET['cat'] != '') {
+    $cat = $_GET['cat'];
+    // Append condition for package type
+    $sql_package .= " AND type = '$cat'";
+}
+
+// Check if the duration filter is set and not equal to '0'
+if (isset($_GET['duration']) && $_GET['duration'] != '0') {
     $duration = $_GET['duration'];
-    // Adjust query to fetch packages based on duration
-    $sql_package = "SELECT * FROM packages WHERE duration = '$duration'";
-} else {
-    // Fetch all packages if no duration filter is applied
-    $sql_package = "SELECT * FROM packages";
+    // Append condition for duration
+    $sql_package .= " AND duration = '$duration'";
 }
 
 // Execute the query
@@ -17,10 +32,8 @@ $result = mysqli_query($conn, $sql_package);
 $rowcount = mysqli_num_rows($result);
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <title>Package Details</title>
     <meta charset="utf-8">
@@ -77,28 +90,186 @@ $rowcount = mysqli_num_rows($result);
             text-decoration: none;
             color: inherit;
         }
-    </style>
-</head>
 
+        /* Style the section */
+        .section {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        /* Style the form */
+        .filter-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Style each form group */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Style form labels */
+        .form-group label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        /* Style the select elements */
+        .filter-form select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover and focus effect for selects */
+        .filter-form select:hover,
+        .filter-form select:focus {
+            border-color: #0056b3;
+            outline: none;
+            background-color: #fff;
+        }
+
+        /* Style the submit button */
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Hover effect for submit button */
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+</head>
 <body>
     <?php include 'includes/topnav.php'; ?>
+
+    <div class="relative bg-gray-900 h-96">
+        <!-- Swiper Container -->
+        <div class="swiper-container h-full relative">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/kundasang2.jpg" alt="Travel Hero Image 1" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/semporna.jpg" alt="Travel Hero Image 2" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/kotakinabalu.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- Navigation -->
+            <div class="swiper-button-prev z-20"></div>
+            <div class="swiper-button-next z-20"></div>
+        </div>
+
+    <!-- Content Section -->
+    <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+        <div class="text-center pointer-events-auto">
+            <h1 class="text-4xl font-bold text-white mb-4">Exclusive Travel Packages</h1>
+            <p class="text-3xl font-bold text-white mb-8">Browse our curated travel packages designed just for you</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <form action="package.php" method="get" align="center">
+            <select name="location">
+                <option value="0">Location: All</option>
+                <option value="KotaKinabalu">Location: Kota Kinabalu</option>
+                <option value="Kundasang">Location: Kundasang</option>
+                <option value="Semporna">Location: Semporna</option>
+            </select>
+
+            <select name="cat">
+                <option value="">Package Type: All</option>
+                <option value="Budget">Package Type: Budget</option>
+                <option value="Honeymoon">Package Type: Honeymoon</option>
+                <option value="Premium">Package Type: Premium</option>
+            </select>
+
+            <select name="duration">
+                <option value="0">Duration: All</option>
+                <option value="2D1N">Duration: 2D1N</option>
+                <option value="3D2N">Duration: 3D2N</option>
+                <option value="4D3N">Duration: 4D3N</option>
+            </select>
+
+            <input type="submit" value="Search" />
+        </form>
+    </div>
 
     <div class="package-container">
         <?php
         if (isset($result) && mysqli_num_rows($result) > 0) {
-            // Output each product
+            // Output each package
             while ($row = mysqli_fetch_assoc($result)) {
-                // Link to the details page or another URL
                 echo '<div class="package-card">';
                 echo '<a href="package_details.php?id=' . $row["packageID"] . '">';
                 echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
-                echo '<h3>' . $row["packageName"] . '</h3>';
-                echo '<h3>' . $row["location"] . '</h3>';
-                echo '<h3>' . $row["type"] . '</h3>';
+                echo '<h3><strong>' . $row["packageName"] . '</strong></h3>';
+
+                // Check the location value
+                if ($row["location"] == 'KotaKinabalu') {
+                    echo '<h3>Location: Kota Kinabalu</h3>';
+                } elseif ($row["location"] == 'Kundasang') {
+                    echo '<h3>Location: Kundasang</h3>';
+                } elseif ($row["location"] == 'Semporna') {
+                    echo '<h3>Location: Semporna</h3>';
+                }
+
+                // Check the type value
+                if ($row["type"] == 'Budget') {
+                    echo '<h6>Package Type: Budget</h6>';
+                } elseif ($row["type"] == 'Honeymoon') {
+                    echo '<h6>Package Type: Honeymoon</h6>';
+                } elseif ($row["type"] == 'Premium') {
+                    echo '<h6>Package Type: Premium</h6>';
+                }
+
                 echo '<h3>' . $row["description"] . '</h3>';
-                echo '<h3>' . $row["duration"] . '</h3>';
-                echo '<p> Package ID : ' . $row["packageID"] . '</p>';
-                echo '<p> RM ' . $row["price"] . '</p>';
+                
+                // Check the duration value
+                if ($row["duration"] == '2D1N') {
+                    echo '<h3>Duration: 2D1N</h3>';
+                } elseif ($row["duration"] == '3D2N') {
+                    echo '<h3>Duration: 3D2N</h3>';
+                } elseif ($row["duration"] == '4D3N') {
+                    echo '<h3>Duration: 4D3N</h3>';
+                }
+                
+                echo '<p>RM ' . number_format($row["price"], 2) . '</p>';
                 
                 // Check the availability value
                 if ($row["availability"] == 1) {
@@ -108,7 +279,7 @@ $rowcount = mysqli_num_rows($result);
                 }
                 
                 echo '</a>';
-                echo '<br></div>';
+                echo '</div>';
             }
         } else {
             echo "No package found.";
@@ -122,6 +293,26 @@ $rowcount = mysqli_num_rows($result);
         ?>
     </div>
 
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper-container', {
+            loop: true, // Infinite loop
+            autoplay: {
+                delay: 5000, // Auto slide every 5 seconds
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            slidesPerView: 1, // Ensure only one slide is visible at a time
+            centeredSlides: true, // Center the active slide
+        });
+    </script>
 </body>
 
 <?php include 'includes/footer.php'; ?>
