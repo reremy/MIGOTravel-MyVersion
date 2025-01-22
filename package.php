@@ -38,9 +38,10 @@ $rowcount = mysqli_num_rows($result);
     <title>Package Details</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/newstyle.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+    <link rel='stylesheet' href='style.css'>
     <style>
         .package-container {
             display: flex;
@@ -102,24 +103,25 @@ $rowcount = mysqli_num_rows($result);
         /* Style the form */
         .filter-form {
             background-color: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             width: 100%;
-            max-width: 500px;
+            max-width: 800px;
+            transition: all 0.3s ease;
         }
 
         /* Style each form group */
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         /* Style form labels */
         .form-group label {
-            font-weight: bold;
+            font-weight: normal;
             display: block;
-            margin-bottom: 5px;
-            color: #333;
+            margin-bottom: 6px;
+            color: #555;
         }
 
         /* Style the select elements */
@@ -128,36 +130,37 @@ $rowcount = mysqli_num_rows($result);
             padding: 10px;
             font-size: 16px;
             border: 1px solid #ddd;
-            border-radius: 5px;
-            background-color: #fafafa;
+            border-radius: 4px;
+            background-color: #fff;
             color: #333;
             transition: all 0.3s ease;
         }
 
-        /* Hover and focus effect for selects */
         .filter-form select:hover,
         .filter-form select:focus {
-            border-color: #0056b3;
+            border-color: #007bff;
             outline: none;
-            background-color: #fff;
         }
 
         /* Style the submit button */
         .submit-btn {
             width: 100%;
             padding: 12px;
-            font-size: 18px;
+            font-size: 16px;
             color: #fff;
             background-color: #007bff;
             border: none;
-            border-radius: 5px;
+            border-radius: 4px;
             cursor: pointer;
             transition: background-color 0.3s ease;
         }
 
-        /* Hover effect for submit button */
         .submit-btn:hover {
             background-color: #0056b3;
+        }
+
+        .submit-btn:active {
+            background-color: #004080;
         }
     </style>
 
@@ -204,31 +207,37 @@ $rowcount = mysqli_num_rows($result);
     </div>
 
     <div class="section">
-        <form action="package.php" method="get" align="center">
-            <select name="location">
+    <form action="package.php" method="get" class="filter-form">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Location Select -->
+            <select name="location" class="p-2 border rounded-lg shadow-md bg-white">
                 <option value="0">Location: All</option>
                 <option value="KotaKinabalu">Location: Kota Kinabalu</option>
                 <option value="Kundasang">Location: Kundasang</option>
                 <option value="Semporna">Location: Semporna</option>
             </select>
 
-            <select name="cat">
+            <!-- Package Type Select -->
+            <select name="cat" class="p-2 border rounded-lg shadow-md bg-white">
                 <option value="">Package Type: All</option>
                 <option value="Budget">Package Type: Budget</option>
                 <option value="Honeymoon">Package Type: Honeymoon</option>
                 <option value="Premium">Package Type: Premium</option>
             </select>
 
-            <select name="duration">
+            <!-- Duration Select -->
+            <select name="duration" class="p-2 border rounded-lg shadow-md bg-white">
                 <option value="0">Duration: All</option>
                 <option value="2D1N">Duration: 2D1N</option>
                 <option value="3D2N">Duration: 3D2N</option>
                 <option value="4D3N">Duration: 4D3N</option>
             </select>
 
-            <input type="submit" value="Search" />
-        </form>
-    </div>
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn p-2 rounded-lg">Search</button>
+        </div>
+    </form>
+</div>
 
     <div class="package-container">
         <?php
