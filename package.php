@@ -90,7 +90,7 @@ $rowcount = mysqli_num_rows($result);
             while ($row = mysqli_fetch_assoc($result)) {
                 // Link to the details page or another URL
                 echo '<div class="package-card">';
-                echo '<a href="package_details.php?id=' . $row["packageID"] . '">';
+                echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">';
                 echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
                 echo '<h3>' . $row["packageName"] . '</h3>';
                 echo '<h3>' . $row["location"] . '</h3>';

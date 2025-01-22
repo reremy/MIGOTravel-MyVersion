@@ -3,26 +3,28 @@
 session_start();
 include("config/config.php");
 
-// Determine the destination from the query parameter
-$destination = isset($_GET['location']) ? $_GET['location'] : 'KotaKinabalu'; // Default to Kota Kinabalu
+// Check if the package ID is provided
+if (isset($_GET['id'])) {
+    $packageID = $_GET['id'];
 
-// Adjust query to fetch packages based on duration if provided
-if (isset($_GET['duration']) && ($_GET['duration'] != '0')) {
-    $duration = $_GET['duration'];
-    // Adjust query to fetch packages based on duration and destination
-    $sql_package = "SELECT * FROM packages WHERE duration = '$duration' AND location = '$destination'";
+    // Fetch package details
+    $sql_package = "SELECT * FROM packages WHERE packageID = '$packageID'";
+    $result_package = mysqli_query($conn, $sql_package);
+    $package = mysqli_fetch_assoc($result_package);
+
+    // Fetch related activities for the selected package
+    $sql_activities = "SELECT * FROM activities WHERE packageID = '$packageID'";
+    $result_activities = mysqli_query($conn, $sql_activities);
 } else {
-    // Fetch all packages if no duration filter is applied
-    $sql_package = "SELECT * FROM packages WHERE location = '$destination'";
+    echo "Package ID is missing.";
+    exit;
 }
 
-// Execute the query
-$result = mysqli_query($conn, $sql_package);
-$rowcount = mysqli_num_rows($result);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Package Details</title>
     <meta charset="utf-8">
@@ -31,122 +33,116 @@ $rowcount = mysqli_num_rows($result);
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .package-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin: 20px;
+        .package-details {
+            padding: 20px;
+            background-color: #f5f5f5;
         }
 
-        .package-card {
-            width: 400px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        .package-header {
             text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .package-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .package-info img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .activities-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .activity-item {
             background-color: #fff;
-            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        .package-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .package-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .package-card h3 {
-            font-size: 1.2em;
-            margin: 10px 0;
-            color: #333;
-        }
-
-        .package-card p {
-            font-size: 0.9em;
-            color: #666;
-            margin: 0 10px 10px;
-        }
-
-        /* Make the entire card clickable */
-        .package-card a {
+        .back-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3182ce;
+            color: white;
+            border-radius: 5px;
             text-decoration: none;
-            color: inherit;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #2b6cb0;
         }
     </style>
 </head>
 
 <body>
-<?php include 'includes/topnav.php'; ?>
+    <?php include 'includes/topnav.php'; ?>
 
-<!-- Hero Section -->
-<div class="relative bg-gray-900 h-96 flex">
-    <img src="uploads/<?php echo strtolower($destination); ?>.jpg" alt="Travel Hero Image" class="w-full h-full object-cover absolute inset-0 opacity-40"/>
-    
-    <div class="flex w-full relative z-10">
-        <div class="flex-1 flex items-center justify-center">
-            <h1 class="text-4xl font-bold text-white"><?php echo ucfirst($destination); ?></h1>
-        </div>
-        <div class="flex-1 flex items-center justify-center p-6">
-            <p class="text-xl text-white text-justify max-w-lg">
-                <?php
-                // Display a brief description based on the destination
-                if (strtolower($destination) == 'kotakinabalu') {
-                    echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
-                } elseif (strtolower($destination) == 'kundasang') {
-                    echo "Escape to Kundasang, a picturesque highland retreat nestled at the foothills of Mount Kinabalu, the tallest peak in Southeast Asia.";
-                } elseif (strtolower($destination) == 'semporna') {
-                    echo "Explore pristine islands like Bohey Dulang, with its stunning summit view, or relax on the powdery white sands of Mataking and Pom Pom islands.";
-                } else {
-                    echo "Destination not found.";
-                }
-                ?>
-            </p>
-        </div>
+    <div class="package-details">
+        <?php if ($package): ?>
+            <div class="package-header">
+                <h2><?= htmlspecialchars($package['packageName']) ?></h2>
+                <p><?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['duration']) ?></p>
+                <p><?= nl2br(htmlspecialchars($package['description'])) ?></p>
+                <p><strong>Price:</strong> RM <?= number_format($package['price'], 2) ?></p>
+                <p><strong>Availability:</strong> <?= $package['availability'] ? 'Available' : 'Not Available' ?></p>
+                <!-- Display package image -->
+                <?php if (!empty($package['image'])): ?>
+                    <img src="<?= 'uploads/' . htmlspecialchars($package['image']) ?>" alt="<?= htmlspecialchars($package['packageName']) ?>">
+                <?php endif; ?>
+            </div>
+
+            <div class="activities">
+                <h3>Activities Included:</h3>
+                <ul class="activities-list">
+                    <?php if (mysqli_num_rows($result_activities) > 0): ?>
+                        <?php while ($activity = mysqli_fetch_assoc($result_activities)): ?>
+                            <li class="activity-item">
+                                <h4><?= htmlspecialchars($activity['activityName']) ?></h4>
+                                <p><?= nl2br(htmlspecialchars($activity['description'])) ?></p>
+                                <p><strong>Availability:</strong> <?= $activity['availability'] ? 'Available' : 'Not Available' ?></p>
+                            </li>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <p>No activities available for this package.</p>
+                    <?php endif; ?>
+                </ul>
+            </div>
+
+            <!-- Back to Package List button -->
+            <a href="package.php" class="back-button a">Back to Package List</a>
+
+        <?php else: ?>
+            <p>Package not found.</p>
+        <?php endif; ?>
+
+       
     </div>
-</div>
 
-<div class="package-container">
-    <?php
-    if (isset($result) && mysqli_num_rows($result) > 0) {
-        // Output each package
-        while ($row = mysqli_fetch_assoc($result)) {
-            echo '<div class="package-card">';
-            echo '<a href="package_details.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
-            // Check if the image field exists
-            if (isset($row["image"])) {
-                echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
-            } else {
-                echo '<img src="uploads/default.jpg" alt="Default Image">'; // Fallback image
-            }
-            echo '<h3>' . $row["packageName"] . '</h3>';
-            echo '<h3>' . $row["description"] . '</h3>';
-            echo '<h3>' . $row["duration"] . '</h3>';
-            echo '<p> Package ID : ' . $row["packageID"] . '</p>';
-            echo '<p> RM ' . $row["price"] . '</p>';
-            echo '<h3>' . ($row["availability"] ? 'Available' : 'Not Available') . '</h3>';
-            echo '</a>';
-            echo '<br></div>';
-        }
-    } else {
-        echo "No package found.";
-    }
-    // Free result set
-    if (isset($result)) {
-        mysqli_free_result($result);
-    }
-    // Close connection
-    mysqli_close($conn);
-    ?>
-</div>
-
-<?php include 'includes/footer.php'; ?>
+    <?php include 'includes/footer.php'; ?>
 
 </body>
+
 </html>
+
+<?php
+// Free result set
+if (isset($result_package)) {
+    mysqli_free_result($result_package);
+}
+if (isset($result_activities)) {
+    mysqli_free_result($result_activities);
+}
+// Close connection
+mysqli_close($conn);
+?>
