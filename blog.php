@@ -80,7 +80,7 @@ $result = $conn->query($sql);
                     <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
-                    <img src="uploads/kk2.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                    <img src="uploads/kotakinabalu.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
                     <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
