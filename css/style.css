@@ -62,6 +62,7 @@ nav .bg-blue-600:hover {
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 1rem;
+    text-align: center;
     color: #ffdd57; /* Vibrant yellow for title */
 }
 
@@ -71,6 +72,7 @@ nav .bg-blue-600:hover {
     margin-bottom: 0;
     color: #d1d5db; /* Light gray for subtitle */
     line-height: 1.8;
+    text-align: center;
 }
 
 @media (min-width: 768px) {
