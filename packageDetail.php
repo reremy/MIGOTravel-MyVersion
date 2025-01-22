@@ -55,6 +55,14 @@ if (isset($_GET['id'])) {
             border-radius: 8px;
         }
 
+        .package-image {
+        width: 300px;
+        height: auto;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        }
+
         .activities-list {
             list-style-type: none;
             padding: 0;
@@ -96,12 +104,10 @@ if (isset($_GET['id'])) {
                 <p><?= nl2br(htmlspecialchars($package['description'])) ?></p>
                 <p><strong>Price:</strong> RM <?= number_format($package['price'], 2) ?></p>
                 <p><strong>Availability:</strong> <?= $package['availability'] ? 'Available' : 'Not Available' ?></p>
-                <!-- Display package image -->
-                <?php if (!empty($package['image'])): ?>
-                    <img src="<?= 'uploads/' . htmlspecialchars($package['image']) ?>" alt="<?= htmlspecialchars($package['packageName']) ?>">
-                <?php endif; ?>
+                
+                <!-- Display package image with a class -->
+                <img src="<?= htmlspecialchars($package['image']) ?>" alt="<?= htmlspecialchars($package['packageName']) ?>" class="package-image" />
             </div>
-
             <div class="activities">
                 <h3>Activities Included:</h3>
                 <ul class="activities-list">
