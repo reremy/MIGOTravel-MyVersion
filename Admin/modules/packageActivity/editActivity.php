@@ -1,0 +1,71 @@
+<?php
+$configPath = '../../config/config.php';
+
+if (file_exists($configPath)) {
+    include $configPath;
+} else {
+    echo "Configuration file not found.";
+}
+
+$activityID = $_GET['id'];
+
+$sql = "SELECT * FROM activities WHERE activityID = $activityID";
+$result = mysqli_query($conn, $sql);
+$activity = mysqli_fetch_assoc($result);
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $activityName = mysqli_real_escape_string($conn, $_POST['activityName']);
+    $description = mysqli_real_escape_string($conn, $_POST['description']);
+    $availability = isset($_POST['availability']) ? 1 : 0;
+    $packageID = intval($_POST['packageID']);
+
+    $update_sql = "UPDATE activities SET activityName='$activityName', description='$description', availability='$availability', packageID='$packageID' WHERE activityID = $activityID";
+
+    if (mysqli_query($conn, $update_sql)) {
+        echo "Activity updated successfully.";
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
+
+    mysqli_close($conn);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+    <link rel="stylesheet" type="text/css" href="../../css/admin.css">
+    <title>Edit Activity</title>
+</head>
+<body>
+    <h2>Edit Activity</h2>
+    <form method="POST">
+        <label for="activityName">Activity Name:</label><br>
+        <input type="text" name="activityName" value="<?= $activity['activityName'] ?>" required><br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea name="description" rows="6" required><?= $activity['description'] ?></textarea><br><br>
+
+        <label for="availability">Availability:</label><br>
+        <input type="checkbox" name="availability" <?= $activity['availability'] ? 'checked' : '' ?>><br><br>
+
+        <label for="packageID">Package:</label><br>
+        <select name="packageID" required>
+            <?php
+            $packages_sql = "SELECT packageID, packageName FROM packages WHERE availability = 1";
+            $packages_result = mysqli_query($conn, $packages_sql);
+
+            while ($row = mysqli_fetch_assoc($packages_result)) {
+                $selected = $row['packageID'] == $activity['packageID'] ? 'selected' : '';
+                echo "<option value='" . $row['packageID'] . "' $selected>" . $row['packageName'] . "</option>";
+            }
+            ?>
+        </select><br><br>
+
+        <button type="submit">Update Activity</button>
+    </form>
+</body>
+</html>

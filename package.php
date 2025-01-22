@@ -245,7 +245,7 @@ $rowcount = mysqli_num_rows($result);
             // Output each package
             while ($row = mysqli_fetch_assoc($result)) {
                 echo '<div class="package-card">';
-                echo '<a href="package_details.php?id=' . $row["packageID"] . '">';
+                echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">';
                 echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
                 echo '<h3><strong>' . $row["packageName"] . '</strong></h3>';
 
