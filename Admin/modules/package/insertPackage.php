@@ -28,6 +28,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Move uploaded file to target directory
     if ($upload_ok && move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
+        // Debugging: Output image path to verify
+        echo "Target File Path for DB: " . $target_fileDB . "<br>";
+
         // Insert package into database
         $sql = "INSERT INTO packages (packageName, location, type, description, price, duration, image, availability) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
