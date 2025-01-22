@@ -6,8 +6,8 @@ $databaseHost = '127.0.0.1'; // Change to 127.0.0.1
 $databaseUsername = 'root';
 $databasePassword = '';
 $databaseName = 'migo';
-$url = "http://localhost/ppms"; 
-define('BASE_URL', 'http://localhost/migo/');
+$url = "http://localhost/migotravel"; 
+define('BASE_URL', 'http://localhost/migotravel/');
 define('BASE_PATH', __DIR__);
 
 $conn = mysqli_connect($databaseHost, $databaseUsername, $databasePassword, $databaseName); 

@@ -33,8 +33,8 @@
     <i class="fa fa-caret-down"></i>
   </button>
   <div class="dropdown-container">
-    <a href="<?php echo ADMIN_BASE_URL; ?>Admin\modules\package\adminBlog\blogForm.php">Create Blog</a>
-    <a href="<?php echo ADMIN_BASE_URL; ?>Admin\modules\package\adminBlog\blogList.php">Manage Blog</a>
+    <a href="<?php echo ADMIN_BASE_URL; ?>/modules/adminBlog/blogForm.php">Create Blog</a>
+    <a href="<?php echo ADMIN_BASE_URL; ?>/modules/adminBlog/blogList.php">Manage Blog</a>
   </div>
 
 
