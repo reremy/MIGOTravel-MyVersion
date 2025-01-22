@@ -40,7 +40,7 @@ if (file_exists($configPath)) {
         <div class="rowform">
             <?php
             if (isset($conn) && $conn instanceof mysqli) {
-                $sql_package = "SELECT packageID, packageName, description, price, duration, inclusions, availability 
+                $sql_package = "SELECT packageID, packageName, description, location, type, price, duration, image, availability 
                                 FROM packages
                                 ORDER BY packageID ASC";
                 $result = mysqli_query($conn, $sql_package);
@@ -53,6 +53,8 @@ if (file_exists($configPath)) {
                     echo "<th>Package ID</th>";
                     echo "<th>Package Name</th>";
                     echo "<th>Description</th>";
+                    echo "<th>Location</th>";
+                    echo "<th>Type</th>";
                     echo "<th>Price (RM)</th>";
                     echo "<th>Duration</th>";
                     echo "<th>Availability</th>";
@@ -66,14 +68,16 @@ if (file_exists($configPath)) {
                         echo "<td>" . htmlspecialchars($row["packageID"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["packageName"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["description"]) . "</td>";
+                        echo "<td>" . htmlspecialchars($row["location"]) . "</td>";
+                        echo "<td>" . htmlspecialchars($row["type"]) . "</td>";
                         echo "<td>" . number_format($row["price"], 2) . "</td>";
                         echo "<td>" . htmlspecialchars($row["duration"]) . "</td>";
                         echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
 
                         // Display Image
                         echo "<td>";
-                        if (!empty($row["inclusions"])) {
-                            echo "<img src='../../uploads/" . htmlspecialchars($row["inclusions"]) . "' alt='Package Image' style='max-width:100px; height:auto;'>";
+                        if (!empty($row["image"])) {
+                            echo "<img src='../../uploads/" . htmlspecialchars($row["image"]) . "' alt='Package Image' style='max-width:100px; height:auto;'>";
                         } else {
                             echo "No Image";
                         }
