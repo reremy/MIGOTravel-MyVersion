@@ -29,7 +29,7 @@
                     <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
-                    <img src="uploads/kk2.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                    <img src="uploads/kotakinabalu.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
                 </div>
                 <div class="swiper-slide relative">
                     <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
@@ -69,11 +69,11 @@
         <h2 class="text-3xl font-bold text-gray-900 mb-8">Destinations</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-                <img src="uploads/kk2.jpg" alt="Destination 1" class="w-full h-48 object-cover"/>
+                <img src="uploads/kotakinabalu.jpg" alt="Destination 1" class="w-full h-48 object-cover"/>
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kota Kinabalu</h3>
                     <p class="text-gray-600 mb-4">A charming modern city offering international-standard hotels and resorts.</p>
-                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageDetail.php?location=KotaKinabalu" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -81,7 +81,7 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kundasang</h3>
                     <p class="text-gray-600 mb-4">Discover the city of love with its iconic landmarks and cuisine.</p>
-                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageDetail.php?location=Kundasang" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -89,7 +89,7 @@
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Semporna</h3>
                     <p class="text-gray-600 mb-4">Immerse yourself in a unique blend of tradition and innovation.</p>
-                    <a href="package.php" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
+                    <a href="packageDetail.php?location=Semporna" class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check Package</a>
                 </div>
             </div>
         </div>
