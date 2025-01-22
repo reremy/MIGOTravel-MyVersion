@@ -1,6 +1,6 @@
 <?php
 // Include database configuration
-session_start();
+//session_start();
 include("config/config.php");
 
 // Initialize query with a base query to fetch all packages

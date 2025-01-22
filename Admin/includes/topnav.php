@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MIGOTravel - Your Journey Begins Here</title>
@@ -16,7 +19,12 @@
                     <input type="text" placeholder="Search" class="p-2 border rounded w-64"/>
                     <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Search</button>
                 </div>
-                <a href="login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>
+                <?php if (isset($_SESSION['firstName'])): ?>
+                    <span class="text-gray-700">Welcome, <?php echo htmlspecialchars($_SESSION['firstName']); ?>!</span>
+                    <a href="../Admin/modules/adminAuthModule/admin_logout.php" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Logout</a>
+                <?php else: ?>
+                    <a href="../Admin/modules/adminAuthModule/admin_login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
