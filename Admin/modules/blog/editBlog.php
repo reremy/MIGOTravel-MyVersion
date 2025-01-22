@@ -1,5 +1,7 @@
 <?php
-include("../../config/config.php");
+$configPath = '../../config/config.php';
+$sideNavPath = '../../includes/sideNav.php';
+$topNavPath = '../../includes/topnav.php';
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
