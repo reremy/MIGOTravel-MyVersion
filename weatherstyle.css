@@ -1,0 +1,97 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f7f7f700;
+}
+
+/* Container Styling */
+#weather-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+/* Main Heading */
+h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+/* Weather Row Layout */
+.weather-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap; /* Allow cards to wrap on smaller screens */
+}
+
+/* Individual Weather Cards */
+.weather-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Card Location Heading */
+.weather-card h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* Weather Info Container */
+.weather-info {
+    margin-top: 15px;
+}
+
+/* Weather Icon */
+.weather-info img {
+    width: 50px;
+    height: 50px;
+    margin: 10px 0;
+}
+
+/* Weather Data Paragraphs */
+.weather-info p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+/* Responsiveness: Stack Cards on Smaller Screens */
+@media (max-width: 768px) {
+    .weather-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .weather-card {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+
+    .weather-info p {
+        font-size: 14px;
+    }
+}
+
