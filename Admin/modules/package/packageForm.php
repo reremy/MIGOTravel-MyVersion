@@ -47,6 +47,22 @@ if (file_exists($configPath)) {
             <label for="description">Description:</label><br>
             <textarea id="description" name="description" rows="4" required></textarea><br><br>
 
+            <label for="location">Location:</label><br>
+            <select id="location" name="location" required>
+                <option value="">Select Location</option>
+                <option value="KotaKinabalu">Kota Kinabalu</option>
+                <option value="Kundasang">Kundasang</option>
+                <option value="Semporna">Semporna</option>
+            </select><br><br>
+
+            <label for="type">Type:</label><br>
+            <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="Budget">Budget</option>
+                <option value="Honeymoon">Honeymoon</option>
+                <option value="Premium">Premium</option>
+            </select><br><br>
+
             <label for="price">Price (RM):</label><br>
             <input type="number" id="price" name="price" min="0.01" step="0.01" required><br><br>
 

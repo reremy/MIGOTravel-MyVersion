@@ -1,54 +1,87 @@
 <?php
+// Include DB config
 include("../../config/config.php");
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $packageID = $_POST["packageID"];
-    $packageName = $_POST["packageName"];
-    $description = $_POST["description"];
-    $price = $_POST["price"];
-    $duration = $_POST["duration"];
-    $availability = isset($_POST["availability"]) ? 1 : 0;
+// Check if ID is provided
+if (isset($_GET['id'])) {
+    $packageID = intval($_GET['id']);
 
-    // Check if an image was uploaded
-    if (isset($_FILES['inclusions']) && $_FILES['inclusions']['error'] == 0) {
-        $fileTmpPath = $_FILES['inclusions']['tmp_name'];
-        $fileName = $_FILES['inclusions']['name'];
-        $fileType = $_FILES['inclusions']['type'];
-        $fileSize = $_FILES['inclusions']['size'];
+    // Retrieve existing package data
+    $sql = "SELECT * FROM packages WHERE packageID = ?";
+    $stmt = mysqli_prepare($conn, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $packageID);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
-        // Validate the file type (JPEG, PNG only)
-        $allowedTypes = ['image/jpeg', 'image/png'];
-        if (in_array($fileType, $allowedTypes)) {
-            // Define the upload directory
-            $uploadDir = '../../uploads/';
-            $destination = $uploadDir . basename($fileName);
-
-            // Move the uploaded file to the destination directory
-            if (move_uploaded_file($fileTmpPath, $destination)) {
-                // Save file path (relative) in the database
-                $filePath = 'uploads/' . basename($fileName);
-
-                // Update the package information in the database
-                $sql = "UPDATE packages SET packageName = ?, description = ?, price = ?, duration = ?, inclusions = ?, availability = ? WHERE packageID = ?";
-                $stmt = mysqli_prepare($conn, $sql);
-                mysqli_stmt_bind_param($stmt, "ssdssii", $packageName, $description, $price, $duration, $filePath, $availability, $packageID);
-
-                if (mysqli_stmt_execute($stmt)) {
-                    echo "Package updated successfully!";
-                } else {
-                    echo "Error: " . mysqli_error($conn);
-                }
-                mysqli_stmt_close($stmt);
-            } else {
-                echo "Error moving the uploaded file.";
-            }
-        } else {
-            echo "Please upload a valid image file (JPEG/PNG).";
-        }
+    if ($row = mysqli_fetch_assoc($result)) {
+        $packageName = $row['packageName'];
+        $description = $row['description'];
+        $location = $row['location'];
+        $type = $row['type'];
+        $price = $row['price'];
+        $duration = $row['duration'];
+        $image = $row['image'];
+        $availability = $row['availability'];
     } else {
-        echo "Error uploading file.";
+        echo "Package not found.";
+        exit;
+    }
+    mysqli_stmt_close($stmt);
+} else {
+    echo "Invalid request.";
+    exit;
+}
+
+// Handle Package Update form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $packageName = $_POST['packageName'];
+    $description = $_POST['description'];
+    $location = $_POST['location'];
+    $type = $_POST['type'];
+    $price = $_POST['price'];
+    $duration = $_POST['duration'];
+    $availability = isset($_POST['availability']) ? 1 : 0;
+
+    $uploadDir = '../../../uploads/';
+    $imagePath = null;
+
+    // Check if a new image is uploaded
+    if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+        $tmpName = $_FILES['image']['tmp_name'];
+        $fileName = basename($_FILES['image']['name']);
+        $targetPath = $uploadDir . $fileName;
+
+        // Move the uploaded file
+        if (move_uploaded_file($tmpName, $targetPath)) {
+            $imagePath = "uploads/" . $fileName;
+
+            // Optional: Delete the old image if necessary
+            if (file_exists($uploadDir . $image)) {
+                unlink($uploadDir . $image);
+            }
+        }
     }
 
+    if ($imagePath) {
+        $sql = "UPDATE packages SET packageName = ?, description = ?, location = ?, type = ?, price = ?, duration = ?, image = ?, availability = ? WHERE packageID = ?";
+        $stmt = mysqli_prepare($conn, $sql);
+        mysqli_stmt_bind_param($stmt, "ssssdsisi", $packageName, $description, $location, $type, $price, $duration, $imagePath, $availability, $packageID);
+    } else {
+        $sql = "UPDATE packages SET packageName = ?, description = ?, location = ?, type = ?, price = ?, duration = ?, availability = ? WHERE packageID = ?";
+        $stmt = mysqli_prepare($conn, $sql);
+        mysqli_stmt_bind_param($stmt, "ssssdsii", $packageName, $description, $location, $type, $price, $duration, $availability, $packageID);
+    }
+
+    // Execute query
+    if (mysqli_stmt_execute($stmt)) {
+        echo "Package updated successfully!";
+        header("Location: packageList.php");
+        exit;
+    } else {
+        echo "Error: " . mysqli_stmt_error($stmt);
+    }
+
+    mysqli_stmt_close($stmt);
     mysqli_close($conn);
 }
 ?>
@@ -62,7 +95,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" type="text/css" href="../../css/admin.css">
     <title>Edit Package</title>
 </head>
-
 <body>
     <div class="topNav">
         <img src="../../img/coffee_logo.png" alt="Logo">
@@ -71,21 +103,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </a>
     </div>
 
-    <?php
-    include '../../includes/sideNav.php';
-    ?>
+    <?php include '../../includes/sideNav.php'; ?>
 
     <div class="main">
-        <h2 style="text-align: center;">Edit Package ID: <?= $packageID ?></h2>
+        <h2 style="text-align: center;">Edit Package ID: <?= htmlspecialchars($packageID) ?></h2>
         <div class="rowform">
             <form action="" method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="packageID" value="<?= htmlspecialchars($packageID) ?>">
-
                 <label for="packageName">Package Name:</label>
                 <input type="text" id="packageName" name="packageName" value="<?= htmlspecialchars($packageName) ?>" required><br><br>
 
                 <label for="description">Description:</label>
                 <textarea id="description" name="description" rows="4" required><?= htmlspecialchars($description) ?></textarea><br><br>
+
+                <label for="location">Location:</label><br>
+                <select id="location" name="location" required>
+                    <option value="KotaKinabalu" <?= $location == 'KotaKinabalu' ? 'selected' : '' ?>>Kota Kinabalu</option>
+                    <option value="Kundasang" <?= $location == 'Kundasang' ? 'selected' : '' ?>>Kundasang</option>
+                    <option value="Semporna" <?= $location == 'Semporna' ? 'selected' : '' ?>>Semporna</option>
+                </select><br><br>
+
+                <label for="type">Type:</label><br>
+                <select id="type" name="type" required>
+                    <option value="Budget" <?= $type == 'Budget' ? 'selected' : '' ?>>Budget</option>
+                    <option value="Honeymoon" <?= $type == 'Honeymoon' ? 'selected' : '' ?>>Honeymoon</option>
+                    <option value="Premium" <?= $type == 'Premium' ? 'selected' : '' ?>>Premium</option>
+                </select><br><br>
 
                 <label for="price">Price:</label>
                 <input type="text" id="price" name="price" value="<?= htmlspecialchars($price) ?>" required><br><br>
@@ -98,8 +140,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <option value="Custom" <?= $duration == 'Custom' ? 'selected' : '' ?>>Custom</option>
                 </select><br><br>
 
-                <label for="inclusions">Inclusion Image (JPEG/PNG):</label>
-                <input type="file" id="inclusions" name="inclusions" accept="image/jpeg, image/png" required><br><br>
+                <label for="image">Image (JPEG/PNG):</label>
+                <input type="file" id="image" name="image" accept="image/jpeg, image/png"><br><br>
 
                 <label for="availability">Availability:</label>
                 <input type="checkbox" id="availability" name="availability" <?= $availability ? 'checked' : '' ?>><br><br>

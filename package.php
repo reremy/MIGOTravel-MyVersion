@@ -91,7 +91,7 @@ $rowcount = mysqli_num_rows($result);
                 // Link to the details page or another URL
                 echo '<div class="package-card">';
                 echo '<a href="package_details.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
-                echo '<img src="' . $row["inclusions"] . '" alt="' . $row["packageName"] . '">';
+                echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
                 echo '<h3>' . $row["packageName"] . '</h3>';
                 echo '<h3>' . $row["description"] . '</h3>';
                 echo '<h3>' . $row["duration"] . '</h3>';
