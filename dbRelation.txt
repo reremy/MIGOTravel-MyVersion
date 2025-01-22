@@ -1,0 +1,10 @@
+Table	        Relationship Type	    Connected Table	    Foreign Key
+user	        One-to-Many	            reservation	        userID
+user	        One-to-Many	            blog	            userID
+user	        One-to-Many	            review	            userID
+reservation	    Many-to-One	            package	            packageID
+reservation	    Many-to-One	            accomodation	    accomodationID
+package	        One-to-Many	            activity	        packageID
+accomodation	Many-to-One	            location	        locationID
+activity	    Many-to-One	            location	        locationID
+review	        Many-to-One	            package	            packageID
