@@ -259,10 +259,6 @@ CREATE TABLE `users` (
 
 --
 -- Dumping data for table `users`
---
-
-INSERT INTO `users` (`userID`, `firstName`, `lastName`, `email`, `password`, `phoneNumber`, `role`, `createdAt`) VALUES
-(1, 'fiq', 'san', 'fiq@123', '$2y$10$E6/TQtAsiBFe8tG1Alnu8.4KmObBGvPqDo8xeoV2AMzaNYQaZtpgi', '01113278397', 'user', '2025-01-21 19:30:22');
 
 --
 -- Indexes for dumped tables
