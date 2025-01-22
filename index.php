@@ -104,7 +104,7 @@
                     </div>
 
                     <div class="flex justify-center mt-4">
-                        <a href="packageDetail.php?location=KotaKinabalu"
+                        <a href="packageInfo.php?location=KotaKinabalu"
                             class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
                             Package</a>
                     </div>
@@ -130,7 +130,7 @@
                     </div>
                     <!-- Wrap the button in a div for centering -->
                     <div class="flex justify-center mt-4">
-                        <a href="packageDetail.php?location=KotaKinabalu"
+                        <a href="packageInfo.php?location=Kundasang"
                             class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
                             Package</a>
                     </div>
@@ -157,7 +157,7 @@
 
                     <!-- Wrap the button in a div for centering -->
                     <div class="flex justify-center mt-4">
-                        <a href="packageDetail.php?location=KotaKinabalu"
+                        <a href="packageInfo.php?location=Semporna"
                             class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
                             Package</a>
                     </div>
