@@ -360,14 +360,8 @@ INSERT INTO `users` (`userID`, `firstName`, `lastName`, `email`, `password`, `ph
 (1, 'fiq', 'san', 'fiq@123', '$2y$10$E6/TQtAsiBFe8tG1Alnu8.4KmObBGvPqDo8xeoV2AMzaNYQaZtpgi', '01113278397', 'user', '2025-01-21 19:30:22');
 
 INSERT INTO `packages` (`packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
-('Homey Seafron Hostel', 'KotaKinabalu', 'Budget', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('Toojou', 'KotaKinabalu', 'Budget', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('AC Resident', 'KotaKinabalu', 'Budget', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('Homey Seafron Hostel', 'KotaKinabalu', 'Honeymoon', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('Toojou', 'KotaKinabalu', 'Honeymoon', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('AC Resident', 'KotaKinabalu', 'Honeymoon', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('Homey Seafron Hostel', 'KotaKinabalu', 'Premium', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('Toojou', 'KotaKinabalu', 'Premium', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP),
-('AC Resident', 'KotaKinabalu', 'Premium', 'text', 999.99, '3D2N', 'images/honeymoon.jpg', 1, CURRENT_TIMESTAMP);
+('Homey Seafron Hostel', 'KotaKinabalu', 'Budget', 'text', 179.00, '2D1N', 'uploads/Homy.jpg', 1, CURRENT_TIMESTAMP),
+('Blue Mountain Lodge', 'Kundasang', 'Honeymoon', 'text', 399.99, '3D2N', 'uploads/Blue.jpg', 1, CURRENT_TIMESTAMP),
+('Dayang', 'Semporna', 'Premium', 'text', 900.00, '4D3N', 'uploads/Dayang.jpg', 1, CURRENT_TIMESTAMP),
 
 

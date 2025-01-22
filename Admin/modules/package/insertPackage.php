@@ -1,14 +1,15 @@
 <?php
+// Include db config
 include("../../config/config.php");
 
+// Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $packageName = $_POST["packageName"];
-    $description = $_POST["description"];
-    $location = $_POST["location"];
-    $type = $_POST["type"];
-    $price = $_POST["price"];
-    $duration = $_POST["duration"];
-    $availability = isset($_POST["availability"]) ? 1 : 0;
+    $packageName = $_POST['packageName'];
+    $location = $_POST['location'];
+    $type = $_POST['type'];
+    $description = $_POST['description'];
+    $price = $_POST['price'];
+    $duration = $_POST['duration'];
 
     // Handle image upload
     $target_dir = "../../../uploads/";
@@ -28,14 +29,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Move uploaded file to target directory
     if ($upload_ok && move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {
-        // Debugging: Output image path to verify
-        echo "Target File Path for DB: " . $target_fileDB . "<br>";
-
-        // Insert package into database
+        $availability = 1; // Default to available
         $sql = "INSERT INTO packages (packageName, location, type, description, price, duration, image, availability) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = mysqli_prepare($conn, $sql);
-        mysqli_stmt_bind_param($stmt, "ssssdsis", $packageName, $location, $type, $description, $price, $duration, $target_fileDB, $availability);
+        mysqli_stmt_bind_param($stmt, "ssssdsss", $packageName, $location, $type, $description, $price, $duration, $target_fileDB, $availability);
 
         if (mysqli_stmt_execute($stmt)) {
             echo "<br>Package added successfully";
