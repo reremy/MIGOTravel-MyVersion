@@ -268,10 +268,7 @@ if (isset($_GET['id'])) {
 
             <!-- Back to Package List button -->
             <a href="package.php" class="back-button">Back to Package List</a>
-            <a href="reservation.php" class="back-button">Book Now</a>
-
-
-            <a href="reservation.php?id=<?= $package['packageID'] ?>" class="book-now-button bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block mt-4">Book Now</a>
+            <a href="reservation.php?id=<?= $package['packageID'] ?>" class="back-button">Book Now</a>
 
 
         <?php else: ?>
