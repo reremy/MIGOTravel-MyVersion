@@ -86,10 +86,12 @@ CREATE TABLE `contacts` (
 CREATE TABLE `packages` (
   `packageID` int(11) NOT NULL,
   `packageName` varchar(100) DEFAULT NULL,
+  `location` enum('KotaKinabalu','Kundasang','Semporna') DEFAULT NULL,
+  `type` enum('Budget','Honeymoon','Premium') DEFAULT NULL,
   `description` text DEFAULT NULL,
   `price` decimal(10,2) DEFAULT NULL,
   `duration` enum('2D1N','3D2N','4D3N','Custom') DEFAULT NULL,
-  `inclusions` text DEFAULT NULL,
+  `image` text DEFAULT NULL,
   `availability` tinyint(1) DEFAULT 1,
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
