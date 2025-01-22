@@ -1,32 +1,82 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Jan 13, 2025 at 02:05 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- User Table
+CREATE TABLE user (
+    userID INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    fname VARCHAR(50) NOT NULL,
+    lname VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    pw VARCHAR(255) NOT NULL,
+    phoneNum VARCHAR(15) NOT NULL,
+    role ENUM('admin', 'user') DEFAULT 'user',
+    createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP()
+);
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
+-- Package Table
+CREATE TABLE package (
+    packageID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    type ENUM('Budget', 'Honeymoon', 'Premium') NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    duration INT NOT NULL
+);
 
+-- Location Table
+CREATE TABLE location (
+    locationID INT AUTO_INCREMENT PRIMARY KEY,
+    locationName VARCHAR(100) NOT NULL
+);
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
+-- Accommodation Table
+CREATE TABLE accomodation (
+    accID INT AUTO_INCREMENT PRIMARY KEY,
+    accName VARCHAR(100) NOT NULL,
+    locationID INT,
+    roomtype VARCHAR(100) NOT NULL,
+    availability BOOLEAN NOT NULL,
+    FOREIGN KEY (locationID) REFERENCES location(locationID)
+);
 
---
--- Database: `migo`
---
+-- Activity Table
+CREATE TABLE activity (
+    activityID INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    locationID INT,
+    packageID INT,
+    img VARCHAR(255),
+    availability BOOLEAN NOT NULL,
+    FOREIGN KEY (locationID) REFERENCES location(locationID),
+    FOREIGN KEY (packageID) REFERENCES package(packageID)
+);
 
--- --------------------------------------------------------
+-- Blog Table
+CREATE TABLE blog (
+    blogID INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+    img VARCHAR(255),
+    author VARCHAR(50) NOT NULL,
+    date DATE NOT NULL
+);
 
---
--- Table structure for table `accommodations`
---
+-- Reservation Table
+CREATE TABLE reservation (
+    reservationID INT AUTO_INCREMENT PRIMARY KEY,
+    userID INT,
+    packageID INT,
+    accomodationID INT,
+    price DECIMAL(10, 2) NOT NULL,
+    status ENUM('Paid', 'Unpaid') NOT NULL,
+    date DATE NOT NULL,
+    duration INT NOT NULL,
+    pax INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (userID) REFERENCES user(userID),
+    FOREIGN KEY (packageID) REFERENCES package(packageID),
+    FOREIGN KEY (accomodationID) REFERENCES accomodation(accID)
+);
 
+<<<<<<< HEAD
 CREATE TABLE `accommodations` (
   `accommodationID` int(11) NOT NULL,
   `accommodationName` varchar(100) DEFAULT NULL,
@@ -358,3 +408,18 @@ COMMIT;
 
 INSERT INTO `users` (`userID`, `firstName`, `lastName`, `email`, `password`, `phoneNumber`, `role`, `createdAt`) VALUES
 (1, 'fiq', 'san', 'fiq@123', '$2y$10$E6/TQtAsiBFe8tG1Alnu8.4KmObBGvPqDo8xeoV2AMzaNYQaZtpgi', '01113278397', 'user', '2025-01-21 19:30:22');
+=======
+-- Review Table
+CREATE TABLE review (
+    reviewID INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+    img VARCHAR(255),
+    userID INT NOT NULL,
+    date DATE NOT NULL,
+    packageID INT,
+    rating INT CHECK (rating BETWEEN 1 AND 5),
+    FOREIGN KEY (packageID) REFERENCES package(packageID),
+    FOREIGN KEY (userID) REFERENCES user(userID)
+);
+>>>>>>> 072124df815d932557652f9469071ed4fc1806bc
