@@ -9,6 +9,14 @@
 </head>
 
 <body>
+
+<?php if (isset($_SESSION['username'])): ?>
+    <div class="p-4 bg-green-100 text-green-800">
+        Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>!
+    </div>
+<?php endif; 
+?>
+
 <!-- Login Modal -->
 <div id="loginModal" class="modal">
     <div class="flex items-center justify-center min-h-screen p-4">
@@ -51,6 +59,7 @@
 
 <?php
 session_start();
+include("../config/config.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];

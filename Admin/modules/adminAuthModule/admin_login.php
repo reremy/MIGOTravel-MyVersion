@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->fetch();
 
     if ($stmt->num_rows > 0 && password_verify($password, $hashed_password)) {
-        $_SESSION['userID'] = $userID;
+        $_SESSION['adminID'] = $userID;
         $_SESSION['firstName'] = $firstName;
         $_SESSION['role'] = 'admin';
         echo "<script>alert('Login successful! Redirecting to homepage...'); window.location.href = '../../index.php';</script>";
