@@ -151,7 +151,7 @@ $result = $conn->query($sql);
                              alt="Blog Image" 
                              class="card-img">
                         <h3><?php echo htmlspecialchars($row['title']); ?></h3>
-                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100)) . '.'; ?></p>
+                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100000)) . '.'; ?></p>
                     </div>
                 <?php endwhile; ?>
             <?php else: ?>
