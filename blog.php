@@ -31,7 +31,7 @@ $result = $conn->query($sql);
     <style>
         /* Additional specific styles if needed */
         .blog-list {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 2rem auto;
             padding: 0 1rem;
         }
@@ -43,31 +43,106 @@ $result = $conn->query($sql);
         }
 
         @media (min-width: 768px) {
-            .blog-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 1200px; /* Set a max-width for the grid */
+        margin: 0 auto; /* Center the grid */
         }
-
+        }
         .blog-card {
             background: #fff;
+            max-width: 100%;
             padding: 1.5rem;
             border-radius: 0.75rem;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
+
     </style>
 </head>
 <body>
     <?php include 'includes/topnav.php'; ?>
 
     <section class="hero">
-    <div class="overlay">
-        <h1 class="hero-title">Welcome to Our Blog</h1>
-        <p class="hero-subtitle">Explore our latest articles and updates</p>
+    <div class="relative bg-gray-900 h-96">
+        <!-- Swiper Container -->
+        <div class="swiper-container h-full relative">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/kundasang2.jpg" alt="Travel Hero Image 1" class="w-full h-full object-cover opacity-40"/>
+                </div>  
+                <!-- Slide 2 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/semporna.jpg" alt="Travel Hero Image 2" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide relative">
+                    <img src="uploads/sipadan.png" alt="Travel Hero Image 3" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/kk2.jpg" alt="Travel Hero Image 4" class="w-full h-full object-cover opacity-40"/>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="uploads/tgaru.jpg" alt="Travel Hero Image 5" class="w-full h-full object-cover opacity-40"/>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- Navigation -->
+            <div class="swiper-button-prev z-20"></div>
+            <div class="swiper-button-next z-20"></div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+            <div class="text-center pointer-events-auto">
+                <h1 class="text-4xl font-bold text-white mb-4">Welcome to Our Blog</h1>
+                <p class="text-3xl font-bold text-white mb-8">Explore our latest articles and updates</p>
+            </div>
+        </div>
     </div>
 </section>
+<style>
+    .hero {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 50vh; /* Full viewport height */
+        position: relative;
+    }
+
+    .swiper-container {
+        width: 100%;
+        height: 100%;
+    }
+
+    .swiper-wrapper {
+        display: flex;
+    }
+
+    .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .overlay {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 0, 0, 0.4); /* Optional semi-transparent background */
+    }
+
+    .overlay h1, .overlay p {
+        color: white;
+        margin-bottom: 20px;
+    }
+</style>
 
     <div class="blog-list">
-        <h2 class="text-center">Latest Posts</h2>
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Latest Posts</h2>
         <div class="blog-grid">
             <?php if ($result->num_rows > 0): ?>
                 <?php while ($row = $result->fetch_assoc()): ?>
@@ -76,8 +151,7 @@ $result = $conn->query($sql);
                              alt="Blog Image" 
                              class="card-img">
                         <h3><?php echo htmlspecialchars($row['title']); ?></h3>
-                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100)) . '...'; ?></p>
-                        <a href="blogDetail.php?id=<?php echo $row['blogID']; ?>" class="text-blue-600 font-bold">Read More</a>
+                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100)) . '.'; ?></p>
                     </div>
                 <?php endwhile; ?>
             <?php else: ?>
