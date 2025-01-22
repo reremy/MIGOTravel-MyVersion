@@ -43,61 +43,60 @@ margin-right: 8px;
 
 /* Sidenav */
 .sidenav {
-position: fixed;
-height: 100%;
-width: 200px;
-top: 60px; /* Match the height of the topNav */
-left: 0;
-background-color: white;
-overflow-x: hidden;
-padding-top: 20px;
+    position: fixed;
+    height: calc(100vh - 60px); /* Full height minus the top navigation */
+    width: 200px;
+    top: 65px; /* Match the height of the topNav */
+    left: 0;
+    background-color: white;
+    overflow-y: auto; /* Add vertical scrollbar for overflowing content */
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for better visibility */
 }
 
-/* Main content */
-.main {
-margin-top: 70px; /* Match the height of the topNav */
-margin-left: 200px; /* Same as the width of the sidenav */
-padding: 10px 10px;
+/* Dropdown container (displayed by default for now) */
+.dropdown-container {
+    display: none; /* Initially hidden, toggle with JS */
+    background-color: white;
+    padding-left: 8px;
+}
+
+.dropdown-btn.active + .dropdown-container {
+    display: block; /* Show dropdown when active */
 }
 
 /* Dropdown button styles */
 .sidenav a, .dropdown-btn {
-padding: 6px 8px 6px 16px;
-text-decoration: none;
-color: black;
-display: block;
-border: none;
-background: none;
-width: 100%;
-text-align: left;
-cursor: pointer;
-outline: none;
-font-size: 16px;
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    color: black;
+    display: block;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    font-size: 16px;
 }
 
 .sidenav a:hover, .dropdown-btn:hover {
-color: black;
-background-color: #ddd;
+    color: black;
+    background-color: #ddd;
 }
 
-/* Active state for dropdown */
-.active {
-background-color: grey;
-color: white;
-}
-
-/* Dropdown container (hidden by default) */
-.dropdown-container {
-display: block;
-background-color: white;
-padding-left: 8px;
+/* Active state for dropdown buttons */
+.dropdown-btn.active {
+    background-color: grey;
+    color: white;
 }
 
 /* Optional: Style the caret down icon */
 .fa-caret-down {
-float: right;
-padding-right: 8px;
+    float: right;
+    padding-right: 8px;
 }
+
 
 /* Media query for responsiveness */
 @media screen and (max-height: 450px) {
@@ -114,20 +113,54 @@ font-family: "Raleway", sans-serif;
 }
 
 .rowform {
-  max-width: 600px;
+  width: 90%; /* Take up most of the page width */
+  max-width: 1200px; /* Limit the maximum width for larger screens */
   padding: 20px;
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-  margin: auto;
+  margin: 20px auto; /* Center horizontally */
   font-family: "Raleway", sans-serif;
+  box-sizing: border-box; /* Include padding in width calculation */
 }
 
 .rowform table {
-  width: 100%;
+  width: 100%; /* Ensure the table stretches to fit the container */
   border-collapse: collapse;
   margin-top: 20px;
 }
+
+.main {
+  margin-top: 70px; /* Keep the content below the top navigation bar */
+  margin-left: 200px; /* Account for the sidenav */
+  padding: 10px;
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  align-items: center; /* Center content horizontally */
+}
+
+.main-flex {
+  margin-top: 70px; /* Adjust for top navigation bar */
+  margin-left: 200px; /* Account for the sidenav */
+  padding: 10px;
+  display: flex; /* Enable flex layout */
+  flex-direction: column; /* Stack children vertically */
+  align-items: center; /* Center children horizontally */
+  justify-content: flex-start; /* Align children at the top */
+}
+
+.main-flex h2 {
+  font-weight: bold;
+  text-align: center; /* Ensures the text remains centered */
+}
+
+
+
+.main h2 {
+  font-weight: bold;
+  text-align: center; /* Ensures the text remains centered */
+}
+
 
 .rowform table, .rowform th, .rowform td {
   border: 1px solid #ddd;

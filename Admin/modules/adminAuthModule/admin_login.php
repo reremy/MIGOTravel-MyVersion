@@ -14,14 +14,14 @@
     <div class="flex items-center justify-center min-h-screen p-4">
         <div class="modal-content bg-white rounded-lg shadow-xl max-w-md w-full p-8">
             <div class="flex justify-between items-center mb-6">
-                <h2 class="text-2xl font-bold text-gray-900">Login to MIGOTravel</h2>
+                <h2 class="text-2xl font-bold text-gray-900">Admin Login to MIGOTravel</h2>
                 <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
-            <form action="includes/login.php" method="POST" class="space-y-6">
+            <form action="admin_login.php" method="POST" class="space-y-6">
                 <div>
                     <label class="block text-gray-700 mb-2" for="email">Email Address</label>
                     <input type="email" name="email" id="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email" required>
@@ -35,19 +35,58 @@
                         <input type="checkbox" class="rounded border-gray-300 text-blue-600">
                         <span class="ml-2 text-gray-600">Remember me</span>
                     </label>
-                    <a href="forgotPass.php" class="text-blue-600 hover:text-blue-800">Forgot Password?</a>
+                    <a href="admin_forgotPass.php" class="text-blue-600 hover:text-blue-800">Forgot Password?</a>
                 </div>
                 <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
                     Sign In
                 </button>
                 <p class="text-center text-gray-600">
                     Don't have an account? 
-                    <a href="register.php" class="text-blue-600 hover:text-blue-800">Sign up</a>
+                    <a href="admin_register.php" class="text-blue-600 hover:text-blue-800">Sign up</a>
                 </p>
             </form>
         </div>
     </div>
 </div>
-<script src="js/script.js"></script>
+
+<?php
+session_start();
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $conn = new mysqli('localhost', 'root', '', 'migo');
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    $stmt = $conn->prepare("SELECT userID, firstName, password FROM users WHERE email = ? AND role = 'admin'");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $stmt->store_result();
+    $stmt->bind_result($userID, $firstName, $hashed_password);
+    $stmt->fetch();
+
+    if ($stmt->num_rows > 0 && password_verify($password, $hashed_password)) {
+        $_SESSION['userID'] = $userID;
+        $_SESSION['firstName'] = $firstName;
+        $_SESSION['role'] = 'admin';
+        echo "<script>alert('Login successful! Redirecting to homepage...'); window.location.href = '../../index.php';</script>";
+    } else {
+        echo "<script>alert('Invalid email or password.');</script>";
+    }
+
+    $stmt->close();
+    $conn->close();
+}
+?>
+
+<script>
+function closeModal() {
+    window.location.href = '../../index.php';
+}
+</script>
 </body>
 </html>

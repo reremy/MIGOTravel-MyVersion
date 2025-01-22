@@ -14,10 +14,11 @@ include("config/config.php");
     <style>
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
             gap: 20px;
             padding: 20px;
         }
+
         .card {
             background-color: #f4f4f4;
             padding: 20px;
@@ -25,11 +26,13 @@ include("config/config.php");
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             text-align: center;
         }
+
         .card h3 {
             margin: 0;
             font-size: 24px;
             color: #333;
         }
+
         .card p {
             font-size: 18px;
             color: #777;
@@ -40,7 +43,7 @@ include("config/config.php");
     <?php include 'includes/topnav.php'; ?>
     <?php include 'includes/sideNav.php'; ?>
 
-    <div class="main">
+    <div class="main-flex">
         <h2 style="text-align: center;">Business Overview</h2>
         <div class="dashboard">
             <?php
@@ -78,7 +81,7 @@ include("config/config.php");
             ?>
         </div>
 
-        <h3 style="text-align: center; margin-top: 40px;">Recent Reservations</h3>
+        <h2 style="text-align: center; margin-top: 40px;">Recent Reservations</h2>
         <table border="1" cellpadding="5" cellspacing="0" width="100%">
             <tr>
                 <th>Reservation ID</th>
@@ -107,5 +110,21 @@ include("config/config.php");
             ?>
         </table>
     </div>
+    <script>
+        /* JS for dropdown content */
+        var dropdown = document.getElementsByClassName("dropdown-btn");
+        var i;
+        for (i = 0; i < dropdown.length; i++) {
+            dropdown[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var dropdownContent = this.nextElementSibling;
+                if (dropdownContent.style.display === "block") {
+                    dropdownContent.style.display = "none";
+                } else {
+                    dropdownContent.style.display = "block";
+                }
+            });
+        }   
+    </script>
 </body>
 </html>
