@@ -19,6 +19,7 @@ if (isset($_GET['id'])) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <title>Booking Details</title>
     <meta charset="utf-8">
@@ -27,47 +28,48 @@ if (isset($_GET['id'])) {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .booking-details {
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
+    .booking-details {
+        padding: 20px;
+        background-color: #f5f5f5;
+    }
 
-        .booking-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+    .booking-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
 
-        .rowform {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 600px;
-            margin: auto;
-        }
+    .rowform {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 600px;
+        margin: auto;
+    }
 
-        .rowform label {
-            font-weight: bold;
-        }
+    .rowform label {
+        font-weight: bold;
+    }
 
-        .rowform input, .rowform select {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-        }
+    .rowform input,
+    .rowform select {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
 
-        .submit-button {
-            background-color: #3182ce;
-            color: white;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+    .submit-button {
+        background-color: #3182ce;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
 
-        .submit-button:hover {
-            background-color: #2b6cb0;
-        }
+    .submit-button:hover {
+        background-color: #2b6cb0;
+    }
     </style>
 </head>
 
@@ -76,9 +78,11 @@ if (isset($_GET['id'])) {
 
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
-        <form action="payment.php" method="POST" class="rowform">
+        <form action="payment_test.php" method="POST" class="rowform">
             <label for="package">Package:</label>
-            <input type="text" id="package" name="package" value="<?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>" readonly>
+            <input type="text" id="package" name="package"
+                value="<?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>"
+                readonly>
 
             <label for="accommodation">Accommodation:</label>
             <input type="text" id="accommodation" name="accommodation" placeholder="Enter accommodation name" required>
@@ -90,7 +94,8 @@ if (isset($_GET['id'])) {
             <input type="date" id="date" name="date" required>
 
             <label for="totalPrice">Total Price (Per Pax):</label>
-            <input type="text" id="totalPrice" name="totalPrice" value="RM <?= number_format($package['price'], 2) ?>" readonly>
+            <input type="text" id="totalPrice" name="totalPrice" value="RM <?= number_format($package['price'], 2) ?>"
+                readonly>
 
             <input type="hidden" name="packageID" value="<?= htmlspecialchars($package['packageID']) ?>">
             <input type="hidden" name="price" value="<?= htmlspecialchars($package['price']) ?>">
@@ -102,6 +107,7 @@ if (isset($_GET['id'])) {
     <?php include 'includes/footer.php'; ?>
 
 </body>
+
 </html>
 
 <?php
