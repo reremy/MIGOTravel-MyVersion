@@ -51,9 +51,6 @@
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/packageActivity/activityForm.php">Create Activity</a>
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/packageActivity/activityList.php">Manage Activity</a>
   </div>
-  <button class="dropdown-btn">Pricing
-    <i class="fa fa-caret-down"></i>
-  </button>
   <div class="dropdown-container">
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/blog/blogList.php">Manage Pricing</a>
   </div>
