@@ -23,50 +23,15 @@ $result = $conn->query($sql);
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<title>MigoTravel Blog</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Blog</title>
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
-    <link rel='stylesheet' href='style.css'>
-    <style>
-        /* Additional specific styles if needed */
-        .blog-list {
-            max-width: 90%;
-            margin: 9rem auto;
-            padding: 0 1rem;
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: 1fr; /* Single column for small screens */
-            gap: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .blog-grid {
-                grid-template-columns: repeat(3, 1fr); /* Three columns for larger screens */
-                max-width: 1200px; /* Optional: set a max-width */
-                margin: 0 auto; /* Center the grid */
-            }
-        }
-
-        .blog-card {
-            background: #fff;
-            padding: 1.5rem;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            text-align: center; /* Center-align content in each card */
-        }
-
-        .blog-card p {
-            text-align: justify;
-        }
-
-
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="bg-gray-50">
     <?php include 'includes/topnav.php'; ?>
 
@@ -108,44 +73,6 @@ $result = $conn->query($sql);
         </div>
     </div>
 </section>
-<style>
-    .hero {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        height: 50vh; /* Full viewport height */
-        position: relative;
-    }
-
-    .swiper-container {
-        width: 100%;
-        height: 100%;
-    }
-
-    .swiper-wrapper {
-        display: flex;
-    }
-
-    .swiper-slide {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .overlay {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(0, 0, 0, 0.4); /* Optional semi-transparent background */
-    }
-
-    .overlay h1, .overlay p {
-        color: white;
-        margin-bottom: 20px;
-    }
-</style>
 
     <div class="blog-list">
         <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Latest Posts</h2>
@@ -157,7 +84,7 @@ $result = $conn->query($sql);
                             alt="Blog Image" 
                             class="card-img">
                         <h3><?php echo htmlspecialchars($row['title']); ?></h3>
-                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100000)) . '.'; ?></p>
+                        <p><?php echo htmlspecialchars(substr($row['content'], 0, 100000)); ?></p>
                     </div>
                 <?php endwhile; ?>
             <?php else: ?>
