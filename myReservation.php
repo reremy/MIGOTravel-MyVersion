@@ -1,34 +1,36 @@
 <?php
-// Include database configuration
+// Start session and include database configuration
 session_start();
 include("config/config.php");
 
 // Check if the user is logged in
 if (!isset($_SESSION['userID'])) {
-    echo "You need to log in to view your reservations.";
+    // If not logged in, redirect to login.php
+    header("Location: userAuthModule/login.php");
     exit;
+} else {
+    // If logged in, fetch reservations for the logged-in user
+    $userID = $_SESSION['userID'];
+
+    // Fetch reservations for the logged-in user
+    $sql_reservations = "
+        SELECT 
+            r.tripDate, 
+            p.packageName, 
+            p.location, 
+            p.type, 
+            p.duration
+        FROM 
+            reservations r
+        JOIN 
+            packages p 
+        ON 
+            r.packageID = p.packageID
+        WHERE 
+            r.userID = '$userID'";
+
+    $result_reservations = mysqli_query($conn, $sql_reservations);
 }
-
-$userID = $_SESSION['userID'];
-
-// Fetch reservations for the logged-in user
-$sql_reservations = "
-    SELECT 
-        r.tripDate, 
-        p.packageName, 
-        p.location, 
-        p.type, 
-        p.duration
-    FROM 
-        reservations r
-    JOIN 
-        packages p 
-    ON 
-        r.packageID = p.packageID
-    WHERE 
-        r.userID = '$userID'";
-
-$result_reservations = mysqli_query($conn, $sql_reservations);
 ?>
 
 <!DOCTYPE html>
@@ -38,7 +40,7 @@ $result_reservations = mysqli_query($conn, $sql_reservations);
     <title>My Reservations</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/newstyle.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
@@ -46,7 +48,7 @@ $result_reservations = mysqli_query($conn, $sql_reservations);
             font-family: 'Raleway', sans-serif;
             background-color: #f4f4f4;
             margin: 0;
-            padding: 20px;
+            padding: 0px;
         }
 
         .table-container {
