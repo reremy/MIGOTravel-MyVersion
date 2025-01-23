@@ -3,14 +3,13 @@
 $configPath = '../../config/config.php';
 include($configPath);
 
-$sideNavPath = '../../includes/sideNav.php';
-$topNavPath = '../../includes/topnav.php';
+
 
 // Check if ID is provided
 if (isset($_GET['id'])) {
     $accommodationID = intval($_GET['id']);
 
-    // Retrieve existing package data
+    // Retrieve existing accommodation data
     $sql = "SELECT * FROM accommodations WHERE accommodationID = ?";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "i", $accommodationID);
@@ -20,10 +19,12 @@ if (isset($_GET['id'])) {
     if ($row = mysqli_fetch_assoc($result)) {
         $accommodationName = $row['accommodationName'];
         $location = $row['location'];
-        $roomType = $row['roomType'];
+
         $availability = $row['availability'];
+        $type = $row['type'];
+        $image = $row['image']; // Retrieve image path
     } else {
-        echo "Package not found.";
+        echo "Accommodation not found.";
         exit;
     }
     mysqli_stmt_close($stmt);
@@ -32,21 +33,38 @@ if (isset($_GET['id'])) {
     exit;
 }
 
-// Handle Package Update form submission
+// Handle Accommodation Update form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $accommodationName = $_POST['accommodationName'];
     $location = $_POST['location'];
-    $roomType = $_POST['roomType'];
+
     $availability = isset($_POST['availability']) ? 1 : 0;
+    $type = $_POST['type'];
 
-    $sql = "UPDATE accommodations SET accommodationName = ?, location = ?, roomType = ?, availability = ? WHERE accommodationID = ?";
+    // Handle image update (if any)
+    $imageName = $image; // Keep the current image if no new one is uploaded
+    if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+        $imageName = basename($_FILES['image']['name']);
+        $targetDir = "../../uploads/";
+        $targetFile = $targetDir . $imageName;
+
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
+            // Successfully uploaded new image
+        } else {
+            echo "Error uploading image.";
+            exit;
+        }
+    }
+
+    $sql = "UPDATE accommodations 
+            SET accommodationName = ?, location = ?, availability = ?, type = ?, image = ? 
+            WHERE accommodationID = ?";
     $stmt = mysqli_prepare($conn, $sql);
-    mysqli_stmt_bind_param($stmt, "ssssdsisi", $accommodationName, $location, $roomType, $availability, $accommodationID);
-
+    mysqli_stmt_bind_param($stmt, "ssissi", $accommodationName, $location, $availability, $type, $imageName, $accommodationID);
 
     // Execute query
     if (mysqli_stmt_execute($stmt)) {
-        echo "Package updated successfully!";
+        echo "Accommodation updated successfully!";
         header("Location: accommodationList.php");
         exit;
     } else {
@@ -65,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" type="text/css" href="../../css/admin.css">
-    <title>Edit accommodations</title>
+    <title>Edit Accommodation</title>
 </head>
 <body>
     <?php include '../../includes/topNav.php'; ?>
@@ -75,8 +93,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <h2 style="text-align: center;">Edit Accommodation ID: <?= htmlspecialchars($accommodationID) ?></h2>
         <div class="rowform">
             <form action="" method="POST" enctype="multipart/form-data">
-                <label for="packageName">Accommodation Name:</label>
-                <input type="text" id="AccommodationName" name="AccommodationName" value="<?= htmlspecialchars($AccommodationName) ?>" required><br><br>
+                <label for="accommodationName">Accommodation Name:</label>
+                <input type="text" id="accommodationName" name="accommodationName" value="<?= htmlspecialchars($accommodationName) ?>" required><br><br>
 
                 <label for="location">Location:</label><br>
                 <select id="location" name="location" required>
@@ -85,13 +103,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <option value="Semporna" <?= $location == 'Semporna' ? 'selected' : '' ?>>Semporna</option>
                 </select><br><br>
 
-                <label for="roomType">Room Type:</label><br>
-                <input type="text" id="roomType" name="roomType" value="<?= htmlspecialchars($roomType) ?>" required><br><br>
+                <label for="type">Type:</label><br>
+                <select id="type" name="type" required>
+                    <option value="Budget" <?= $type == 'Budget' ? 'selected' : '' ?>>Budget</option>
+                    <option value="Honeymoon" <?= $type == 'Honeymoon' ? 'selected' : '' ?>>Honeymoon</option>
+                    <option value="Premium" <?= $type == 'Premium' ? 'selected' : '' ?>>Premium</option>
+                </select><br><br>
 
                 <label for="availability">Availability:</label>
                 <input type="checkbox" id="availability" name="availability" <?= $availability ? 'checked' : '' ?>><br><br>
 
-                <button type="submit">Update accommodation</button>
+                <label for="image">Image:</label><br>
+                <input type="file" id="image" name="image" accept="image/*"><br><br>
+                <img src="../../uploads/<?= $image ?>" alt="Current Image" width="100"><br><br>
+
+                <button type="submit">Update Accommodation</button>
             </form>
         </div>
     </div>

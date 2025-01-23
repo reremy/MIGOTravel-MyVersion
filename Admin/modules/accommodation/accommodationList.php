@@ -1,4 +1,4 @@
-<?php
+<?php 
 $configPath = '../../config/config.php';
 $sideNavPath = '../../includes/sideNav.php';
 $topNavPath = '../../includes/topnav.php';
@@ -12,7 +12,7 @@ if (file_exists($configPath)) {
 
 <!DOCTYPE html>
 <html lang="en">
-
+    
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -38,40 +38,40 @@ if (file_exists($configPath)) {
     ?>
 
     <div class="main">
-        <h2 style="text-align: center;">Manage Accommodation</h2>
+        <h2 style="text-align: center;">Manage Accommodations</h2>
         <div class="rowform">
             <?php
             if (isset($conn) && $conn instanceof mysqli) {
-                $sql_accommodations = "SELECT accommodationID, accommodationName, location, roomType, availability 
-                             FROM accommodations
-                             ORDER BY accID DESC";
-                $result = mysqli_query($conn, $sql_accommodations);
+                $sql_accommodation = "SELECT accommodationID, accommodationName, location, availability, image 
+                                      FROM accommodations
+                                      ORDER BY accommodationID ASC";
+                $result = mysqli_query($conn, $sql_accommodation);
                 $rowcount = mysqli_num_rows($result);
 
                 if ($rowcount > 0) {
                     // Start the table
                     echo "<table border='1' cellpadding='5' cellspacing='0' width='100%'>";
                     echo "<tr>";
-                    echo "<th>accommodation ID</th>";
-                    echo "<th>Name</th>";
+                    echo "<th>Accommodation ID</th>";
+                    echo "<th>Accommodation Name</th>";
                     echo "<th>Location</th>";
-                    echo "<th>Room Type</th>";
-                    echo "<th>availability</th>";
+                    echo "<th>Availability</th>";
+                    echo "<th>Image</th>";
                     echo "<th>Actions</th>";
                     echo "</tr>";
 
-                    // Dynamically create HTML table rows based on output data from the accommodation table
+                    // Dynamically create HTML table rows based on output data from the accommodations table
                     while ($row = mysqli_fetch_assoc($result)) {
                         echo "<tr>";
                         echo "<td>" . htmlspecialchars($row["accommodationID"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["accommodationName"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["location"]) . "</td>";
-                        echo "<td>" . htmlspecialchars($row["roomType"]) . "</td>";
-                        echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
 
+                        echo "<td>" . ($row["availability"] ? "Available" : "Not Available") . "</td>";
+                        echo "<td><img src='../../uploads/" . htmlspecialchars($row["image"]) . "' width='100'></td>";
                         echo "<td>";
                         echo "<a href='editAccommodation.php?id=" . urlencode($row["accommodationID"]) . "'>Edit</a> | ";
-                        echo "<a href='deleteAccommodation.php?id=" . urlencode($row["accommodationID"]) . "' onclick='return confirm(\"Are you sure you want to delete this blog post?\");'>Delete</a>";
+                        echo "<a href='deleteAccommodation.php?id=" . urlencode($row["accommodationID"]) . "' onclick='return confirm(\"Are you sure you want to delete this accommodation?\");'>Delete</a>";
                         echo "</td>";
                         echo "</tr>";
                     }
@@ -81,7 +81,7 @@ if (file_exists($configPath)) {
                     // Display row count
                     echo "<p>Row Count: $rowcount</p>";
                 } else {
-                    echo "<p>No accommodation posts found.</p>";
+                    echo "<p>No accommodations found.</p>";
                 }
 
                 // Free result set

@@ -31,8 +31,9 @@ CREATE TABLE `accommodations` (
   `accommodationID` int(11) NOT NULL,
   `accommodationName` varchar(100) DEFAULT NULL,
   `location` varchar(100) DEFAULT NULL,
-  `roomType` varchar(50) DEFAULT NULL,
-  `availability` tinyint(1) DEFAULT 1
+  `availability` tinyint(1) DEFAULT 1,
+  `type` enum('Budget','Honeymoon','Premium') NOT NULL DEFAULT 'Budget',
+  `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
