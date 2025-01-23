@@ -15,6 +15,30 @@ if (isset($_GET['id'])) {
     echo "Package ID is missing.";
     exit;
 }
+
+// Handle form submission
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Check if userID exists in the session
+    if (isset($_SESSION['userID'])) {
+        $userID = $_SESSION['userID'];
+        $packageID = $_POST['packageID'];
+        $tripDate = $_POST['date'];
+        $status = 'Pending'; // Default status is "Pending"
+
+        // Insert into reservations table
+        $sql_insert = "INSERT INTO reservations (userID, packageID, tripDate, status) VALUES ('$userID', '$packageID', '$tripDate', '$status')";
+
+        if (mysqli_query($conn, $sql_insert)) {
+            // Redirect to a success page or display a success message
+            header("Location: payment.php");
+            exit;
+        } else {
+            echo "Error: " . mysqli_error($conn);
+        }
+    } else {
+        echo "User is not logged in. Please log in to book a package.";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -78,11 +102,10 @@ if (isset($_GET['id'])) {
 
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
-        <form action="payment_test.php" method="POST" class="rowform">
+
+        <form action="reservation.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
             <label for="package">Package:</label>
-            <input type="text" id="package" name="package"
-                value="<?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>"
-                readonly>
+            <input type="text" id="package" name="package" value="<?= htmlspecialchars($package['packageName']) ?> | <?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>" readonly>
 
             <label for="accommodation">Accommodation:</label>
             <input type="text" id="accommodation" name="accommodation" placeholder="Enter accommodation name" required>
@@ -105,7 +128,6 @@ if (isset($_GET['id'])) {
     </div>
 
     <?php include 'includes/footer.php'; ?>
-
 </body>
 
 </html>
