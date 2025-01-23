@@ -5,9 +5,8 @@ session_start();
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MIGOTravel - Your Journey Begins Here</title>
 <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css'>
-<link rel='stylesheet' href='style.css'>
 
-<nav class="bg-white shadow">
+<nav class="bg-white shadow fixed top-0 left-0 w-full z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex items-center">

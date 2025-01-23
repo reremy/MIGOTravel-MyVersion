@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 23, 2025 at 06:47 AM
+-- Generation Time: Jan 23, 2025 at 11:32 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -35,45 +35,46 @@ CREATE TABLE `accommodations` (
   `type` enum('Budget','Honeymoon','Premium') NOT NULL DEFAULT 'Budget',
   `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Dumping data for table `accommodations`
 --
-INSERT INTO `accommodations` (`accommodationID`, `accommodationName`, `location`, `availability`, `type`, `image`) VALUES
-(1, 'Homey Seafron Hostel', 'KotaKinabalu', 1, 'Budget', 'uploads/Homy.jpg' ),
-(2, 'Toojou', 'KotaKinabalu', 1, 'Budget', 'uploads/Toojou.jpg' ),
-(3, 'AC Residence', 'KotaKinabalu', 1, 'Budget', 'uploads/AC_Residence.jpg' ),
-(4, 'Harper boutique Hotel', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Harper_Boutique.jpg' ),
-(5, 'Shangri La', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Sharingla.jpg' ),
-(6, 'Hilton', 'KotaKinabalu', 1, 'Premium', 'uploads/Hilton.jpg' ),
-(7, 'Le Meridien', 'KotaKinabalu', 1, 'Premium', 'uploads/LeMeridien.jpg' ),
-(8, 'Hyatt Centric', 'KotaKinabalu', 1, 'Premium', 'uploads/Hyatt.jpg' ),
-(9, 'Bihing Angan Resort', 'Semporna', 1, 'Budget', 'uploads/BihingAngan.jpg' ),
-(10, 'Panghalian', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg' ),
-(11, 'Seeweed', 'Semporna', 1, 'Budget', 'uploads/Seaweed.jpg' ),
-(12, 'Lato-lato', 'Semporna', 1, 'Budget', 'uploads/LatoLato.jpg' ),
-(13, 'Nusakuya', 'Semporna', 1, 'Budget', 'uploads/Nusakuya1.jpg' ),
-(14, 'Aidil', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg' ),
-(15, 'Dayang Resort', 'Semporna', 1, 'Honeymoon', 'uploads/Dayang.jpg' ),
-(16, 'Danglai', 'Semporna', 1, 'Honeymoon', 'uploads/Danglai1.jpg' ),
-(17, 'Nusakuya', 'Semporna', 1, 'Honeymoon', 'uploads/Nusakuya2.jpg' ),
-(18, 'Royal', 'Semporna', 1, 'Honeymoon', 'uploads/Royal.jpg' ),
-(19, 'Dayang', 'Semporna', 1, 'Premium', 'uploads/Dayang2.jpg' ),
-(20, 'Danglai', 'Semporna', 1, 'Premium', 'uploads/Danglai2.jpg' ),
-(21, 'Royal', 'Semporna', 1, 'Premium', 'uploads/Royal.jpg' ),
-(22, 'Sea Star', 'Semporna', 1, 'Premium', 'uploads/SeaStar.jpg' ),
-(23, 'Crystal', 'Semporna', 1, 'Premium', 'uploads/Crystal.jpg' ),
-(24, 'Maglami-lami', 'Semporna', 1, 'Premium', 'uploads/ManglamiLami.jpg' ),
-(25, 'Jelly Sea', 'Semporna', 1, 'Premium', 'uploads/JellySea.jpg' ),
-(26, 'Sisipan Island', 'Semporna', 1, 'Premium', 'uploads/Sisipan.jpg' ),
-(27, 'SF Homestay', 'Kundasang', 1, 'Budget', 'uploads/SFHomestay.jpg' ),
-(28, 'The Explorer', 'Kundasang', 1, 'Budget', 'uploads/Explorer.jpg' ),
-(29, 'Kundasang Trail', 'Kundasang', 1, 'Budget', 'uploads/KundasangTrail.jpg' ),
-(30, 'Blue Mountain Lodge', 'Kundasang', 1, 'Honeymoon', 'uploads/Blue.jpg' ),
-(31, 'Highland Homestay', 'Kundasang', 1, 'Honeymoon', 'uploads/HighlandHomestay.jpg' ),
-(32, 'Spring Garden', 'Kundasang', 1, 'Premium', 'uploads/SpringGarden.jpg' ),
-(33, 'Kinabalu Pine', 'Kundasang', 1, 'Premium', 'uploads/KinabaluPine.jpg' ),
-(34, 'Ayana Holiday', 'Kundasang', 1, 'Premium', 'uploads/Ayana.jpg' );
 
+INSERT INTO `accommodations` (`accommodationID`, `accommodationName`, `location`, `availability`, `type`, `image`) VALUES
+(1, 'Homey Seafron Hostel', 'KotaKinabalu', 1, 'Budget', 'uploads/Homy.jpg'),
+(2, 'Toojou', 'KotaKinabalu', 1, 'Budget', 'uploads/Toojou.jpg'),
+(3, 'AC Residence', 'KotaKinabalu', 1, 'Budget', 'uploads/AC_Residence.jpg'),
+(4, 'Harper boutique Hotel', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Harper_Boutique.jpg'),
+(5, 'Shangri La', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Sharingla.jpg'),
+(6, 'Hilton', 'KotaKinabalu', 1, 'Premium', 'uploads/Hilton.jpg'),
+(7, 'Le Meridien', 'KotaKinabalu', 1, 'Premium', 'uploads/LeMeridien.jpg'),
+(8, 'Hyatt Centric', 'KotaKinabalu', 1, 'Premium', 'uploads/Hyatt.jpg'),
+(9, 'Bihing Angan Resort', 'Semporna', 1, 'Budget', 'uploads/BihingAngan.jpg'),
+(10, 'Panghalian', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg'),
+(11, 'Seeweed', 'Semporna', 1, 'Budget', 'uploads/Seaweed.jpg'),
+(12, 'Lato-lato', 'Semporna', 1, 'Budget', 'uploads/LatoLato.jpg'),
+(13, 'Nusakuya', 'Semporna', 1, 'Budget', 'uploads/Nusakuya1.jpg'),
+(14, 'Aidil', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg'),
+(15, 'Dayang Resort', 'Semporna', 1, 'Honeymoon', 'uploads/Dayang.jpg'),
+(16, 'Danglai', 'Semporna', 1, 'Honeymoon', 'uploads/Danglai1.jpg'),
+(17, 'Nusakuya', 'Semporna', 1, 'Honeymoon', 'uploads/Nusakuya2.jpg'),
+(18, 'Royal', 'Semporna', 1, 'Honeymoon', 'uploads/Royal.jpg'),
+(19, 'Dayang', 'Semporna', 1, 'Premium', 'uploads/Dayang2.jpg'),
+(20, 'Danglai', 'Semporna', 1, 'Premium', 'uploads/Danglai2.jpg'),
+(21, 'Royal', 'Semporna', 1, 'Premium', 'uploads/Royal.jpg'),
+(22, 'Sea Star', 'Semporna', 1, 'Premium', 'uploads/SeaStar.jpg'),
+(23, 'Crystal', 'Semporna', 1, 'Premium', 'uploads/Crystal.jpg'),
+(24, 'Maglami-lami', 'Semporna', 1, 'Premium', 'uploads/ManglamiLami.jpg'),
+(25, 'Jelly Sea', 'Semporna', 1, 'Premium', 'uploads/JellySea.jpg'),
+(26, 'Sisipan Island', 'Semporna', 1, 'Premium', 'uploads/Sisipan.jpg'),
+(27, 'SF Homestay', 'Kundasang', 1, 'Budget', 'uploads/SFHomestay.jpg'),
+(28, 'The Explorer', 'Kundasang', 1, 'Budget', 'uploads/Explorer.jpg'),
+(29, 'Kundasang Trail', 'Kundasang', 1, 'Budget', 'uploads/KundasangTrail.jpg'),
+(30, 'Blue Mountain Lodge', 'Kundasang', 1, 'Honeymoon', 'uploads/Blue.jpg'),
+(31, 'Highland Homestay', 'Kundasang', 1, 'Honeymoon', 'uploads/HighlandHomestay.jpg'),
+(32, 'Spring Garden', 'Kundasang', 1, 'Premium', 'uploads/SpringGarden.jpg'),
+(33, 'Kinabalu Pine', 'Kundasang', 1, 'Premium', 'uploads/KinabaluPine.jpg'),
+(34, 'Ayana Holiday', 'Kundasang', 1, 'Premium', 'uploads/Ayana.jpg');
 
 -- --------------------------------------------------------
 
@@ -124,9 +125,9 @@ CREATE TABLE `blog` (
 --
 
 INSERT INTO `blog` (`blogID`, `title`, `content`, `imageURL`, `createdBy`, `createdAt`) VALUES
-(1, 'Discover Semporna: Dive into Paradise', 'Semporna, home to some of the best dive sites in the world, is a diver’s dream. Before you pack your bags, here are some essential tips to help you make the most of your trip:\r\n\r\nBook Dive Tours in Advance: Due to the popularity of Sipadan Island, dive permits are limited. Ensure you book your diving packages early, especially if you plan on visiting Sipadan.\r\nPack Light, but Smart: While diving gear can be rented on-site, it’s a good idea to bring your own snorkel and mask for a better fit. Also, pack lightweight clothing, as the weather is generally hot and humid.\r\nRespect Marine Life: Semporna’s underwater beauty is one of the main draws, so make sure you follow sustainable diving practices. Avoid touching the coral and refrain from feeding the fish to maintain the ecosystem’s integrity.', 'uploads\\sempornaBlog.jpg', 1, '2025-01-22 08:28:35'),
-(2, 'Travel Tips for Kundasang: Embrace the Mountain Charm', 'Kundasang’s cool mountain air and lush landscapes provide the perfect getaway from city life. Here’s how to maximize your experience:\r\n\r\nDress in Layers: The temperatures in Kundasang can fluctuate. While it’s cool in the mornings and evenings, the midday sun can be warm. Layer your clothes so you can adjust as needed.\r\n\r\nTake a Guided Tour of Kinabalu Park: To fully experience the biodiversity of Kinabalu Park, consider hiring a local guide who can share insights into the flora and fauna of this UNESCO World Heritage site.\r\n\r\nPoring Hot Springs: After a day of hiking, relax in the Poring Hot Springs. Be sure to bring swimwear for the therapeutic soak and make the most of the natural sulphuric waters.', 'uploads\\KundasangBlog.jpg', 1, '2025-01-22 08:28:35'),
-(3, 'Kota Kinabalu: Your Gateway to Adventure', 'As the capital of Sabah, Kota Kinabalu offers a mix of modern attractions and natural beauty. Here are a few tips to help you explore the city:\r\n\r\nPublic Transport: While taxis are available, consider using Grab (a popular ride-sharing service) for more convenience and better prices. If you’re staying in the city center, most attractions are within walking distance.\r\nExplore the Night Market: For an authentic taste of local cuisine, don’t miss the Kota Kinabalu Night Market. Try some street food like sate, mee goreng, and nasi lemak.\r\nIsland Hopping: Kota Kinabalu is just a short boat ride from several beautiful islands. Be sure to pack sunscreen, swimwear, and a camera for some of the best beach and underwater views in Malaysia.', 'uploads\\kotaKinabaluPromo.jpg', 1, '2025-01-22 08:28:35');
+(1, 'Discover Semporna: Dive into Paradise', 'Semporna is a tropical paradise known for its crystal-clear waters and diverse marine life. Perfect for diving and snorkeling enthusiasts, Semporna is home to some of the world’s most stunning underwater ecosystems, including the famous Sipadan Island. Explore the nearby islands, each offering pristine beaches, turquoise waters, and a peaceful escape. Immerse yourself in the local Bajau culture, and don’t miss the chance to savor fresh seafood at the bustling Semporna Market. With its vibrant coral reefs and laid-back atmosphere, Semporna is a dream destination for anyone seeking adventure or relaxation in nature’s embrace.', 'uploads/KundasangBlog2.png', 1, '2025-01-22 08:28:35'),
+(2, 'Kundasang: Embrace the Mountain Charm', 'Nestled in the cool highlands of Sabah, Kundasang is a hidden gem that offers breathtaking views of Mount Kinabalu and the surrounding lush landscapes. Known for its crisp air and serene atmosphere, this charming town is the perfect getaway for nature lovers and adventure seekers. Explore the vibrant Kundasang Market, where local produce, fresh fruits, and unique handicrafts await. Discover tranquil spots like the Poring Hot Springs and the famous Rafflesia flower, the world’s largest bloom. Whether you\'re hiking, relaxing, or simply soaking in the beauty of the surroundings, Kundasang promises an unforgettable experience for every traveler.', 'uploads/KundasangBlog1.png', 1, '2025-01-22 08:28:35'),
+(3, 'Kota Kinabalu: Your Gateway to Adventure', 'Kota Kinabalu, the bustling capital of Sabah, is a vibrant fusion of modernity and natural beauty. With stunning views of the South China Sea and Mount Kinabalu, the city offers a perfect balance of urban excitement and outdoor adventures. Visit the iconic Tunku Abdul Rahman Marine Park for island hopping, explore local culture at the Filipino Market, or indulge in fresh seafood at the lively night markets. Whether you\'re shopping, dining, or trekking, Kota Kinabalu offers an unforgettable experience with its warm hospitality, rich culture, and breathtaking landscapes.', 'uploads/KundasangBlog3.png', 1, '2025-01-22 08:28:35');
 
 -- --------------------------------------------------------
 
@@ -158,23 +159,24 @@ CREATE TABLE `packages` (
   `duration` enum('2D1N','3D2N','4D3N','Custom') DEFAULT NULL,
   `image` varchar(100) NOT NULL,
   `availability` tinyint(1) DEFAULT 1,
-  `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
+  `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
+  `accommodationID` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `packages`
 --
 
-INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
-(1, 'Kota Kinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 00:28:35'),
-(2, 'Kota Kinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 0, '2025-01-22 00:28:35'),
-(3, 'Kota Kinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 00:28:35'),
-(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/KunBudget.jpg', 0, '2025-01-22 00:28:35'),
-(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/KunHoneymoon.jpg', 1, '2025-01-22 00:28:35'),
-(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/KunPremium.jpg', 1, '2025-01-22 00:28:35'),
-(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/SemBudget.jpg', 1, '2025-01-22 00:28:35'),
-(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/SemHoneymoon.jpg', 1, '2025-01-22 00:28:35'),
-(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/SemPremium.jpg', 0, '2025-01-22 00:28:35');
+INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`, `accommodationID`) VALUES
+(1, 'Kota Kinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 00:28:35', NULL),
+(2, 'Kota Kinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 0, '2025-01-22 00:28:35', NULL),
+(3, 'Kota Kinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 00:28:35', NULL),
+(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/KunBudget.jpg', 0, '2025-01-22 00:28:35', NULL),
+(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/KunHoneymoon.jpg', 1, '2025-01-22 00:28:35', NULL),
+(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/KunPremium.jpg', 1, '2025-01-22 00:28:35', NULL),
+(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/SemBudget.jpg', 1, '2025-01-22 00:28:35', NULL),
+(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/SemHoneymoon.jpg', 1, '2025-01-22 00:28:35', NULL),
+(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/SemPremium.jpg', 0, '2025-01-22 00:28:35', NULL);
 
 -- --------------------------------------------------------
 
@@ -228,7 +230,8 @@ CREATE TABLE `reservations` (
 CREATE TABLE `reviews` (
   `reviewID` int(11) NOT NULL,
   `userID` int(11) DEFAULT NULL,
-  `reservationID` int(11) DEFAULT NULL,
+  `packageID` int(11) DEFAULT NULL,
+  `activityID` int(11) DEFAULT NULL,
   `reviewText` text DEFAULT NULL,
   `rating` int(11) DEFAULT NULL CHECK (`rating` between 1 and 5),
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
@@ -293,7 +296,8 @@ ALTER TABLE `contacts`
 -- Indexes for table `packages`
 --
 ALTER TABLE `packages`
-  ADD PRIMARY KEY (`packageID`);
+  ADD PRIMARY KEY (`packageID`),
+  ADD KEY `fk_packages_accommodations` (`accommodationID`);
 
 --
 -- Indexes for table `payments`
@@ -323,7 +327,8 @@ ALTER TABLE `reservations`
 ALTER TABLE `reviews`
   ADD PRIMARY KEY (`reviewID`),
   ADD KEY `userID` (`userID`),
-  ADD KEY `reservationID` (`reservationID`);
+  ADD KEY `packageID` (`packageID`),
+  ADD KEY `activityID` (`activityID`);
 
 --
 -- Indexes for table `users`
@@ -340,7 +345,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `accommodations`
 --
 ALTER TABLE `accommodations`
-  MODIFY `accommodationID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `accommodationID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `activities`
@@ -401,10 +406,28 @@ ALTER TABLE `users`
 --
 
 --
+-- Constraints for table `activities`
+--
+ALTER TABLE `activities`
+  ADD CONSTRAINT `activities_ibfk_1` FOREIGN KEY (`packageID`) REFERENCES `packages` (`packageID`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `blog`
+--
+ALTER TABLE `blog`
+  ADD CONSTRAINT `blog_ibfk_1` FOREIGN KEY (`createdBy`) REFERENCES `users` (`userID`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
 -- Constraints for table `contacts`
 --
 ALTER TABLE `contacts`
   ADD CONSTRAINT `contacts_ibfk_1` FOREIGN KEY (`userID`) REFERENCES `users` (`userID`);
+
+--
+-- Constraints for table `packages`
+--
+ALTER TABLE `packages`
+  ADD CONSTRAINT `fk_packages_accommodations` FOREIGN KEY (`accommodationID`) REFERENCES `accommodations` (`accommodationID`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `payments`
@@ -436,3 +459,4 @@ COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

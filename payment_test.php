@@ -254,7 +254,7 @@ $bookingNumber = strtoupper(uniqid("BK"));
             // After delay, show success message and redirect
             document.getElementById('loading-message').textContent = "Payment is successful!";
             setTimeout(() => {
-                window.location.href = "myReservations.php?payment=success"; // Redirect after 1 second
+                window.location.href = "myReservation.php?payment=success"; // Redirect after 1 second
             }, 1000);
         }, 3000); // Fake delay of 3 seconds
     }
