@@ -64,7 +64,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         }
 
         .styled-table {
-            width: 50%;
+            width: 80%;
             border-collapse: collapse;
             margin: 25px 0;
             font-size: 18px;
