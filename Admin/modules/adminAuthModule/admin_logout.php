@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (isset($_SESSION['userID'])) {
+if (isset($_SESSION['adminID'])) {
     // Unset all session variables
     session_unset();
 

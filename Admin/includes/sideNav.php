@@ -58,5 +58,5 @@
     <a href="<?php echo ADMIN_BASE_URL; ?>/modules/blog/blogList.php">Manage Pricing</a>
   </div>
     <a href="<?php echo ADMIN_BASE_URL; ?>/adminPanel.php">Report</a>
-    <a href="#contact">Search</a>
+    <a href="<?php echo ADMIN_BASE_URL; ?>/modules/contactUs&helpCenter/adminContactUs.php">Messages</a>
 </div>

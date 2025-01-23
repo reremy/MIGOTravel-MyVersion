@@ -19,8 +19,8 @@ session_start();
                     <input type="text" placeholder="Search" class="p-2 border rounded w-64"/>
                     <button class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Search</button>
                 </div>
-                <?php if (isset($_SESSION['firstName'])): ?>
-                    <span class="text-gray-700">Welcome, <?php echo htmlspecialchars($_SESSION['firstName']); ?>!</span>
+                <?php if (isset($_SESSION['adminFirstName'])): ?>
+                    <span class="text-gray-700">Welcome, <?php echo htmlspecialchars($_SESSION['adminFirstName']); ?>!</span>
                     <a href="../Admin/modules/adminAuthModule/admin_logout.php" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Logout</a>
                 <?php else: ?>
                     <a href="../Admin/modules/adminAuthModule/admin_login.php" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Sign In</a>
