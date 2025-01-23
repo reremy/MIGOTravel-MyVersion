@@ -38,7 +38,6 @@ CREATE TABLE `accommodations` (
 
 --
 -- Dumping data for table `accommodations`
---
 
 INSERT INTO `accommodations` (`accommodationID`, `accommodationName`, `location`, `availability`, `type`, `image`) VALUES
 (1, 'Homey Seafron Hostel', 'KotaKinabalu', 1, 'Budget', 'uploads/Homy.jpg'),
