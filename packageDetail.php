@@ -163,11 +163,11 @@ if (isset($_GET['id'])) {
 
             <!-- Back and Booking Buttons -->
             <a href="package.php" class="back-button">Back to Package List</a>
-            <?php if (isset($_SESSION['userID'])): ?>
-                <a href="reservation.php?id=<?= $package['packageID'] ?>" class="back-button">Book Now</a>
-            <?php else: ?>
-                <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
-            <?php endif; ?>
+<?php if (isset($_SESSION['userID'])): ?>
+    <a href="reservation.php?id=<?= $package['packageID'] ?>&accommodationID=<?= $package['accommodationID'] ?>" class="back-button">Book Now</a>
+<?php else: ?>
+    <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
+<?php endif; ?>
 
         <?php else: ?>
             <p>Package not found.</p>

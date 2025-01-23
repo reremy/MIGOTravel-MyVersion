@@ -1,47 +1,49 @@
 <?php
-// Include database configuration
 session_start();
 include("config/config.php");
 
 // Check if the package ID is provided
-if (isset($_GET['id'])) {
-    $packageID = $_GET['id'];
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $packageID = intval($_GET['id']);
 
     // Fetch package details
-    // Fetch package details with accommodation name
     $sql_package = "SELECT packages.*, accommodations.accommodationName 
-                FROM packages 
-                JOIN accommodations 
-                ON packages.accommodationID = accommodations.accommodationID 
-                WHERE packages.packageID = '$packageID'";
+                    FROM packages 
+                    LEFT JOIN accommodations 
+                    ON packages.accommodationID = accommodations.accommodationID 
+                    WHERE packages.packageID = $packageID";
     $result_package = mysqli_query($conn, $sql_package);
-    $package = mysqli_fetch_assoc($result_package);
+
+    if ($result_package && mysqli_num_rows($result_package) > 0) {
+        $package = mysqli_fetch_assoc($result_package);
+    } else {
+        echo "<p>Error: Package not found. Please go back and select a valid package.</p>";
+        exit;
+    }
 } else {
-    echo "Package ID is missing.";
+    echo "<p>Error: Package ID is missing or invalid. Please go back and select a package.</p>";
     exit;
 }
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Check if userID exists in the session
     if (isset($_SESSION['userID'])) {
         $userID = $_SESSION['userID'];
         $packageID = $_POST['packageID'];
         $tripDate = $_POST['date'];
-        $status = 'Pending'; // Default status is "Pending"
+        $status = 'Pending';
 
-        // Insert into reservations table
-        $sql_insert = "INSERT INTO reservations (userID, packageID, tripDate, status) VALUES ('$userID', '$packageID', '$tripDate', '$status')";
+        $sql_insert = "INSERT INTO reservations (userID, packageID, tripDate, status) 
+                       VALUES ('$userID', '$packageID', '$tripDate', '$status')";
 
         if (mysqli_query($conn, $sql_insert)) {
-            // Redirect to a success page or display a success message
             header("Location: payment.php");
             exit;
         } else {
             echo "Error: " . mysqli_error($conn);
         }
     } else {
-        echo "User is not logged in. Please log in to book a package.";
+        echo "User  is not logged in. Please log in to book a package.";
     }
 }
 ?>
@@ -57,48 +59,59 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-    .booking-details {
-        padding: 20px;
-        background-color: #f5f5f5;
-    }
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
 
-    .booking-header {
-        text-align: center;
-        margin-bottom: 30px;
-    }
+        .booking-details {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
 
-    .rowform {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        max-width: 600px;
-        margin: auto;
-    }
+        .booking-header {
+            text-align: center;
+            color: #333;
+        }
 
-    .rowform label {
-        font-weight: bold;
-    }
+        .rowform {
+            display: flex;
+            flex-direction: column;
+        }
 
-    .rowform input,
-    .rowform select {
-        padding: 10px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-    }
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
 
-    .submit-button {
-        background-color: #3182ce;
-        color: white;
-        padding: 10px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 16px;
-    }
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
 
-    .submit-button:hover {
-        background-color: #2b6cb0;
-    }
+        .submit-button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .submit-button:hover {
+            background-color: #218838;
+        }
     </style>
 </head>
 
@@ -108,29 +121,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
 
-        <form action="payment_test.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
+        <form action="reservation.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
             <label for="package">Package:</label>
             <input type="text" id="package" name="package"
-                value="<?= htmlspecialchars($package['packageName']) ?> | <?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>"
-                readonly>
+                   value="<?= htmlspecialchars($package['packageName'] ?? 'N/A') ?> | <?= htmlspecialchars($package['location'] ?? 'N/A') ?> | <?= htmlspecialchars($package['type'] ?? 'N/A') ?> | <?= htmlspecialchars($package['duration'] ?? 'N/A') ?>"
+                   readonly>
 
             <label for="accommodation">Accommodation:</label>
             <input type="text" id="accommodation" name="accommodation"
-                value="<?= htmlspecialchars($package['accommodationName']) ?>" readonly>
+                   value="<?= htmlspecialchars($package['accommodationName'] ?? 'N /A') ?>" readonly>
 
-
-            <label for=" pax">No. of Pax:</label>
+            <label for="pax">No. of Pax:</label>
             <input type="number" id="pax" name="pax" min="1" required>
 
             <label for="date">Date:</label>
             <input type="date" id="date" name="date" required>
 
             <label for="totalPrice">Total Price (Per Pax):</label>
-            <input type="text" id="totalPrice" name="totalPrice" value="RM <?= number_format($package['price'], 2) ?>"
-                readonly>
+            <input type="text" id="totalPrice" name="totalPrice"
+                   value="RM <?= number_format($package['price'] ?? 0, 2) ?>" readonly>
 
-            <input type="hidden" name="packageID" value="<?= htmlspecialchars($package['packageID']) ?>">
-            <input type="hidden" name="price" value="<?= htmlspecialchars($package['price']) ?>">
+            <input type="hidden" name="packageID" value="<?= htmlspecialchars($package['packageID'] ?? '') ?>">
+            <input type="hidden" name="price" value="<?= htmlspecialchars($package['price'] ?? 0) ?>">
 
             <button type="submit" class="submit-button">Confirm Booking</button>
         </form>
@@ -140,12 +152,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </body>
 
 </html>
-
-<?php
-// Free result set
-if (isset($result_package)) {
-    mysqli_free_result($result_package);
-}
-// Close connection
-mysqli_close($conn);
-?>
