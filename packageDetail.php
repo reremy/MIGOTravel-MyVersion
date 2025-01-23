@@ -76,30 +76,38 @@ if (isset($_GET['id'])) {
                 </div>
             </div>
 
-           <!-- Accommodations Dropdown -->
             <div class="accommodations-section">
-                <h3><strong>Select Accommodation:</strong></h3>
-                <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
-                    <form action="" method="post">
-                        <div class="dropdown-container">
-                            <select name="accommodationID" id="accommodation" required class="styled-dropdown">
-                                <option value="" class="default-option">-- Select an Accommodation --</option>
-                                <?php while ($accommodation = mysqli_fetch_assoc($result_accommodations)): ?>
-                                    <option value="<?= htmlspecialchars($accommodation['accommodationID']) ?>" 
-                                        <?= isset($_POST['accommodationID']) && $_POST['accommodationID'] == $accommodation['accommodationID'] ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($accommodation['accommodationName']) ?> - 
-                                        <?= htmlspecialchars($accommodation['type']) ?> 
-                                        (<?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>)
-                                    </option>
-                                <?php endwhile; ?>
-                            </select>
-                        </div>
-                        <button type="submit" class="select-button">Select</button>
-                    </form>
-                <?php else: ?>
-                    <p>No accommodations available for this package.</p>
-                <?php endif; ?>
-            </div>
+            <h3><strong>Select Accommodation:</strong></h3>
+            <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                <form action="" method="post">
+                    <div class="dropdown-container">
+                        <select name="accommodationID" id="accommodation" required class="styled-dropdown">
+                            <option value="" class="default-option">-- Select an Accommodation --</option>
+                            <?php while ($accommodation = mysqli_fetch_assoc($result_accommodations)): ?>
+                                <option value="<?= htmlspecialchars($accommodation['accommodationID']) ?>" 
+                                    <?= isset($_POST['accommodationID']) && $_POST['accommodationID'] == $accommodation['accommodationID'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($accommodation['accommodationName']) ?> - 
+                                    <?= htmlspecialchars($accommodation['type']) ?> 
+                                    (<?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>)
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
+                    </div>
+                    <button type="submit" class="select-button">Select</button>
+                </form>
+
+                <?php
+                // If the form is submitted, store the selected accommodation ID in the session
+                if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['accommodationID'])) {
+                    $_SESSION['selectedAccommodationID'] = $_POST['accommodationID'];
+                }
+                ?>
+
+            <?php else: ?>
+                <p>No accommodations available for this package.</p>
+            <?php endif; ?>
+        </div>
+
 
             <!-- Accommodation Details and Image Preview Section -->
             <div class="accommodation-image-section">
@@ -164,10 +172,15 @@ if (isset($_GET['id'])) {
             <!-- Back and Booking Buttons -->
             <a href="package.php" class="back-button">Back to Package List</a>
             <?php if (isset($_SESSION['userID'])): ?>
-                <a href="reservation.php?id=<?= $package['packageID'] ?>" class="back-button">Book Now</a>
+                <?php if (isset($_SESSION['selectedAccommodationID'])): ?>
+                    <a href="reservation.php?id=<?= $package['packageID'] ?>&accommodationID=<?= $_SESSION['selectedAccommodationID'] ?>" class="back-button">Book Now</a>
+                <?php else: ?>
+                    <p>Please select an accommodation first.</p>
+                <?php endif; ?>
             <?php else: ?>
                 <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
             <?php endif; ?>
+
 
         <?php else: ?>
             <p>Package not found.</p>
