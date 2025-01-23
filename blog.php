@@ -60,6 +60,11 @@ $result = $conn->query($sql);
             text-align: center; /* Center-align content in each card */
         }
 
+        .blog-card p {
+            text-align: justify;
+        }
+
+
     </style>
 </head>
 <body class="bg-gray-50">
@@ -143,14 +148,14 @@ $result = $conn->query($sql);
 </style>
 
     <div class="blog-list">
-     <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Latest Posts</h2>
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Latest Posts</h2>
         <div class="blog-grid">
             <?php if ($result->num_rows > 0): ?>
                 <?php while ($row = $result->fetch_assoc()): ?>
                     <div class="blog-card">
                         <img src="<?php echo htmlspecialchars($row['imageURL'] ?: 'https://via.placeholder.com/600x200'); ?>" 
-                             alt="Blog Image" 
-                             class="card-img">
+                            alt="Blog Image" 
+                            class="card-img">
                         <h3><?php echo htmlspecialchars($row['title']); ?></h3>
                         <p><?php echo htmlspecialchars(substr($row['content'], 0, 100000)) . '.'; ?></p>
                     </div>
@@ -160,6 +165,7 @@ $result = $conn->query($sql);
             <?php endif; ?>
         </div>
     </div>
+
 
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script>
