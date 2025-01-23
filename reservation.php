@@ -8,7 +8,12 @@ if (isset($_GET['id'])) {
     $packageID = $_GET['id'];
 
     // Fetch package details
-    $sql_package = "SELECT * FROM packages WHERE packageID = '$packageID'";
+    // Fetch package details with accommodation name
+    $sql_package = "SELECT packages.*, accommodations.accommodationName 
+                FROM packages 
+                JOIN accommodations 
+                ON packages.accommodationID = accommodations.accommodationID 
+                WHERE packages.packageID = '$packageID'";
     $result_package = mysqli_query($conn, $sql_package);
     $package = mysqli_fetch_assoc($result_package);
 } else {
@@ -103,14 +108,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
 
-        <form action="reservation.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
+        <form action="payment_test.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
             <label for="package">Package:</label>
-            <input type="text" id="package" name="package" value="<?= htmlspecialchars($package['packageName']) ?> | <?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>" readonly>
+            <input type="text" id="package" name="package"
+                value="<?= htmlspecialchars($package['packageName']) ?> | <?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>"
+                readonly>
 
             <label for="accommodation">Accommodation:</label>
-            <input type="text" id="accommodation" name="accommodation" placeholder="Enter accommodation name" required>
+            <input type="text" id="accommodation" name="accommodation"
+                value="<?= htmlspecialchars($package['accommodationName']) ?>" readonly>
 
-            <label for="pax">No. of Pax:</label>
+
+            <label for=" pax">No. of Pax:</label>
             <input type="number" id="pax" name="pax" min="1" required>
 
             <label for="date">Date:</label>
