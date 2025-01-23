@@ -89,7 +89,6 @@ $rowcount = mysqli_num_rows($result);
     <div class="relative bg-gray-900 h-96 flex">
         <img src="uploads/<?php echo strtolower($destination); ?>.jpg" alt="Travel Hero Image"
             class="w-full h-full object-cover absolute inset-0 opacity-40" />
-
         <div class="flex w-full relative z-10">
             <div class="flex-1 flex items-center justify-center">
                 <h1 class="text-4xl font-bold text-white"><?php echo ucfirst($destination); ?></h1>
@@ -97,7 +96,6 @@ $rowcount = mysqli_num_rows($result);
             <div class="flex-1 flex items-center justify-center p-6">
                 <p class="text-xl text-white text-justify max-w-lg">
                     <?php
-                    // Display a brief description based on the destination
                     if (strtolower($destination) == 'kotakinabalu') {
                         echo "A vibrant city known for its stunning natural attractions. Hike up Mount Kinabalu for breathtaking views, or relax on the beautiful beaches of Tunku Abdul Rahman Park.";
                     } elseif (strtolower($destination) == 'kundasang') {
@@ -111,43 +109,41 @@ $rowcount = mysqli_num_rows($result);
                 </p>
             </div>
         </div>
-    <div class="package-container">
-        <?php
-        if (isset($result) && mysqli_num_rows($result) > 0) {
-            // Output each package
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo '<div class="package-card">';
-                echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
-                // Check if the image field exists
-                if (isset($row["image"])) {
-                    echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
-                } else {
-                    echo '<img src="uploads/default.jpg" alt="Default Image">'; // Fallback image
-                }
-                echo '<h3>' . $row["packageName"] . '</h3>';
-                echo '<h3>' . $row["description"] . '</h3>';
-                echo '<h3>' . $row["duration"] . '</h3>';
-                echo '<p> Package ID : ' . $row["packageID"] . '</p>';
-                echo '<p> RM ' . $row["price"] . '</p>';
-                echo '<h3>' . ($row["availability"] ? 'Available' : 'Not Available') . '</h3>';
-                echo '</a>';
-                echo '<br></div>';
-
-            }
-        } else {
-            echo "No package found.";
-        }
-        // Free result set
-        if (isset($result)) {
-            mysqli_free_result($result);
-        }
-        // Close connection
-        mysqli_close($conn);
-        ?>
     </div>
 
+    <!-- Main content -->
+    <main>
+        <div class="package-container">
+            <?php
+            if (isset($result) && mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    echo '<div class="package-card">';
+                    echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">';
+                    if (isset($row["image"])) {
+                        echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
+                    } else {
+                        echo '<img src="uploads/default.jpg" alt="Default Image">';
+                    }
+                    echo '<h3>' . $row["packageName"] . '</h3>';
+                    echo '<p>' . $row["description"] . '</p>';
+                    echo '<p>Duration: ' . $row["duration"] . '</p>';
+                    echo '<p>Price: RM ' . $row["price"] . '</p>';
+                    echo '<p>' . ($row["availability"] ? 'Available' : 'Not Available') . '</p>';
+                    echo '</a>';
+                    echo '</div>';
+                }
+            } else {
+                echo "No package found.";
+            }
+            if (isset($result)) {
+                mysqli_free_result($result);
+            }
+            mysqli_close($conn);
+            ?>
+        </div>
+    </main>
+
+    <!-- Footer -->
     <?php include 'includes/footer.php'; ?>
-
 </body>
-
 </html>
