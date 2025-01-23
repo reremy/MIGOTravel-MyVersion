@@ -103,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
 
-        <form action="reservation.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
+        <form action="payment_test.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
             <label for="package">Package:</label>
             <input type="text" id="package" name="package" value="<?= htmlspecialchars($package['packageName']) ?> | <?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['type']) ?> | <?= htmlspecialchars($package['duration']) ?>" readonly>
 
