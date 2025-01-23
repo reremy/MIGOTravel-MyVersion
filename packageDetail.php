@@ -104,8 +104,6 @@ if (isset($_GET['id'])) {
                 <?php endif; ?>
             </div>
 
-
-
             <div class="activities">
                
                 <ul class="activities-list">
