@@ -75,24 +75,27 @@ if (isset($_GET['id'])) {
                 <?php endif; ?>
             </div>
             
-            <div class="availability-dropdown">
-                <h3>Accommodations:</h3>
-                <form method="POST" action="update_availability.php">
-                    <label for="accommodation">Select Accommodation:</label>
-                    <select id="accommodation" name="accommodationID">
-                        <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                     <!-- Accommodations Dropdown -->
+            <div class="accommodations-section">
+                <h3><strong>Select Accommodation:</strong></h3>
+                <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                    <form action="selectAccommodation.php" method="post">
+                        <label for="accommodation">Choose Accommodation:</label>
+                        <select name="accommodationID" id="accommodation" required>
+                            <option value="">-- Select an Accommodation --</option>
                             <?php while ($accommodation = mysqli_fetch_assoc($result_accommodations)): ?>
                                 <option value="<?= htmlspecialchars($accommodation['accommodationID']) ?>">
                                     <?= htmlspecialchars($accommodation['accommodationName']) ?> - 
-                                    <?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>
+                                    <?= htmlspecialchars($accommodation['type']) ?> 
+                                    (<?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>)
                                 </option>
                             <?php endwhile; ?>
-                        <?php else: ?>
-                            <option value="">No accommodations available</option>
-                        <?php endif; ?>
                         </select>
-
-                </form>
+                        <button type="submit" class="select-button">Select</button>
+                    </form>
+                <?php else: ?>
+                    <p>No accommodations available for this package.</p>
+                <?php endif; ?>
             </div>
 
 
@@ -130,13 +133,15 @@ if (isset($_GET['id'])) {
                 <p>No reviews yet for this package. Be the first to review!</p>
             <?php endif; ?>
         </div>
+        <!-- Back to Package List button -->
+        <a href="package.php" class="back-button">Back to Package List</a>
 
-
-            <!-- Back to Package List button -->
-            <a href="package.php" class="back-button">Back to Package List</a>
+        <!-- Conditional Book Now button -->
+        <?php if (isset($_SESSION['userID'])): ?>
             <a href="reservation.php?id=<?= $package['packageID'] ?>" class="back-button">Book Now</a>
-
-
+        <?php else: ?>
+            <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
+        <?php endif; ?>
         <?php else: ?>
             <p>Package not found.</p>
         <?php endif; ?>

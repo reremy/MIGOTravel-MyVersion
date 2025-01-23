@@ -71,8 +71,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($stmt->num_rows > 0 && password_verify($password, $hashed_password)) {
         $_SESSION['adminID'] = $userID;
-        $_SESSION['firstName'] = $firstName;
-        $_SESSION['role'] = 'admin';
+        $_SESSION['adminFirstName'] = $firstName;
+        $_SESSION['adminrole'] = 'admin';
         echo "<script>alert('Login successful! Redirecting to homepage...'); window.location.href = '../../index.php';</script>";
     } else {
         echo "<script>alert('Invalid email or password.');</script>";

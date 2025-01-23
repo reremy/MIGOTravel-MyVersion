@@ -19,22 +19,23 @@
             <div class="card">
                 <h3>How to Book a Trip</h3>
                 <p>Learn the steps to book your next adventure with MIGOTravel.</p>
-                <button>Read More →</button>
+                <button onclick="window.location.href='howtobook.php'">Read More →</button>
+
             </div>
             <div class="card">
                 <h3>Payment Methods</h3>
                 <p>Find out the various payment methods we accept.</p>
-                <button>Read More →</button>
+                <button onclick="window.location.href='paymentMethod.php'">Read More →</button>
             </div>
             <div class="card">
                 <h3>Cancellation Policy</h3>
                 <p>Understand our cancellation policy and how it works.</p>
-                <button>Read More →</button>
+                <button onclick="window.location.href='cancellationPolicy.php'">Read More →</button>
             </div>
             <div class="card">
                 <h3>Travel Insurance</h3>
                 <p>Learn about the travel insurance options available.</p>
-                <button>Read More →</button>
+                <button onclick="window.location.href='travelInsurance.php'">Read More →</button>
             </div>
         </div>
     </div>
