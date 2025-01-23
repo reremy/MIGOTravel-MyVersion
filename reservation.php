@@ -2,39 +2,65 @@
 session_start();
 include("config/config.php");
 
-// Check if the package ID is provided
+// Check if the package ID and accommodation ID are provided
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $packageID = intval($_GET['id']);
-
-    // Fetch package details
-    $sql_package = "SELECT packages.*, accommodations.accommodationName 
-                    FROM packages 
-                    LEFT JOIN accommodations 
-                    ON packages.accommodationID = accommodations.accommodationID 
-                    WHERE packages.packageID = $packageID";
-    $result_package = mysqli_query($conn, $sql_package);
-
-    if ($result_package && mysqli_num_rows($result_package) > 0) {
-        $package = mysqli_fetch_assoc($result_package);
-    } else {
-        echo "<p>Error: Package not found. Please go back and select a valid package.</p>";
-        exit;
-    }
 } else {
     echo "<p>Error: Package ID is missing or invalid. Please go back and select a package.</p>";
     exit;
 }
 
-// Handle form submission
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $packageID = intval($_GET['id']);
+} else {
+    echo "<p>Error: Package ID is missing or invalid. Please go back and select a package.</p>";
+    exit;
+}
+
+if (isset($_GET['accommodationID']) && is_numeric($_GET['accommodationID'])) {
+    $accommodationID = intval($_GET['accommodationID']);
+
+    // Fetch accommodation name based on accommodationID
+    $sql_accommodation = "SELECT accommodationName FROM accommodations WHERE accommodationID = $accommodationID";
+    $result_accommodation = mysqli_query($conn, $sql_accommodation);
+
+    if ($result_accommodation && mysqli_num_rows($result_accommodation) > 0) {
+        $accommodation = mysqli_fetch_assoc($result_accommodation);
+        $accommodationName = $accommodation['accommodationName'];
+    } else {
+        $accommodationName = 'Accommodation not found';
+    }
+} else {
+    echo "<p>Error: Accommodation ID is missing or invalid. Please go back and select an accommodation.</p>";
+    exit;
+}
+
+// Fetch package details
+$sql_package = "SELECT packages.*, accommodations.accommodationName 
+                FROM packages 
+                LEFT JOIN accommodations 
+                ON packages.accommodationID = accommodations.accommodationID 
+                WHERE packages.packageID = $packageID";
+$result_package = mysqli_query($conn, $sql_package);
+
+if ($result_package && mysqli_num_rows($result_package) > 0) {
+    $package = mysqli_fetch_assoc($result_package);
+} else {
+    echo "<p>Error: Package not found. Please go back and select a valid package.</p>";
+    exit;
+}
+
+/// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (isset($_SESSION['userID'])) {
         $userID = $_SESSION['userID'];
         $packageID = $_POST['packageID'];
+        $accommodationID = $_POST['accommodationID']; // Now also passing accommodationID
         $tripDate = $_POST['date'];
         $status = 'Pending';
 
-        $sql_insert = "INSERT INTO reservations (userID, packageID, tripDate, status) 
-                       VALUES ('$userID', '$packageID', '$tripDate', '$status')";
+        $sql_insert = "INSERT INTO reservations (userID, packageID, accommodationID, tripDate, status) 
+                       VALUES ('$userID', '$packageID', '$accommodationID', '$tripDate', '$status')";
 
         if (mysqli_query($conn, $sql_insert)) {
             header("Location: payment.php");
@@ -43,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             echo "Error: " . mysqli_error($conn);
         }
     } else {
-        echo "User  is not logged in. Please log in to book a package.";
+        echo "User is not logged in. Please log in to book a package.";
     }
 }
 ?>
@@ -121,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="booking-details">
         <h2 class="booking-header">Booking Details</h2>
 
-        <form action="reservation.php?id=<?= htmlspecialchars($packageID) ?>" method="POST" class="rowform">
+        <form action="payment_test.php?id=<?= htmlspecialchars($packageID) ?>&accommodationID=<?= htmlspecialchars($accommodationID) ?>" method="POST" class="rowform">
             <label for="package">Package:</label>
             <input type="text" id="package" name="package"
                    value="<?= htmlspecialchars($package['packageName'] ?? 'N/A') ?> | <?= htmlspecialchars($package['location'] ?? 'N/A') ?> | <?= htmlspecialchars($package['type'] ?? 'N/A') ?> | <?= htmlspecialchars($package['duration'] ?? 'N/A') ?>"
@@ -129,7 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <label for="accommodation">Accommodation:</label>
             <input type="text" id="accommodation" name="accommodation"
-                   value="<?= htmlspecialchars($package['accommodationName'] ?? 'N /A') ?>" readonly>
+                   value="<?= htmlspecialchars($accommodationName ?? 'N/A') ?>" readonly> <!-- Use accommodationName fetched earlier -->
 
             <label for="pax">No. of Pax:</label>
             <input type="number" id="pax" name="pax" min="1" required>
@@ -142,6 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                    value="RM <?= number_format($package['price'] ?? 0, 2) ?>" readonly>
 
             <input type="hidden" name="packageID" value="<?= htmlspecialchars($package['packageID'] ?? '') ?>">
+            <input type="hidden" name="accommodationID" value="<?= htmlspecialchars($accommodationID ?? '') ?>"> <!-- Added hidden field for accommodationID -->
             <input type="hidden" name="price" value="<?= htmlspecialchars($package['price'] ?? 0) ?>">
 
             <button type="submit" class="submit-button">Confirm Booking</button>
