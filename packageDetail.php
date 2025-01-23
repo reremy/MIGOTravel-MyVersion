@@ -20,9 +20,15 @@ if (isset($_GET['id'])) {
     $sql_reviews = "SELECT r.reviewText, r.rating FROM reviews r WHERE r.packageID = '$packageID' ORDER BY r.createdAt DESC";
     $result_reviews = mysqli_query($conn, $sql_reviews);
 
-    // Fetch accommodations data
-    $sql_accommodations = "SELECT accommodationID, accommodationName, availability FROM accommodations";
+    // Fetch accommodations data where location and type match the selected package
+    $sql_accommodations = "
+        SELECT a.accommodationID, a.accommodationName, a.availability, a.type 
+        FROM accommodations a
+        JOIN packages p ON a.location = p.location AND a.type = p.type
+        WHERE p.packageID = '$packageID'
+    ";
     $result_accommodations = mysqli_query($conn, $sql_accommodations);
+
 
 } else {
     echo "Package ID is missing.";
@@ -94,9 +100,10 @@ if (isset($_GET['id'])) {
                         <button type="submit" class="select-button">Select</button>
                     </form>
                 <?php else: ?>
-                    <p>No accommodations available for this package.</p>
+                    <p>No accommodations available that match this package's location and type.</p>
                 <?php endif; ?>
             </div>
+
 
 
             <div class="activities">
