@@ -143,6 +143,18 @@ CREATE TABLE `packages` (
   `availability` tinyint(1) DEFAULT 1,
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
+(1, 'KotaKinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 08:28:35'),
+(2, 'KotaKinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 1, '2025-01-22 08:28:35'),
+(3, 'KotaKinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 08:28:35'),
+(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/KunBudget.jpg', 0, '2025-01-22 08:28:35'),
+(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/KunHoneymoon.jpg', 0, '2025-01-22 08:28:35'),
+(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/KunPremium.jpgg', 0, '2025-01-22 08:28:35'),
+(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/SemBudget.jpg', 1, '2025-01-22 08:28:35'),
+(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/SemHoneymoon.jpg', 1, '2025-01-22 08:28:35'),
+(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/SemPremium.jpg', 1, '2025-01-22 08:28:35');
+
 -- --------------------------------------------------------
 
 --
@@ -425,14 +437,3 @@ VALUES
 ('1', 'Discover Semporna: Dive into Paradise', 'Semporna, home to some of the best dive sites in the world, is a diver’s dream. Before you pack your bags, here are some essential tips to help you make the most of your trip:\r\n\r\nBook Dive Tours in Advance: Due to the popularity of Sipadan Island, dive permits are limited. Ensure you book your diving packages early, especially if you plan on visiting Sipadan.\r\nPack Light, but Smart: While diving gear can be rented on-site, it’s a good idea to bring your own snorkel and mask for a better fit. Also, pack lightweight clothing, as the weather is generally hot and humid.\r\nRespect Marine Life: Semporna’s underwater beauty is one of the main draws, so make sure you follow sustainable diving practices. Avoid touching the coral and refrain from feeding the fish to maintain the ecosystem’s integrity.', 'uploads\\sempornaBlog.jpg', '1', current_timestamp()),
 ('2', 'Travel Tips for Kundasang: Embrace the Mountain Charm', 'Kundasang’s cool mountain air and lush landscapes provide the perfect getaway from city life. Here’s how to maximize your experience:\r\n\r\nDress in Layers: The temperatures in Kundasang can fluctuate. While it’s cool in the mornings and evenings, the midday sun can be warm. Layer your clothes so you can adjust as needed.\r\n\r\nTake a Guided Tour of Kinabalu Park: To fully experience the biodiversity of Kinabalu Park, consider hiring a local guide who can share insights into the flora and fauna of this UNESCO World Heritage site.\r\n\r\nPoring Hot Springs: After a day of hiking, relax in the Poring Hot Springs. Be sure to bring swimwear for the therapeutic soak and make the most of the natural sulphuric waters.', 'uploads\\KundasangBlog.jpg', '1', current_timestamp()),
 ('3', 'Kota Kinabalu: Your Gateway to Adventure', 'As the capital of Sabah, Kota Kinabalu offers a mix of modern attractions and natural beauty. Here are a few tips to help you explore the city:\r\n\r\nPublic Transport: While taxis are available, consider using Grab (a popular ride-sharing service) for more convenience and better prices. If you’re staying in the city center, most attractions are within walking distance.\r\nExplore the Night Market: For an authentic taste of local cuisine, don’t miss the Kota Kinabalu Night Market. Try some street food like sate, mee goreng, and nasi lemak.\r\nIsland Hopping: Kota Kinabalu is just a short boat ride from several beautiful islands. Be sure to pack sunscreen, swimwear, and a camera for some of the best beach and underwater views in Malaysia.', 'uploads\\kotaKinabaluPromo.jpg', '1', current_timestamp());
-
-INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
-(1, 'KotaKinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/Homy.jpg', 1, '2025-01-22 08:28:35'),
-(2, 'KotaKinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/Harper_Boutique.jpg', 1, '2025-01-22 08:28:35'),
-(3, 'KotaKinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/LeMeridien.jpg', 1, '2025-01-22 08:28:35'),
-(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/SFHomestay.jpg', 0, '2025-01-22 08:28:35'),
-(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/Blue.jpg', 0, '2025-01-22 08:28:35'),
-(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/SpringGarden.jpg', 0, '2025-01-22 08:28:35'),
-(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/BihingAngan.jpg', 1, '2025-01-22 08:28:35'),
-(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/Dayang.jpg', 1, '2025-01-22 08:28:35'),
-(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/Royal.jpg', 1, '2025-01-22 08:28:35');
