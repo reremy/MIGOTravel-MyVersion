@@ -35,6 +35,45 @@ CREATE TABLE `accommodations` (
   `type` enum('Budget','Honeymoon','Premium') NOT NULL DEFAULT 'Budget',
   `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+--
+-- Dumping data for table `accommodations`
+--
+INSERT INTO `accommodations` (`accommodationID`, `accommodationName`, `location`, `availability`, `type`, `image`) VALUES
+(1, 'Homey Seafron Hostel', 'KotaKinabalu', 1, 'Budget', 'uploads/Homy.jpg' ),
+(2, 'Toojou', 'KotaKinabalu', 1, 'Budget', 'uploads/Toojou.jpg' ),
+(3, 'AC Residence', 'KotaKinabalu', 1, 'Budget', 'uploads/AC_Residence.jpg' ),
+(4, 'Harper boutique Hotel', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Harper_Boutique.jpg' ),
+(5, 'Shangri La', 'KotaKinabalu', 1, 'Honeymoon', 'uploads/Sharingla.jpg' ),
+(6, 'Hilton', 'KotaKinabalu', 1, 'Premium', 'uploads/Hilton.jpg' ),
+(7, 'Le Meridien', 'KotaKinabalu', 1, 'Premium', 'uploads/LeMeridien.jpg' ),
+(8, 'Hyatt Centric', 'KotaKinabalu', 1, 'Premium', 'uploads/Hyatt.jpg' ),
+(9, 'Bihing Angan Resort', 'Semporna', 1, 'Budget', 'uploads/BihingAngan.jpg' ),
+(10, 'Panghalian', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg' ),
+(11, 'Seeweed', 'Semporna', 1, 'Budget', 'uploads/Seaweed.jpg' ),
+(12, 'Lato-lato', 'Semporna', 1, 'Budget', 'uploads/LatoLato.jpg' ),
+(13, 'Nusakuya', 'Semporna', 1, 'Budget', 'uploads/Nusakuya1.jpg' ),
+(14, 'Aidil', 'Semporna', 1, 'Budget', 'uploads/Hilton.jpg' ),
+(15, 'Dayang Resort', 'Semporna', 1, 'Honeymoon', 'uploads/Dayang.jpg' ),
+(16, 'Danglai', 'Semporna', 1, 'Honeymoon', 'uploads/Danglai1.jpg' ),
+(17, 'Nusakuya', 'Semporna', 1, 'Honeymoon', 'uploads/Nusakuya2.jpg' ),
+(18, 'Royal', 'Semporna', 1, 'Honeymoon', 'uploads/Royal.jpg' ),
+(19, 'Dayang', 'Semporna', 1, 'Premium', 'uploads/Dayang2.jpg' ),
+(20, 'Danglai', 'Semporna', 1, 'Premium', 'uploads/Danglai2.jpg' ),
+(21, 'Royal', 'Semporna', 1, 'Premium', 'uploads/Royal.jpg' ),
+(22, 'Sea Star', 'Semporna', 1, 'Premium', 'uploads/SeaStar.jpg' ),
+(23, 'Crystal', 'Semporna', 1, 'Premium', 'uploads/Crystal.jpg' ),
+(24, 'Maglami-lami', 'Semporna', 1, 'Premium', 'uploads/ManglamiLami.jpg' ),
+(25, 'Jelly Sea', 'Semporna', 1, 'Premium', 'uploads/JellySea.jpg' ),
+(26, 'Sisipan Island', 'Semporna', 1, 'Premium', 'uploads/Sisipan.jpg' ),
+(27, 'SF Homestay', 'Kundasang', 1, 'Budget', 'uploads/SFHomestay.jpg' ),
+(28, 'The Explorer', 'Kundasang', 1, 'Budget', 'uploads/Explorer.jpg' ),
+(29, 'Kundasang Trail', 'Kundasang', 1, 'Budget', 'uploads/KundasangTrail.jpg' ),
+(30, 'Blue Mountain Lodge', 'Kundasang', 1, 'Honeymoon', 'uploads/Blue.jpg' ),
+(31, 'Highland Homestay', 'Kundasang', 1, 'Honeymoon', 'uploads/HighlandHomestay.jpg' ),
+(32, 'Spring Garden', 'Kundasang', 1, 'Premium', 'uploads/SpringGarden.jpg' ),
+(33, 'Kinabalu Pine', 'Kundasang', 1, 'Premium', 'uploads/KinabaluPine.jpg' ),
+(34, 'Ayana Holiday', 'Kundasang', 1, 'Premium', 'uploads/Ayana.jpg' );
+
 
 -- --------------------------------------------------------
 
