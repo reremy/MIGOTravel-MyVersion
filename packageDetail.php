@@ -19,6 +19,11 @@ if (isset($_GET['id'])) {
     // Fetch reviews for the selected package (without username)
     $sql_reviews = "SELECT r.reviewText, r.rating FROM reviews r WHERE r.packageID = '$packageID' ORDER BY r.createdAt DESC";
     $result_reviews = mysqli_query($conn, $sql_reviews);
+
+    // Fetch accommodations data
+    $sql_accommodations = "SELECT accommodationID, accommodationName, availability FROM accommodations";
+    $result_accommodations = mysqli_query($conn, $sql_accommodations);
+
 } else {
     echo "Package ID is missing.";
     exit;
@@ -33,176 +38,11 @@ if (isset($_GET['id'])) {
     <title>Package Details</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/newstyle.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway|Poppins">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <style>
-        /* Custom Styles for Package Details */
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f8f8f8;
-            margin: 0;
-            padding: 0;
-        }
-
-        .package-details {
-            padding: 20px 30px;
-            background-color: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            max-width: 1200px;
-            margin: 40px auto;
-        }
-
-        .package-header {
-            text-align: center;
-            margin: 0; /* Remove all margins */
-            padding: 0; /* Remove all padding */
-        }
-
-
-        .package-header h2 {
-            font-size: 5em;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .package-info {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            margin-top: 30px;
-        }
-
-        .package-info img {
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .package-info .info-text {
-            flex: 1;
-            padding-left: 30px;
-        }
-
-        .package-info .info-text p {
-            font-size: 1.2em;
-            color: #666;
-            line-height: 1.6;
-            font-weight: bold;
-        }
-
-        .price {
-            font-size: 1.6em;
-            font-weight: 600;
-            color: #3182ce;
-            margin: 15px 0;
-        }
-
-        .availability {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #2d3748;
-        }
-
-        .activities-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 30px 0;
-        }
-
-        .activity-item {
-            background-color: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .activity-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .activity-item h4 {
-            font-size: 1.5em;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .activity-item p {
-            font-size: 1.1em;
-            color: #555;
-            line-height: 1.5;
-        }
-
-        .activity-item .availability {
-            font-size: 1.2em;
-            color: #38a169;
-        }
-
-        .back-button {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #3182ce;
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 16px;
-            margin-top: 30px;
-            text-align: center;
-            transition: background-color 0.3s ease;
-        }
-
-        .back-button:hover {
-            background-color: #2b6cb0;
-        }
-
-        /* Custom Styles for Reviews Section */
-        .reviews-section {
-            margin-top: 40px;
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .reviews-section h3 {
-            font-size: 2em;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .review-item {
-            background-color: #f9f9f9;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .review-item h4 {
-            font-size: 1.3em;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .review-item .rating {
-            font-size: 1.2em;
-            color: #ffbb33;
-        }
-
-        .review-item p {
-            font-size: 1.1em;
-            color: #555;
-            line-height: 1.6;
-        }
-    </style>
 </head>
+
 
 <body>
     <?php include 'includes/topnav.php'; ?>
@@ -215,14 +55,14 @@ if (isset($_GET['id'])) {
                     <h2><?= htmlspecialchars($package['packageName']) ?></h2>
                 </div>
                 
-                <div class="package-info">
-                    <img src="<?= htmlspecialchars($package['image']) ?>" alt="<?= htmlspecialchars($package['packageName']) ?>" />
-                    <div class="info-text">
-                        <p><?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['duration']) ?></p>
-                        <p><strong>Description:</strong> <?= nl2br(htmlspecialchars($package['description'])) ?></p>
-                        <p class="price">RM <?= number_format($package['price'], 2) ?></p>
-                        <p class="availability"><?= $package['availability'] ? 'Availability: Available' : 'Availability: Not Available' ?></p>
-                    </div>
+     <div class="package-info">
+         <img src="<?= htmlspecialchars($package['image']) ?>" alt="<?= htmlspecialchars($package['packageName']) ?>" />
+            <div class="info-text">
+              <p><?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['duration']) ?></p>
+                <p><strong>Description:</strong> <?= nl2br(htmlspecialchars($package['description'])) ?></p>
+                <p class="price">RM <?= number_format($package['price'], 2) ?></p>
+                <p class="availability"><?= $package['availability'] ? 'Availability: Available' : 'Availability: Not Available' ?></p>
+                 </div>
                 </div>
 
                     <!-- Activities and Reviews Sections remain unchanged -->
@@ -231,9 +71,33 @@ if (isset($_GET['id'])) {
                 <?php endif; ?>
             </div>
 
+          
+
+            <div class="availability-dropdown">
+                <h3>Accommodations:</h3>
+                <form method="POST" action="update_availability.php">
+                    <label for="accommodation">Select Accommodation:</label>
+                    <select id="accommodation" name="accommodationID">
+                        <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                            <?php while ($accommodation = mysqli_fetch_assoc($result_accommodations)): ?>
+                                <option value="<?= htmlspecialchars($accommodation['accommodationID']) ?>">
+                                    <?= htmlspecialchars($accommodation['accommodationName']) ?> - 
+                                    <?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>
+                                </option>
+                            <?php endwhile; ?>
+                        <?php else: ?>
+                            <option value="">No accommodations available</option>
+                        <?php endif; ?>
+                        </select>
+                    <button type="submit">Select Accomodation</button>
+                </form>
+            </div>
+
+
             <div class="activities">
-                <h3>Activities Included:</h3>
+               
                 <ul class="activities-list">
+                <h3><strong>Activities Included:</strong></h3>
                     <?php if (mysqli_num_rows($result_activities) > 0): ?>
                         <?php while ($activity = mysqli_fetch_assoc($result_activities)): ?>
                             <li class="activity-item">
