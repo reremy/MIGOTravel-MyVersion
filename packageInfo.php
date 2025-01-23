@@ -111,9 +111,6 @@ $rowcount = mysqli_num_rows($result);
                 </p>
             </div>
         </div>
-
-    </div>
-</div>
     <div class="package-container">
         <?php
         if (isset($result) && mysqli_num_rows($result) > 0) {
