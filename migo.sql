@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 23, 2025 at 10:33 AM
+-- Generation Time: Jan 23, 2025 at 10:45 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -229,7 +229,8 @@ CREATE TABLE `reservations` (
 CREATE TABLE `reviews` (
   `reviewID` int(11) NOT NULL,
   `userID` int(11) DEFAULT NULL,
-  `reservationID` int(11) DEFAULT NULL,
+  `packageID` int(11) DEFAULT NULL,
+  `activityID` int(11) DEFAULT NULL,
   `reviewText` text DEFAULT NULL,
   `rating` int(11) DEFAULT NULL CHECK (`rating` between 1 and 5),
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp()
@@ -325,7 +326,8 @@ ALTER TABLE `reservations`
 ALTER TABLE `reviews`
   ADD PRIMARY KEY (`reviewID`),
   ADD KEY `userID` (`userID`),
-  ADD KEY `reservationID` (`reservationID`);
+  ADD KEY `packageID` (`packageID`),
+  ADD KEY `activityID` (`activityID`);
 
 --
 -- Indexes for table `users`
