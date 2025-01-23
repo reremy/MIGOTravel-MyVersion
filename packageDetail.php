@@ -130,13 +130,15 @@ if (isset($_GET['id'])) {
                 <p>No reviews yet for this package. Be the first to review!</p>
             <?php endif; ?>
         </div>
+        <!-- Back to Package List button -->
+        <a href="package.php" class="back-button">Back to Package List</a>
 
-
-            <!-- Back to Package List button -->
-            <a href="package.php" class="back-button">Back to Package List</a>
+        <!-- Conditional Book Now button -->
+        <?php if (isset($_SESSION['userID'])): ?>
             <a href="reservation.php?id=<?= $package['packageID'] ?>" class="back-button">Book Now</a>
-
-
+        <?php else: ?>
+            <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
+        <?php endif; ?>
         <?php else: ?>
             <p>Package not found.</p>
         <?php endif; ?>
