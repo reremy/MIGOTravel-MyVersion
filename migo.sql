@@ -127,9 +127,9 @@ CREATE TABLE `packages` (
 --
 
 INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
-(1, 'KotaKinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 00:28:35'),
-(2, 'KotaKinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 0, '2025-01-22 00:28:35'),
-(3, 'KotaKinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 00:28:35'),
+(1, 'Kota Kinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 00:28:35'),
+(2, 'Kota Kinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 0, '2025-01-22 00:28:35'),
+(3, 'Kota Kinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 00:28:35'),
 (4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/KunBudget.jpg', 0, '2025-01-22 00:28:35'),
 (5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/KunHoneymoon.jpg', 1, '2025-01-22 00:28:35'),
 (6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/KunPremium.jpg', 1, '2025-01-22 00:28:35'),
