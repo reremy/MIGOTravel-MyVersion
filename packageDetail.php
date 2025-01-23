@@ -75,24 +75,27 @@ if (isset($_GET['id'])) {
                 <?php endif; ?>
             </div>
             
-            <div class="availability-dropdown">
-                <h3>Accommodations:</h3>
-                <form method="POST" action="update_availability.php">
-                    <label for="accommodation">Select Accommodation:</label>
-                    <select id="accommodation" name="accommodationID">
-                        <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                     <!-- Accommodations Dropdown -->
+            <div class="accommodations-section">
+                <h3><strong>Select Accommodation:</strong></h3>
+                <?php if (mysqli_num_rows($result_accommodations) > 0): ?>
+                    <form action="selectAccommodation.php" method="post">
+                        <label for="accommodation">Choose Accommodation:</label>
+                        <select name="accommodationID" id="accommodation" required>
+                            <option value="">-- Select an Accommodation --</option>
                             <?php while ($accommodation = mysqli_fetch_assoc($result_accommodations)): ?>
                                 <option value="<?= htmlspecialchars($accommodation['accommodationID']) ?>">
                                     <?= htmlspecialchars($accommodation['accommodationName']) ?> - 
-                                    <?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>
+                                    <?= htmlspecialchars($accommodation['type']) ?> 
+                                    (<?= $accommodation['availability'] ? 'Available' : 'Not Available' ?>)
                                 </option>
                             <?php endwhile; ?>
-                        <?php else: ?>
-                            <option value="">No accommodations available</option>
-                        <?php endif; ?>
                         </select>
-
-                </form>
+                        <button type="submit" class="select-button">Select</button>
+                    </form>
+                <?php else: ?>
+                    <p>No accommodations available for this package.</p>
+                <?php endif; ?>
             </div>
 
 
