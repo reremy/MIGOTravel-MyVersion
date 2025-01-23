@@ -1,4 +1,4 @@
-<?php 
+<?php
 $configPath = '../../config/config.php';
 $sideNavPath = '../../includes/sideNav.php';
 $topNavPath = '../../includes/topnav.php';
@@ -12,7 +12,7 @@ if (file_exists($configPath)) {
 
 <!DOCTYPE html>
 <html lang="en">
-    
+
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -42,7 +42,7 @@ if (file_exists($configPath)) {
         <div class="rowform">
             <?php
             if (isset($conn) && $conn instanceof mysqli) {
-                $sql_reviews = "SELECT reviewID, userID, reservationID, reviewText, rating, createdAt 
+                $sql_reviews = "SELECT reviewID, userID, reviewText, rating, createdAt 
                                 FROM reviews
                                 ORDER BY reviewID ASC";
                 $result = mysqli_query($conn, $sql_reviews);
@@ -54,7 +54,6 @@ if (file_exists($configPath)) {
                     echo "<tr>";
                     echo "<th>Review ID</th>";
                     echo "<th>User ID</th>";
-                    echo "<th>Reservation ID</th>";
                     echo "<th>Review Text</th>";
                     echo "<th>Rating</th>";
                     echo "<th>Created At</th>";
@@ -66,7 +65,6 @@ if (file_exists($configPath)) {
                         echo "<tr>";
                         echo "<td>" . htmlspecialchars($row["reviewID"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["userID"]) . "</td>";
-                        echo "<td>" . htmlspecialchars($row["reservationID"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["reviewText"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["rating"]) . "</td>";
                         echo "<td>" . htmlspecialchars($row["createdAt"]) . "</td>";
@@ -98,20 +96,20 @@ if (file_exists($configPath)) {
 </body>
 
 <script>
-    /* JS for dropdown content */
-    var dropdown = document.getElementsByClassName("dropdown-btn");
-    var i;
-    for (i = 0; i < dropdown.length; i++) {
-        dropdown[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var dropdownContent = this.nextElementSibling;
-            if (dropdownContent.style.display === "block") {
-                dropdownContent.style.display = "none";
-            } else {
-                dropdownContent.style.display = "block";
-            }
-        });
-    }
+/* JS for dropdown content */
+var dropdown = document.getElementsByClassName("dropdown-btn");
+var i;
+for (i = 0; i < dropdown.length; i++) {
+    dropdown[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var dropdownContent = this.nextElementSibling;
+        if (dropdownContent.style.display === "block") {
+            dropdownContent.style.display = "none";
+        } else {
+            dropdownContent.style.display = "block";
+        }
+    });
+}
 </script>
 
 </html>
