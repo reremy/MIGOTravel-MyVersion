@@ -166,15 +166,15 @@ CREATE TABLE `packages` (
 --
 
 INSERT INTO `packages` (`packageID`, `packageName`, `location`, `type`, `description`, `price`, `duration`, `image`, `availability`, `createdAt`) VALUES
-(1, 'KotaKinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/Homy.jpg', 1, '2025-01-22 00:28:35'),
-(2, 'KotaKinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/Harper_Boutique.jpg', 0, '2025-01-22 00:28:35'),
-(3, 'KotaKinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/LeMeridien.jpg', 1, '2025-01-22 00:28:35'),
-(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/SFHomestay.jpg', 0, '2025-01-22 00:28:35'),
-(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/Blue.jpg', 1, '2025-01-22 00:28:35'),
-(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/SpringGarden.jpg', 1, '2025-01-22 00:28:35'),
-(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/BihingAngan.jpg', 1, '2025-01-22 00:28:35'),
-(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/Dayang.jpg', 1, '2025-01-22 00:28:35'),
-(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/Royal.jpg', 0, '2025-01-22 00:28:35');
+(1, 'Kota Kinabalu Budget Package', 'KotaKinabalu', 'Budget', 'Affordable seafront hostel for backpackers.', 400.00, '2D1N', 'uploads/KKBudget.jpg', 1, '2025-01-22 00:28:35'),
+(2, 'Kota Kinabalu Honeymoon Package', 'KotaKinabalu', 'Honeymoon', 'Perfect romantic getaway for couples.', 600.00, '2D1N', 'uploads/KKHoneymoon.jpg', 0, '2025-01-22 00:28:35'),
+(3, 'Kota Kinabalu Premium Package', 'KotaKinabalu', 'Premium', 'Luxurious stay in the heart of the city.', 1100.00, '3D2N', 'uploads/KKPremium.jpg', 1, '2025-01-22 00:28:35'),
+(4, 'Kundasang Budget Package', 'Kundasang', 'Budget', 'Affordable homestay with scenic mountain views.', 500.00, '2D1N', 'uploads/KunBudget.jpg', 0, '2025-01-22 00:28:35'),
+(5, 'Kundasang Honeymoon Package', 'Kundasang', 'Honeymoon', 'Cozy lodge for a romantic retreat.', 800.00, '2D1N', 'uploads/KunHoneymoon.jpg', 1, '2025-01-22 00:28:35'),
+(6, 'Kundasang Premium Package', 'Kundasang', 'Premium', 'Exclusive stay amidst nature.', 1300.00, '2D1N', 'uploads/KunPremium.jpg', 1, '2025-01-22 00:28:35'),
+(7, 'Semporna Budget Package', 'Semporna', 'Budget', 'Cozy budget resort near the beach.', 750.00, '2D1N', 'uploads/SemBudget.jpg', 1, '2025-01-22 00:28:35'),
+(8, 'Semporna Honeymoon Package', 'Semporna', 'Honeymoon', 'Romantic beachfront residence.', 875.00, '2D1N', 'uploads/SemHoneymoon.jpg', 1, '2025-01-22 00:28:35'),
+(9, 'Semporna Premium Package', 'Semporna', 'Premium', 'Exclusive resort with breathtaking views.', 2500.00, '4D3N', 'uploads/SemPremium.jpg', 0, '2025-01-22 00:28:35');
 
 -- --------------------------------------------------------
 
@@ -438,4 +438,3 @@ COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

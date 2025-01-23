@@ -61,7 +61,11 @@ if (isset($_GET['id'])) {
               <p><?= htmlspecialchars($package['location']) ?> | <?= htmlspecialchars($package['duration']) ?></p>
                 <p><strong>Description:</strong> <?= nl2br(htmlspecialchars($package['description'])) ?></p>
                 <p class="price">RM <?= number_format($package['price'], 2) ?></p>
-                <p class="availability"><?= $package['availability'] ? 'Availability: Available' : 'Availability: Not Available' ?></p>
+                <p class="availability">
+                <?= $package['availability'] 
+                    ? 'Availability: ✔' 
+                    : 'Availability: ✖' ?>
+                </p>
                  </div>
                 </div>
 
@@ -70,9 +74,7 @@ if (isset($_GET['id'])) {
                     <p>Package not found.</p>
                 <?php endif; ?>
             </div>
-
-          
-
+            
             <div class="availability-dropdown">
                 <h3>Accommodations:</h3>
                 <form method="POST" action="update_availability.php">
@@ -89,7 +91,7 @@ if (isset($_GET['id'])) {
                             <option value="">No accommodations available</option>
                         <?php endif; ?>
                         </select>
-                    <button type="submit">Select Accomodation</button>
+
                 </form>
             </div>
 
