@@ -91,6 +91,12 @@ include("config/config.php");
                     <p class="text-gray-600 mb-4">A charming modern city offering international-standard hotels and
                         resorts.</p>
 
+                    <div class="flex justify-left mt-4" style="margin-bottom: 1rem;">
+                        <a href="packageInfo.php?location=KotaKinabalu"
+                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
+                            Package</a>
+                    </div>
+
                     <div id="weather-container" style="text-align:center;">
                         <div id="weatherapi-weather-widget-5"></div>
                         <!-- Kota Kinabalu Weather Widget -->
@@ -110,11 +116,6 @@ include("config/config.php");
                         <br>
                     </div>
 
-                    <div class="flex justify-center mt-4">
-                        <a href="packageInfo.php?location=KotaKinabalu"
-                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
-                            Package</a>
-                    </div>
                 </div>
             </div>
             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -122,6 +123,13 @@ include("config/config.php");
                 <div class="p-6">
                     <h3 class="text-xl font-semibold mb-2">Kundasang</h3>
                     <p class="text-gray-600 mb-4">Discover the city of love with its iconic landmarks and cuisine.</p>
+
+                    <!-- Wrap the button in a div for centering -->
+                    <div class="flex justify-left mt-4" style="margin-bottom: 1rem;">
+                        <a href="packageInfo.php?location=Kundasang"
+                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
+                            Package</a>
+                    </div>
 
                     <div id="weather-container-kundasang" style="text-align:center;">
                         <div id="weatherapi-weather-widget-kundasang"></div>
@@ -135,12 +143,6 @@ include("config/config.php");
                         </noscript>
                         <br>
                     </div>
-                    <!-- Wrap the button in a div for centering -->
-                    <div class="flex justify-center mt-4">
-                        <a href="packageInfo.php?location=Kundasang"
-                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
-                            Package</a>
-                    </div>
 
                     <!-- <a href="packageInfo.php?location=Kundasang"
                         class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
@@ -153,6 +155,13 @@ include("config/config.php");
                     <h3 class="text-xl font-semibold mb-2">Semporna</h3>
                     <p class="text-gray-600 mb-4">Immerse yourself in a unique blend of tradition and innovation.</p>
 
+                    <!-- Wrap the button in a div for centering -->
+                    <div class="flex justify-left mt-4" style="margin-bottom: 1rem;">
+                        <a href="packageInfo.php?location=Semporna"
+                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
+                            Package</a>
+                    </div>
+
                     <div id="weather-container-semporna" style="text-align:center;">
                         <div id="weatherapi-weather-widget-semporna"></div>
                         <script type='text/javascript'
@@ -161,13 +170,6 @@ include("config/config.php");
                                 alt="Hour by hour Semporna weather">10 day hour by hour Semporna weather</a></noscript>
                     </div>
                     <br>
-
-                    <!-- Wrap the button in a div for centering -->
-                    <div class="flex justify-center mt-4">
-                        <a href="packageInfo.php?location=Semporna"
-                            class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
-                            Package</a>
-                    </div>
 
                     <!-- <a href="packageInfo.php?location=Semporna"
                         class="bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded inline-block">Check
