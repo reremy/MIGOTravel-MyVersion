@@ -33,31 +33,37 @@ $result = $conn->query($sql);
     <style>
         /* Additional specific styles if needed */
         .blog-list {
-            max-width: 1000px;
-            margin: 2rem auto;
+            max-width: 90%;
+            margin: 9rem auto;
             padding: 0 1rem;
         }
 
         .blog-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr; /* Single column for small screens */
             gap: 2rem;
         }
 
         @media (min-width: 768px) {
-        .blog-grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 1200px; /* Set a max-width for the grid */
-        margin: 0 auto; /* Center the grid */
+            .blog-grid {
+                grid-template-columns: repeat(3, 1fr); /* Three columns for larger screens */
+                max-width: 1200px; /* Optional: set a max-width */
+                margin: 0 auto; /* Center the grid */
+            }
         }
-        }
+
         .blog-card {
             background: #fff;
-            max-width: 100%;
             padding: 1.5rem;
             border-radius: 0.75rem;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center; /* Center-align content in each card */
         }
+
+        .blog-card p {
+            text-align: justify;
+        }
+
 
     </style>
 </head>
@@ -142,14 +148,14 @@ $result = $conn->query($sql);
 </style>
 
     <div class="blog-list">
-        <h2 class="text-3xl font-bold text-gray-900 mb-8">Latest Posts</h2>
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Latest Posts</h2>
         <div class="blog-grid">
             <?php if ($result->num_rows > 0): ?>
                 <?php while ($row = $result->fetch_assoc()): ?>
                     <div class="blog-card">
                         <img src="<?php echo htmlspecialchars($row['imageURL'] ?: 'https://via.placeholder.com/600x200'); ?>" 
-                             alt="Blog Image" 
-                             class="card-img">
+                            alt="Blog Image" 
+                            class="card-img">
                         <h3><?php echo htmlspecialchars($row['title']); ?></h3>
                         <p><?php echo htmlspecialchars(substr($row['content'], 0, 100000)) . '.'; ?></p>
                     </div>
@@ -159,6 +165,7 @@ $result = $conn->query($sql);
             <?php endif; ?>
         </div>
     </div>
+
 
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script>
