@@ -1,4 +1,5 @@
 <?php
+session_start();
 // Include database configuration
 include("config/config.php");
 

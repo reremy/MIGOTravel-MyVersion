@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("Connection failed: " . $conn->connect_error);
     }
 
-    $stmt = $conn->prepare("SELECT userID, firstName, password FROM users WHERE email = ?");
+    $stmt = $conn->prepare("SELECT userID, firstName, password FROM users WHERE email = ? AND role = 'user'");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $stmt->store_result();
