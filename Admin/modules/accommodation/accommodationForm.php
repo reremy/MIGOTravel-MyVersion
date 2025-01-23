@@ -41,7 +41,7 @@ if (file_exists($configPath)) {
     <h2 style="text-align: center;">Add Accommodation</h2>
     <div class="rowform">
         <form action="insertAccommodation.php" method="POST" enctype="multipart/form-data">
-            <label for="packageName">Accomodation Name:</label><br>
+            <label for="accommodationName">Accommodation Name:</label><br>
             <input type="text" id="accommodationName" name="accommodationName" required><br><br>
 
             <label for="location">Location:</label><br>
@@ -52,11 +52,19 @@ if (file_exists($configPath)) {
                 <option value="Semporna">Semporna</option>
             </select><br><br>
 
-            <label for="packageName">Room Type:</label><br>
-            <input type="text" id="roomType" name="roomType" required><br><br>
+            <label for="type">Type:</label><br>
+            <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="Budget">Budget</option>
+                <option value="Honeymoon">Honeymoon</option>
+                <option value="Premium">Premium</option>
+            </select><br><br>
 
             <label for="availability">Availability:</label><br>
             <input type="checkbox" id="availability" name="availability" checked><br><br>
+
+            <label for="image">Image:</label><br>
+            <input type="file" id="image" name="image" accept="image/*"><br><br>
 
             <button type="submit">Submit</button>
         </form>
