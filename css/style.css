@@ -512,3 +512,75 @@ footer .border-t {
 .back-button:hover {
     background-color: #2b6cb0;
 }
+
+/* Blog Page Specific Styles */
+.blog-list {
+    max-width: 90%;
+    margin: 9rem auto;
+    padding: 0 1rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column for small screens */
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .blog-grid {
+        grid-template-columns: repeat(3, 1fr); /* Three columns for larger screens */
+        max-width: 1200px; /* Optional: set a max-width */
+        margin: 0 auto; /* Center the grid */
+    }
+}
+
+.blog-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Center-align content in each card */
+}
+
+.blog-card p {
+    text-align: justify;
+}
+
+/* Hero Section Styles */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 50vh; /* Full viewport height */
+    position: relative;
+}
+
+.swiper-container {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-wrapper {
+    display: flex;
+}
+
+.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.4); /* Optional semi-transparent background */
+}
+
+.overlay h1, .overlay p {
+    color: white;
+    margin-bottom: 20px;
+}
+

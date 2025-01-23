@@ -89,7 +89,7 @@ if (isset($_GET['id'])) {
                             <option value="">No accommodations available</option>
                         <?php endif; ?>
                         </select>
-                    <button type="submit">Select Accomodation</button>
+
                 </form>
             </div>
 
