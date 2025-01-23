@@ -169,17 +169,13 @@ if (isset($_GET['id'])) {
                 <?php endif; ?>
             </div>
 
-            <!-- Back and Booking Buttons -->
-            <a href="package.php" class="back-button">Back to Package List</a>
+            <!-- Booking Button -->
             <?php if (isset($_SESSION['userID'])): ?>
-                <?php if (isset($_SESSION['selectedAccommodationID'])): ?>
-                    <a href="reservation.php?id=<?= $package['packageID'] ?>&accommodationID=<?= $_SESSION['selectedAccommodationID'] ?>" class="back-button">Book Now</a>
-                <?php else: ?>
-                    <p>Please select an accommodation first.</p>
-                <?php endif; ?>
+                <a href="reservation.php?id=<?= $package['packageID'] ?>&accommodationID=<?= isset($_SESSION['selectedAccommodationID']) ? $_SESSION['selectedAccommodationID'] : '' ?>" class="back-button">Book Now</a>
             <?php else: ?>
                 <a href="userAuthModule/login.php" class="back-button">Sign In to Book Now</a>
             <?php endif; ?>
+
 
 
         <?php else: ?>
