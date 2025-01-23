@@ -328,3 +328,187 @@ footer .border-t {
 .contact-us button:hover {
     background-color: #2b6cb0;
 }
+
+/* Package Details Styles */
+.package-details {
+    padding: 20px 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.package-header {
+    text-align: center;
+}
+
+.package-header h2 {
+    font-size: 5em;
+    font-weight: 600;
+    color: #333;
+}
+
+.package-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.package-info img {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.package-info .info-text {
+    flex: 1;
+    padding-left: 30px;
+}
+
+.package-info .info-text p {
+    font-size: 1.2em;
+    color: #666;
+    line-height: 1.6;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #3182ce;
+    margin: 15px 0;
+}
+
+.availability {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.activities-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.activity-item {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.activity-item h4 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #333;
+}
+
+.activity-item p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.reviews-section {
+    margin-top: 40px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.reviews-section h3 {
+    font-size: 2em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.review-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.review-item .rating {
+    font-size: 1.2em;
+    color: #ffbb33;
+}
+
+.review-item p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.6;
+}
+
+.availability-dropdown {
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.availability-dropdown h3 {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #333;
+}
+
+.availability-dropdown label {
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+.availability-dropdown select {
+    font-size: 1em;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.availability-dropdown button {
+    padding: 10px 20px;
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.availability-dropdown button:hover {
+    background-color: #2b6cb0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #3182ce;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-top: 30px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #2b6cb0;
+}

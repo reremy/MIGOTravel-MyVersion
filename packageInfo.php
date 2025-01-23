@@ -111,37 +111,6 @@ $rowcount = mysqli_num_rows($result);
                 </p>
             </div>
         </div>
-    </div>
-</div>
-
-    <div class="package-container">
-        <?php
-        if (isset($result) && mysqli_num_rows($result) > 0) {
-            // Output each package
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo '<div class="package-card">';
-                echo '<a href="packageDetail.php?id=' . $row["packageID"] . '">'; // Replace with your target URL
-                // Check if the image field exists
-                if (isset($row["image"])) {
-                    echo '<img src="' . $row["image"] . '" alt="' . $row["packageName"] . '">';
-                } else {
-                    echo '<img src="uploads/default.jpg" alt="Default Image">'; // Fallback image
-                }
-                echo '<h3>' . $row["packageName"] . '</h3>';
-                echo '<h3>' . $row["description"] . '</h3>';
-                echo '<h3>' . $row["duration"] . '</h3>';
-                echo '<p> Package ID : ' . $row["packageID"] . '</p>';
-                echo '<p> RM ' . $row["price"] . '</p>';
-                echo '<h3>' . ($row["availability"] ? 'Available' : 'Not Available') . '</h3>';
-                echo '</a>';
-                echo '<br></div>';
-            }
-        } else {
-            echo "No package found.";
-        }
-        ?>
-    </div>
-
     <div class="package-container">
         <?php
         if (isset($result) && mysqli_num_rows($result) > 0) {
