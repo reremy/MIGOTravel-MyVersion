@@ -21,6 +21,24 @@ if (isset($_POST['packageID'])) {
     exit;
 }
 
+if (isset($_GET['accommodationID']) && is_numeric($_GET['accommodationID'])) {
+    $accommodationID = intval($_GET['accommodationID']);
+
+    // Fetch accommodation name based on accommodationID
+    $sql_accommodation = "SELECT accommodationName FROM accommodations WHERE accommodationID = $accommodationID";
+    $result_accommodation = mysqli_query($conn, $sql_accommodation);
+
+    if ($result_accommodation && mysqli_num_rows($result_accommodation) > 0) {
+        $accommodation = mysqli_fetch_assoc($result_accommodation);
+        $accommodationName = $accommodation['accommodationName'];
+    } else {
+        $accommodationName = 'Accommodation not found';
+    }
+} else {
+    echo "<p>Error: Accommodation ID is missing or invalid. Please go back and select an accommodation.</p>";
+    exit;
+}
+
 // Generate a booking number
 $bookingNumber = strtoupper(uniqid("BK"));
 ?>
@@ -138,7 +156,7 @@ $bookingNumber = strtoupper(uniqid("BK"));
 
         <div class="detail">
             <label>Accommodation Name:</label>
-            <span>TestAccommodation</span>
+            <span><?= htmlspecialchars($accommodationName ?? 'N/A') ?></span>
         </div>
 
         <div class="detail">
